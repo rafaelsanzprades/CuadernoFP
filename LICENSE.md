@@ -43,9 +43,9 @@ Puedes ver los términos legales completos en [Creative Commons BY-NC-SA 4.0](ht
 
 | Lo que SÍ PUEDES hacer | Lo que NO PUEDES hacer |
 | :--- | :--- |
-| ✔️ Usar la web de forma gratuita con tu **alumnado** y módulos en tu día a día. | ❌ Vender el acceso a esta plataforma o a sus derivados a terceros. |
+| ✔️ Usar la web de forma gratuita con tu **alumnado** y módulos en tu día a día. | ❌ Vender los textos, guías y materiales didácticos (CC BY-NC-SA) o presentarlos como propios. El código, en cambio, puede usarse y distribuirse también con fines comerciales conforme a la GPLv3, conservando su licencia y su autoría. |
 | ✔️ Sugerir mejoras o adaptar el código de forma local para tu centro educativo. | ❌ Apropiarte del trabajo, cerrar su código o eliminar la autoría original. |
-| ✔️ Compartir la herramienta con el resto del profesorado. | ❌ Utilizar el diseño visual, el código o los textos para crear productos de pago. |
+| ✔️ Compartir la herramienta con el resto del profesorado. | ❌ Utilizar el diseño visual de la interfaz, los logotipos o los textos para crear productos de pago (el código se rige por la GPLv3, sin restricción comercial). |
 
 ---
 

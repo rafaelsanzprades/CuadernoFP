@@ -187,7 +187,6 @@ export default function LegalPage() {
                     </p>
                     <ul className="list-disc list-inside ml-2 space-y-1 text-muted">
                       <li>Utilizar la aplicación con fines ilícitos o que perjudiquen a terceros.</li>
-                      <li>Realizar ingeniería inversa, descompilar o extraer el código fuente salvo en los términos permitidos por la licencia GNU GPLv3.</li>
                       <li>Suplantar la identidad del titular o introducir datos falsos deliberadamente.</li>
                     </ul>
                   </div>
