@@ -275,6 +275,15 @@ DEFAULT_CONFIG_REDONDEO = {
 }
 
 
+def tope_suspenso(config):
+    """Nota máxima de un módulo bloqueado (nota mínima por RA o regla de superación). Puerto de topeSuspenso() de calificaciones.ts:
+    con acta en enteros, el entero inferior al aprobado (4,9 pasaría a 5 con el redondeo «cercano» o «arriba»)."""
+    import math
+    if config.get("decimales_acta") == 1:
+        return config["nota_aprobado"] - 0.1
+    return math.ceil(config["nota_aprobado"]) - 1
+
+
 def nota_acta(nota, config: dict = None):
     """Nota que se traslada al acta a partir de la calculada. Puerto de notaActa() en utils/calificaciones.ts (mismo criterio):
     con decimales_acta = 1, un decimal (la mitad exacta sube, como toFixed de JavaScript); si no, entera de 1 a 10 con la regla
@@ -355,13 +364,13 @@ def calcular_notas_jeg(al_id: str, df_calificaciones: list, df_indicadores: list
         # módulo queda suspenso. Igual que notaFinalPonderada en frontend/src/utils/calificaciones.ts.
         minimo = config.get("nota_minima_ra")
         if minimo is not None and any(n is not None and n < minimo for n in notas_ra.values()):
-            return min(nota, config["nota_aprobado"] - 0.1)
+            return min(nota, tope_suspenso(config))
         # Regla de superación (igual que en el frontend): «todos_ra» o «imprescindibles»
         regla = config.get("regla_superacion")
         if regla in ("todos_ra", "imprescindibles"):
             if any(n is not None and (regla == "todos_ra" or r_id in imprescindibles) and n < config["nota_aprobado"]
                    for r_id, n in notas_ra.items()):
-                return min(nota, config["nota_aprobado"] - 0.1)
+                return min(nota, tope_suspenso(config))
         return nota
 
     instr_by_id = {i["id_instrumento"]: i for i in df_instr if i.get("id_instrumento")}

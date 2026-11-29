@@ -282,3 +282,10 @@ def test_boletin_individual_imprime_las_adaptaciones_y_el_aviso_de_andalucia():
     assert "Las adaptaciones no minoran la calificación" in _texto_docx(contenido)
     pdf, mime, _ = generar_documento("individual", modulo, curso, al_id=al)
     assert mime == "application/pdf" and pdf.startswith(b"%PDF")
+
+
+def test_tope_suspenso_nunca_llega_a_aprobado_en_el_acta():
+    from helpers_catalogo import nota_acta, tope_suspenso
+    for modo in ("conservador", "cercano", "abajo", "arriba"):
+        conf = {"nota_aprobado": 5.0, "decimales_acta": 0, "redondeo_acta": modo}
+        assert nota_acta(tope_suspenso(conf), conf) < 5

@@ -66,6 +66,11 @@ export const DEFAULT_CONFIG_REDONDEO: ConfigRedondeo = {
  * Con `decimales_acta` = 1, un decimal (como hasta ahora); si no, entera de 1 a 10 con la regla de `redondeo_acta`.
  * Mismo cálculo en backend/helpers_catalogo.py::nota_acta.
  */
+/** Nota máxima de un módulo bloqueado (suspenso por nota mínima de RA o por la regla de superación): con acta en enteros es el entero inferior al aprobado, porque 4,9 pasaría a 5 con el redondeo «cercano» o «arriba». */
+export function topeSuspenso(config: ConfigRedondeo): number {
+  return config.decimales_acta === 1 ? config.nota_aprobado - 0.1 : Math.ceil(config.nota_aprobado) - 1;
+}
+
 export function notaActa(nota: number | null, config: ConfigRedondeo = DEFAULT_CONFIG_REDONDEO): number | null {
   if (nota === null || nota === undefined || Number.isNaN(nota)) return null;
   if (config.decimales_acta === 1) return Number(nota.toFixed(1));
@@ -255,12 +260,12 @@ function notaFinalPonderada(notas_ra: Record<string, number | null>, peso_ra: Re
   const nota = redondear(suma / pesoUsado, config);
   // Mínimo por RA para compensar: un RA por debajo no se compensa con los demás y el módulo queda suspenso
   const min = config.nota_minima_ra;
-  if (min != null && Object.values(notas_ra).some((n) => n !== null && n < min)) return Math.min(nota, config.nota_aprobado - 0.1);
+  if (min != null && Object.values(notas_ra).some((n) => n !== null && n < min)) return Math.min(nota, topeSuspenso(config));
   // Regla de superación: con «todos_ra» o «imprescindibles», un RA exigido por debajo del aprobado impide aprobar el módulo aunque la media llegue
   const regla = config.regla_superacion;
   if (regla === "todos_ra" || regla === "imprescindibles") {
     const exigido = (r_id: string) => regla === "todos_ra" || imprescindibles.has(r_id);
-    if (Object.entries(notas_ra).some(([r_id, n]) => n !== null && exigido(r_id) && n < config.nota_aprobado)) return Math.min(nota, config.nota_aprobado - 0.1);
+    if (Object.entries(notas_ra).some(([r_id, n]) => n !== null && exigido(r_id) && n < config.nota_aprobado)) return Math.min(nota, topeSuspenso(config));
   }
   return nota;
 }

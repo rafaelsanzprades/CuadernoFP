@@ -113,12 +113,11 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 git push -q
 if [ -d "$WEB" ]; then
   echo "== Web (rafaelsanzprades.es)"
-  ( cd "$WEB" && PYTHONIOENCODING=utf-8 python herramientas/generar-indice.py | tail -1 && node herramientas/compilar-pdf.mjs | tail -1 \
-    && cp compilados/Manual-Cuaderno-FP.pdf www/doc/Manual-Cuaderno-FP.pdf \
-    && git add www && { git commit -q -m "web: version $ETIQUETA de Cuaderno FP en las paginas
+  # desplegar.bat regenera todo en su orden (índice, SEO, sin-js...) y publica: no repetir a mano solo parte de la cadena,
+  # porque las páginas del manual perdían SEO y menú si se regeneraban después de seo.py (2026-11-28).
+  ( cd "$WEB" && cmd.exe //c "$(cygpath -w "$WEB")\desplegar.bat" 2>&1 | grep -i "deploy complete" ;     git add www contenidos && { git commit -q -m "web: version $ETIQUETA de Cuaderno FP en las paginas
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" || true; } \
-    && npx firebase-tools deploy --only hosting 2>&1 | grep -i "deploy complete" )
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" || true; } )
   curl -s https://www.rafaelsanzprades.es/manual-cuaderno-fp/12-3-analisis-app-pdx.html | grep -q "versión $ETIQUETA" && echo "   la web muestra la versión $ETIQUETA" || echo "   AVISO: la web no muestra todavía la versión $ETIQUETA"
 fi
 echo "== Hecho: $ETIQUETA"
