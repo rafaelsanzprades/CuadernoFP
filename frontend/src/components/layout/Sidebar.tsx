@@ -180,9 +180,9 @@ export default function Sidebar() {
         {isSidebarOpen && (
           <div className="flex flex-col w-full pr-2 min-w-0">
               <Link href="/inicio?tab=bienvenida" onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}>
-                <h1 className={`text-heading font-extrabold leading-tight transition-colors tracking-tight whitespace-nowrap cursor-pointer ${dataSource === 'demo' ? 'text-warning hover:text-white' : 'text-success hover:text-white'}`}>
+                <p className={`text-heading font-extrabold leading-tight transition-colors tracking-tight whitespace-nowrap cursor-pointer ${dataSource === 'demo' ? 'text-warning hover:text-white' : 'text-success hover:text-white'}`}>
                   Cuaderno FP
-                </h1>
+                </p>
               </Link>
               <div className="flex flex-col items-start mt-1 w-full gap-1">
                 <Link
