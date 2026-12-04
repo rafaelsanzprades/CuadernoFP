@@ -178,8 +178,8 @@ export const PERFILES_COMUNIDAD: PerfilComunidad[] = [
   // Perfiles solo de asistencia (sin nota ni tutor: su norma de evaluación no se ha leído entera para la app). Faltas contadas sobre las sesiones registradas.
   { id: "valencia", nombre: "Comunitat Valenciana", fuente: "Orden 8/2025, de 22 de abril (art. 7)", config: { asistencia_perdida_pct: 15, asistencia_aviso_pct: 10 },
     asistencia: { perdida_pct: 15, aviso_pct: 10, fuente: "Orden 8/2025, art. 7.3 y 7.4", nota: "Se pierde la evaluación continua al superar el 15 % de inasistencia; al 10 % el profesorado avisa al tutor." } },
-  { id: "castilla-la-mancha", nombre: "Castilla-La Mancha", fuente: "Orden 201/2024, de 28 de noviembre (art. 3)", config: { asistencia_perdida_pct: 25 },
-    asistencia: { perdida_pct: 25, fuente: "Orden 201/2024, art. 3.3 y 3.5", nota: "Exige asistir al menos al 75 % de las horas del módulo (presencial); las faltas justificadas no cuentan y la app no las distingue." } },
+  { id: "castilla-la-mancha", nombre: "Castilla-La Mancha", fuente: "Orden 201/2024, de 28 de noviembre (art. 3), modificada por la Orden 55/2026, de 17 de abril", config: { asistencia_perdida_pct: 25 },
+    asistencia: { perdida_pct: 25, fuente: "Orden 201/2024, art. 3.3 y 3.5 (la Orden 55/2026 cambia los apartados 6 y 7, no el 75 %)", nota: "Exige asistir al menos al 75 % de las horas del módulo (presencial); las faltas justificadas no cuentan y la app no las distingue." } },
   { id: "baleares", nombre: "Illes Balears", fuente: "Orden 19/2026, de 3 de julio (art. 25)", config: { asistencia_perdida_pct: 25 },
     feoe: { fuente: "Decreto 39/2025, arts. 12 y 13",
       texto: "Es un intervalo, no una cifra: entre el 25 y el 35 % de la duración total en régimen general (entre el 35 y el 50 % en intensivo), con el 10-20 % de los RA, y sin reparto por curso. Escribe en la casilla las horas que decida tu centro." },
