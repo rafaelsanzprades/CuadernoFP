@@ -5,3 +5,7 @@ documentos/Currículos
 __pycache__
 backups
 *.bak
+
+build
+dist
+.pytest_cache

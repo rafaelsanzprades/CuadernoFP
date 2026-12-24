@@ -11,3 +11,7 @@ backups/
 .venv313
 *.err
 *.log
+
+build/
+dist/
+.pytest_cache/
