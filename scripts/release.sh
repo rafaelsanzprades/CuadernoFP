@@ -118,6 +118,6 @@ if [ -d "$WEB" ]; then
   ( cd "$WEB" && cmd.exe //c "$(cygpath -w "$WEB")\desplegar.bat" 2>&1 | grep -i "deploy complete" ;     git add www contenidos && { git commit -q -m "web: version $ETIQUETA de Cuaderno FP en las paginas
 
 Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>" || true; } )
-  curl -s https://www.rafaelsanzprades.es/manual-cuaderno-fp/12-3-analisis-app-pdx.html | grep -q "versión $ETIQUETA" && echo "   la web muestra la versión $ETIQUETA" || echo "   AVISO: la web no muestra todavía la versión $ETIQUETA"
+  curl -s https://www.rafaelsanzprades.es/aplicacion-cuaderno-fp/12-3-analisis-app-pdx.html | grep -q "versión $ETIQUETA" && echo "   la web muestra la versión $ETIQUETA" || echo "   AVISO: la web no muestra todavía la versión $ETIQUETA"
 fi
 echo "== Hecho: $ETIQUETA"
