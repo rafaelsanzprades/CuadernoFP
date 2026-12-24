@@ -448,11 +448,11 @@ export default function MagiaPage() {
                       </Card>
                     ) : (
                       <div className="space-y-4 animate-in fade-in duration-500">
-                        {/* ── Documentos programáticos por Comunidades autónomas (antes
+                        {/* ── Documentos programáticos por Comunidades y ciudades autónomas (antes
                             pestaña propia "Documentos PDx" / "Comunidades" -- traída aquí
                             debajo, 2026-09-25, petición de Rafael) ── */}
                         <SectionHeading id="magia-programacion-comunidades" icon={MapPin} scrollMt="260px">
-                          {t('campos.magia.documentosPorComunidadTitulo', {defaultValue: 'Programaciones didácticas por comunidades autónomas'})}
+                          {t('campos.magia.documentosPorComunidadTitulo', {defaultValue: 'Programaciones didácticas por comunidades y ciudades autónomas'})}
                         </SectionHeading>
                         <Card className="p-6 border-t-4 border-t-purple-500">
                           <p className="text-body text-muted mb-6">{t('tabs.magia.documentosPdx.desc', {defaultValue: 'Genera y descarga las programaciones didácticas PD-, PD= y PD+ en formato editable, por comunidad autónoma.'})}</p>

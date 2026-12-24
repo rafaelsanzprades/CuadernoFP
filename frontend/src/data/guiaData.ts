@@ -234,7 +234,7 @@ export const GUIA_PASOS: {
                     label: 'Bloque "Documentos de apoyo al currículo"', text: "Matriz RA ↔ UD, selector de UD y de tarea competencial, y matriz de cobertura CE × Instrumento — todo en un único bloque, en PDF (\"Vista previa\") o DOCX (\"Descarga editable\").",
                   },
                   {
-                    label: 'Bloque "Documentos programáticos por Comunidades autónomas"', text: 'Acordeón por Comunidad autónoma (Aragón viene abierta por defecto; el resto muestra "próximamente"). Dentro de cada comunidad con contenido, tres niveles de programación, siempre en .docx editable:',
+                    label: 'Bloque "Documentos programáticos por Comunidades y ciudades autónomas"', text: 'Acordeón por Comunidad autónoma (Aragón viene abierta por defecto; el resto muestra "próximamente"). Dentro de cada comunidad con contenido, tres niveles de programación, siempre en .docx editable:',
                     children: [
                       { label: "PD- (Resumen)", text: "Resumen de 1-2 folios para el alumnado." },
                       { label: "PD= (Simplificada)", text: "Formato oficial intermedio (~15-20 páginas)." },

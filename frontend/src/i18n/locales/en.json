@@ -261,7 +261,7 @@
     },
     "normativa": {
       "autonomias": {
-        "label": "Autonomous communities"
+        "label": "Autonomous communities and cities"
       },
       "ecp-incual": {
         "label": "ECP INCUAL",
@@ -2347,11 +2347,11 @@
         }
       },
       "sinResultadosParaBusqueda": "No results found for \"{{termino}}\"",
-      "tituloMapaCcaa": "Map of autonomous communities with VET curriculum",
+      "tituloMapaCcaa": "Map of autonomous communities and cities with VET curriculum",
       "instruccionMapaCcaa": "Click a community to see its detail. Source: ",
       "badgeDemo": "Demo",
       "mensajeSeleccionaCcaa": "Select an autonomous community on the map to see its detailed information.",
-      "tituloTablaComunidades": "Table of autonomous communities",
+      "tituloTablaComunidades": "Table of autonomous communities and cities",
       "badgeCiudadAutonoma": "Autonomous city",
       "badgeCcaaSigla": "AC",
       "fuentePrincipalLabel": "Main source:",
@@ -3009,7 +3009,7 @@
       "pdSuficienteComunidadTitulo": "PD=. Programming ({{comunidad}})",
       "pdSuficienteComunidadDesc": "Version adjusted to the official regulations of {{comunidad}}.",
       "pdJegComunidadTitulo": "PD+. Detailed programming ({{comunidad}})",
-      "documentosPorComunidadTitulo": "Curriculum plans by autonomous Community",
+      "documentosPorComunidadTitulo": "Curriculum plans by autonomous community and city",
       "comparativaPdxTitulo": "PDx comparison",
       "contextoDesc": "General information and characteristics of the environment.",
       "sinDocumentosApoyo": "No supporting documents yet in this section.",

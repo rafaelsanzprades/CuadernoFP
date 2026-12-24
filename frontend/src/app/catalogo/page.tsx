@@ -125,7 +125,7 @@ function CiclosContent() {
     titulos: t('tabs.catalogo.titulos.desc', {defaultValue: 'Normativa estatal básica y currículo autonómico para ciclos formativos.'}),
     modulos: t('tabs.catalogo.modulos.desc', {defaultValue: 'Módulos de cada título organizados por curso académico, con sus horas.'}),
     'ra-ce': t('tabs.catalogo.ra-ce.desc', {defaultValue: 'Competencias específicas estructuradas en RA y CE (Art. 136, RD 659/2023).'}),
-    autonomias: t('tabs.catalogo.autonomias.desc', {defaultValue: 'Mapa y tabla de comunidades autónomas: dónde publica cada una su currículo de FP y su boletín oficial.'})
+    autonomias: t('tabs.catalogo.autonomias.desc', {defaultValue: 'Mapa y tabla de comunidades y ciudades autónomas: dónde publica cada una su currículo de FP y su boletín oficial.'})
   };
 
   // Índice de bloques -- solo ECP INCUAL tiene 2+ bloques reales (el resto
@@ -137,7 +137,7 @@ function CiclosContent() {
     ],
     autonomias: [
       { id: "ccaa-mapa", label: t('campos.catalogo.tituloMapaCcaa', {defaultValue: 'Mapa de CCAA con currículo FP'}) },
-      { id: "ccaa-tabla", label: t('campos.catalogo.tituloTablaComunidades', {defaultValue: 'Tabla de comunidades autónomas'}) },
+      { id: "ccaa-tabla", label: t('campos.catalogo.tituloTablaComunidades', {defaultValue: 'Tabla de comunidades y ciudades autónomas'}) },
     ],
   };
 

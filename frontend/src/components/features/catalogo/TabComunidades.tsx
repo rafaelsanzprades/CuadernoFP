@@ -275,7 +275,7 @@ export function TabComunidades({ searchQuery = "" }: Props) {
   }, []);
 
   const MAPA_TITULO = t('campos.catalogo.tituloMapaCcaa', {defaultValue: 'Mapa de CCAA con currículo FP'});
-  const TABLA_TITULO = t('campos.catalogo.tituloTablaComunidades', {defaultValue: 'Tabla de comunidades autónomas'});
+  const TABLA_TITULO = t('campos.catalogo.tituloTablaComunidades', {defaultValue: 'Tabla de comunidades y ciudades autónomas'});
 
   return (
     <div className="space-y-6">
