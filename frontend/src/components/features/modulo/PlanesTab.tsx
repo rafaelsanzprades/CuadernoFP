@@ -4,6 +4,7 @@ import { useAppStore } from "@/store/useAppStore";
 import { NarrativeField } from "@/components/ui/NarrativeField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useTranslation } from "react-i18next";
+import { horasFeoePorDefecto } from "@/utils/calificaciones";
 import Link from "next/link";
 
 const FEOE_CATALOGO = [
@@ -38,7 +39,7 @@ export function PlanesTab() {
   // informativa -- no fija el peso real de la nota FEOE (eso sigue siendo
   // un valor libre que se ajusta en Calificaciones > Académicas > Empresa FEOE). h_feoe y
   // carga_lectiva_anual se editan en Identificación, no aquí.
-  const hFeoeCurso = info_modulo.h_feoe != null ? Number(info_modulo.h_feoe) : (info_modulo.curso === '2º' ? 360 : 140);
+  const hFeoeCurso = info_modulo.h_feoe != null ? Number(info_modulo.h_feoe) : horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, info_modulo.curso, info_modulo.nivel, info_modulo.ccaa);
   const cargaLectivaAnual = Number(info_modulo.carga_lectiva_anual) || 1000;
   const techoPct = cargaLectivaAnual > 0 ? (hFeoeCurso / cargaLectivaAnual) * 100 : 0;
   const horasImputadas = Number(info_modulo.horas_imputadas_feoe) || 0;

@@ -29,7 +29,8 @@ export default function ContextoConfigPage() {
   }, [activeTab]);
 
   useEffect(() => {
-    if (dataSource === 'demo' && moduleData) {
+    // Sin módulo activo, o con la demo (que vive en el navegador), no hay nada que pedir al servidor.
+    if (!activeModuleId || dataSource === 'demo') {
       setLoading(false);
       return;
     }

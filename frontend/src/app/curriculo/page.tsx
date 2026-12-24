@@ -810,8 +810,8 @@ export default function MatricesPage() {
                     <div className="bg-accent/10 text-accent px-3 py-1.5 rounded-full border border-accent/20 shadow-sm" title={t('tooltips.curriculo.sumaHorasSesiones', {defaultValue: 'Suma de las horas de todas las sesiones'})}>
                       Horas Secuenciadas: {df_sesiones?.reduce((sum: number, s: any) => sum + (Number(s.Horas) || 0), 0) || 0} h
                     </div>
-                    <div className="bg-foreground/10 text-foreground px-3 py-1.5 rounded-full border border-foreground/20 shadow-sm" title={t('tooltips.curriculo.horasTotalesModulo', {defaultValue: 'Horas totales del módulo según currículo (BOA)'})}>
-                      Total BOA: {moduleData?.info_modulo?.h_boa || 0} h
+                    <div className="bg-foreground/10 text-foreground px-3 py-1.5 rounded-full border border-foreground/20 shadow-sm" title={t('tooltips.curriculo.horasTotalesModulo', {defaultValue: 'Horas totales del módulo según el currículo'})}>
+                      {t('campos.curriculo.totalModulo', {defaultValue: 'Total del módulo: {{h}} h', h: moduleData?.info_modulo?.h_boa || 0})}
                     </div>
                   </div>
                 </div>

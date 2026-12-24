@@ -66,7 +66,7 @@ export function TarjetasBienvenida() {
             <span suppressHydrationWarning className="font-mono whitespace-nowrap">
               {t("campos.descargaEscritorio.version", { defaultValue: "Versión" })}: {isMounted ? versionLabel : "..."}
             </span>
-            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-foreground transition-colors font-semibold whitespace-nowrap">
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 hover:text-foreground transition-colors font-semibold whitespace-nowrap min-h-6">
               <FolderGit2 className="w-4 h-4 shrink-0" /> {t("campos.descargaEscritorio.repo", { defaultValue: "Código fuente en GitHub" })}
             </a>
           </p>

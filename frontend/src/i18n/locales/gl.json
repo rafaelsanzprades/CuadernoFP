@@ -426,6 +426,11 @@
     "legal": "Legal"
   },
   "header": {
+    "plegarMenu": "Pregar ou despregar o menú",
+    "alumnoEstado": "Estado",
+    "alumnoNacimiento": "Data de nacemento",
+    "manualPantalla": "Manual desta pantalla",
+    "manualPantallaTitulo": "Manual da pantalla (ábrese en rafaelsanzprades.es)",
     "buscar": "Buscar...",
     "deshacer": "Desfacer",
     "rehacer": "Refacer",
@@ -908,7 +913,7 @@
       "entornoSocioeconomico": "Ex: O tecido empresarial da zona destaca por...",
       "infraestructura": "Ex: Aula-obradoiro informatizada con 30 postos...",
       "textoIntroduccion": "Parágrafo introdutorio do documento. Se se deixa baleiro, xérase un automaticamente co nome do módulo, ciclo, réxime e duración.",
-      "marcoNormativo": "Normas que se citan na introdución. Se se deixa baleiro, escríbese o marco de Aragón: LO 3/2022, RD 659/2023, Decreto 91/2024 (modificado polo Decreto 107/2025) e a orde de currículo do ciclo.",
+      "marcoNormativo": "Normas que se citan na introdución. Se se deixa baleiro: en Aragón, o seu marco; no resto, as normas estatais e un oco para as da túa comunidade.",
       "textoUdsModulo": "Descrición de como se organizan as unidades didácticas. Se se deixa baleiro, xérase automaticamente a partir de df_ud."
     },
     "curriculo": {
@@ -1007,7 +1012,7 @@
     },
     "curriculo": {
       "eliminarCe": "Eliminar CE",
-      "horasTotalesModulo": "Horas totais do módulo segundo currículo (BOA)",
+      "horasTotalesModulo": "Horas totais do módulo segundo o currículo",
       "sumaHorasSesiones": "Suma das horas de todas as sesións",
       "sumaHorasUd": "Suma das horas asignadas a cada UD",
       "recalcularPctRelevancia": "Recalcula o % de cada CE do RA a partir da súa relevancia (−=metade, ==normal, +=dobre) — un CE sen relevancia marcada conta como ="
@@ -1936,7 +1941,7 @@
       "familiaProfesional": "Familia profesional",
       "herramientasRecursosDesc": "Infraestruturas, ferramentas e materiais técnicos necesarios para o desenvolvemento curricular. Se non atopas algo, engádeo abaixo como texto libre.",
       "herramientasRecursosLabel": "Ferramentas, recursos e espazos",
-      "horasBoa": "Horas BOA",
+      "horasBoa": "Horas do módulo",
       "horasPEvLabel": "Horas P.Av. ({{pev}}%)",
       "horasSemanaClase": "Horas/semana clase",
       "inclusionResumenTitulo": "Inclusión — resumo xeral",
@@ -2041,7 +2046,13 @@
       "gradoD": "Grao D (ciclo formativo): ata 4 convocatorias",
       "gradoE": "Grao E (curso de especialización): 2 convocatorias",
       "reglaAvisoAndalucia": "En Andalucía hai que superar todos os resultados de aprendizaxe ou os que fixe a programación (Orde de avaliación, art. 18.1): con «abonda a media» poderías aprobar a quen a norma non deixa aprobar.",
-      "reglaAvisoAsturias": "En Asturias, nos módulos con formación en empresa só se aproba se se superan todos os resultados de aprendizaxe vinculados (circular, apartados 1.12.4 e 2.4.2). Revisa esta regra e a valoración do titor."
+      "reglaAvisoAsturias": "En Asturias, nos módulos con formación en empresa só se aproba se se superan todos os resultados de aprendizaxe vinculados (circular, apartados 1.12.4 e 2.4.2). Revisa esta regra e a valoración do titor.",
+      "horasSinComunidad": "Horas: escolle a comunidade para traer as súas, se as temos. Se non, ponas o docente desde a norma de currículo.",
+      "horasDeComunidad": "Horas de {{comunidad}}. Fonte: {{fuente}}.",
+      "horasLasPoneElDocente": "Horas: ponas o docente desde a norma de currículo da súa comunidade.",
+      "feoeSinPerfil": "As horas ponas o docente. Escolle a comunidade ou un perfil de comunidade máis abaixo para ver que di a súa norma.",
+      "feoeHabitualBasico": "Módulo de grao básico: o habitual é facelas en 2.º, pero hai comunidades que as reparten entre os dous cursos.",
+      "feoeHabitual": "O habitual: menos horas en 1.º que en 2.º. Ás veces agrúpanse todas en 2.º, máis en grao medio e menos en grao superior."
     },
     "normativa": {
       "legislacionAutonomica": "Lexislación autonómica ({{comunidad}})",
@@ -2431,7 +2442,8 @@
       "leyendaCompletado": "Completado",
       "leyendaEnCurso": "En curso",
       "leyendaPendiente": "Pendente",
-      "progresoRelacionRaUdTitulo": "Progreso dos RA segundo as UD"
+      "progresoRelacionRaUdTitulo": "Progreso dos RA segundo as UD",
+      "totalModulo": "Total do módulo: {{h}} h"
     },
     "header": {
       "creaOAbreProgramacion": "Crea ou abre unha programación",
@@ -2564,7 +2576,7 @@
       "sinDatosProgramacion": "Sen datos de programación cargados",
       "moduloActivo": "Módulo activo: {{id}}",
       "horasSemanales": "Horas semanais: {{h}} h",
-      "horasBoa": "Horas BOA: {{h}} h",
+      "horasBoa": "Horas do módulo: {{h}} h",
       "udTitulo": "Unidades didácticas (UD)",
       "sinUdDefinidas": "Non hai UD definidas",
       "udDefinidas": "{{count}} UD definidas",

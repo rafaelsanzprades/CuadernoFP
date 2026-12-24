@@ -141,24 +141,29 @@ def _fmt_nota(n):
     return str(int(n)) if n.is_integer() else str(n).replace(".", ",")
 
 
-def _marco_normativo_aragon(nivel):
+def _marco_normativo(nivel, ccaa):
     """Normas que se citan por defecto en la introducción (letra a del art. 100.2 del Decreto 91/2024, tras el Decreto 107/2025).
 
-    La orden de currículo depende del grado: ECD/842/2024 (grado medio) o ECD/843/2024 (grado superior); en otro caso se omite.
-    El profesorado puede sustituir todo este texto en Contexto > Marco normativo (config_contexto.marco_normativo)."""
+    Solo con Aragón elegido se citan sus normas; en las demás comunidades, o sin comunidad, quedan las estatales y una
+    marca visible para que el docente escriba las suyas. La orden de currículo de Aragón depende del grado: ECD/842/2024
+    (medio) o ECD/843/2024 (superior). Todo el texto se sustituye en Contexto > Marco normativo (config_contexto.marco_normativo)."""
     normas = [
         "la Ley Orgánica 3/2022, de 31 de marzo, de ordenación e integración de la Formación Profesional",
         "el Real Decreto 659/2023, de 18 de julio, por el que se desarrolla la ordenación del Sistema de Formación Profesional",
-        "el Decreto 91/2024, de 5 de junio, del Gobierno de Aragón, por el que se establece la ordenación de la Formación Profesional "
-        "del Grado D y del Grado E, modificado por el Decreto 107/2025, de 10 de septiembre",
     ]
-    n = (nivel or "").lower()
-    if "medio" in n:
-        normas.append("la Orden ECD/842/2024, de 25 de julio, por la que se regulan aspectos organizativos del currículo y se establecen "
-                      "los currículos de determinados ciclos formativos de grado medio")
-    elif "superior" in n:
-        normas.append("la Orden ECD/843/2024, de 25 de julio, por la que se regulan aspectos organizativos del currículo y se establecen "
-                      "los currículos de determinados ciclos formativos de grado superior")
+    if ccaa == "aragon":
+        normas.append("el Decreto 91/2024, de 5 de junio, del Gobierno de Aragón, por el que se establece la ordenación de la Formación Profesional "
+                      "del Grado D y del Grado E, modificado por el Decreto 107/2025, de 10 de septiembre")
+        n = (nivel or "").lower()
+        if "medio" in n:
+            normas.append("la Orden ECD/842/2024, de 25 de julio, por la que se regulan aspectos organizativos del currículo y se establecen "
+                          "los currículos de determinados ciclos formativos de grado medio")
+        elif "superior" in n:
+            normas.append("la Orden ECD/843/2024, de 25 de julio, por la que se regulan aspectos organizativos del currículo y se establecen "
+                          "los currículos de determinados ciclos formativos de grado superior")
+    else:
+        comunidad = nombre_ccaa(ccaa) or "tu comunidad"
+        normas.append(f"[[ Completa con el decreto de ordenación y la norma de currículo de {comunidad} ]]")
     normas.append("el real decreto que establece el título y sus enseñanzas mínimas")
     return "Esta programación se ajusta a " + "; ".join(normas) + "."
 
@@ -260,7 +265,7 @@ def _build_context(data: dict) -> dict:
     centro_partes = [x for x in (info_mod.get("centro"), ubicacion, nombre_ccaa(info_mod.get("ccaa"))) if x]
     if centro_partes:
         list_intro.append("Centro educativo. " + ", ".join(centro_partes) + ".")
-    list_intro.append("Marco normativo. " + (config.get("marco_normativo") or _marco_normativo_aragon(nivel)))
+    list_intro.append("Marco normativo. " + (config.get("marco_normativo") or _marco_normativo(nivel, info_mod.get("ccaa"))))
     for etiqueta, clave in (("Entorno geográfico y sociocultural", "entorno_geografico"),
                             ("Entorno socioeconómico y productivo", "entorno_socioeconomico"),
                             ("Contexto escolar", "contexto_escolar")):
@@ -738,6 +743,11 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     tpl.render(context, autoescape=True)
 
     doc = tpl.docx
+    # La plantilla trae una nota que cita el decreto de Aragón: solo vale si esa es la comunidad elegida.
+    if (data.get("info_modulo") or {}).get("ccaa") != "aragon":
+        for p in list(doc.paragraphs):
+            if p.text.startswith(("Actualizado al BOA nº", "Para facilitar la lectura, se han simplificado")):
+                p._element.getparent().remove(p._element)
     _insertar_tabla_secuenciacion(doc, context["tabla_secuenciacion"])
     for p in doc.paragraphs:
         if "[[TABLA_INSTRUMENTOS_C3]]" in p.text:

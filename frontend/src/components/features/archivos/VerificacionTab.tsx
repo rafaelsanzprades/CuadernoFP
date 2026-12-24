@@ -192,7 +192,7 @@ export function VerificacionTab() {
         : [
           t('campos.verificacion.moduloActivo', {id: activeModuleId, defaultValue: 'Módulo activo: {{id}}'}),
           t('campos.verificacion.horasSemanales', {h: m.info_modulo?.h_sem || "-", defaultValue: 'Horas semanales: {{h}} h'}),
-          t('campos.verificacion.horasBoa', {h: m.info_modulo?.h_boa || "-", defaultValue: 'Horas BOA: {{h}} h'}),
+          t('campos.verificacion.horasBoa', {h: m.info_modulo?.h_boa || "-", defaultValue: 'Horas del módulo: {{h}} h'}),
         ],
       actionHref: !m ? "/contexto?tab=identificacion" : undefined,
       actionLabel: !m ? t('botones.verificacion.configurarModulo', {defaultValue: 'Configurar módulo'}) : undefined,

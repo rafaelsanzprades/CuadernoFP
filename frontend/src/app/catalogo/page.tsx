@@ -750,9 +750,8 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
                       size="sm"
                       onClick={(e) => {
                         e.stopPropagation();
-                        const is2nd = mod.curso === "2º";
-                        const h_feoe = is2nd ? 360 : 140;
-                        const h_sem = mod.horas ? Math.round(mod.horas / 30) : 0;
+                        const h_feoe = 0; // las pone la comunidad elegida, o el docente
+                        const h_sem = 0;
                         const tituloNombre = selectedFamilyObj?.degrees.find(d => (d.code ?? d.name) === curriculoCodigo)?.name || curriculoCodigo;
 
                         const extras = {
@@ -760,7 +759,7 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
                           titulo_fp: tituloNombre,
                           titulo_codigo: curriculoCodigo,
                           curso: mod.curso,
-                          h_boa: mod.horas,
+                          h_boa: 0, // sin comunidad elegida: se rellenan al elegirla en Datos del módulo
                           h_sem: h_sem,
                           p_ev: 15,
                           h_feoe: h_feoe,
@@ -1044,9 +1043,8 @@ function TabModulos({ globalSelection, updateGlobalSelection }: { globalSelectio
                 variant="primary"
                 size="sm"
                 onClick={() => {
-                  const is2nd = modulo.curso === "2º";
-                  const h_feoe = is2nd ? 360 : 140;
-                  const h_sem = modulo.horas ? Math.round(modulo.horas / 30) : 0;
+                  const h_feoe = 0; // las pone la comunidad elegida, o el docente
+                  const h_sem = 0;
                   const tituloNombre = selectedFamilyObj?.degrees.find((d: any) => (d.code ?? d.name) === curriculoCodigo)?.name || curriculoCodigo;
 
                   const extras = {
@@ -1054,7 +1052,7 @@ function TabModulos({ globalSelection, updateGlobalSelection }: { globalSelectio
                     titulo_fp: tituloNombre,
                     titulo_codigo: curriculoCodigo,
                     curso: modulo.curso || "1º",
-                    h_boa: modulo.horas || 0,
+                    h_boa: 0, // sin comunidad elegida: se rellenan al elegirla en Datos del módulo
                     h_sem: h_sem,
                     p_ev: 15,
                     h_feoe: h_feoe,

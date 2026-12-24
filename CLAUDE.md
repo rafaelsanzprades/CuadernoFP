@@ -188,7 +188,7 @@ the introduction a `list_intro` loop with marco normativo + Contexto > Entorno t
 `texto_calificacion_minima`); it is idempotent and overwrites `templates/modelo_pd_fp=.docx`.
 Its 5 free-text fields (`texto_introduccion`, `marco_normativo`, `texto_uds_modulo`, `texto_feoe`,
 `texto_criterios_calificacion`, all under `moduleData.config_contexto`) have UI inputs in `ContextoTab.tsx`;
-leaving them blank falls back to the auto-generated defaults (marco normativo: Aragón's norms).
+leaving them blank falls back to the auto-generated defaults (marco normativo: Aragón's norms only when `info_modulo.ccaa == 'aragon'`; otherwise state norms plus a visible `[[ ]]` mark, and the template's Aragón note is removed). Module hours follow the chosen community (`frontend/src/utils/horasComunidad.ts`); without data they stay empty for the teacher to fill.
 `config_redondeo.nota_minima_ra` (Contexto > Evaluación) is the per-RA minimum to compensate that Aragón requires
 (3–5, art. 99.4.g / 100.2.h): the grade engine applies it (TS `notaFinalPonderada` and Python `calcular_notas_jeg`,
 keep both in sync) and pd= prints it; if empty, pd= leaves a visible `[[ ]]` mark instead of omitting it.

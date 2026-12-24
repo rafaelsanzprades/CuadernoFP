@@ -109,7 +109,7 @@ echo "   publicada v$ETIQUETA, hash verificado; versiones anteriores borradas"
 git add src-tauri/tauri.conf.json
 git commit -q -m "chore: version $VERSION ($ETIQUETA)
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>"
 git push -q
 if [ -d "$WEB" ]; then
   echo "== Web (rafaelsanzprades.es)"
@@ -117,7 +117,7 @@ if [ -d "$WEB" ]; then
   # porque las páginas del manual perdían SEO y menú si se regeneraban después de seo.py (2026-11-28).
   ( cd "$WEB" && cmd.exe //c "$(cygpath -w "$WEB")\desplegar.bat" 2>&1 | grep -i "deploy complete" ;     git add www contenidos && { git commit -q -m "web: version $ETIQUETA de Cuaderno FP en las paginas
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" || true; } )
+Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>" || true; } )
   curl -s https://www.rafaelsanzprades.es/manual-cuaderno-fp/12-3-analisis-app-pdx.html | grep -q "versión $ETIQUETA" && echo "   la web muestra la versión $ETIQUETA" || echo "   AVISO: la web no muestra todavía la versión $ETIQUETA"
 fi
 echo "== Hecho: $ETIQUETA"

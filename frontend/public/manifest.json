@@ -1,7 +1,7 @@
 {
   "name": "Cuaderno FP",
   "short_name": "Cuaderno FP",
-  "description": "Cuaderno FP para Ciclos Formativos",
+  "description": "Aplicación gratuita para docentes de FP: programación didáctica, seguimiento de clase y evaluación por resultados de aprendizaje y criterios. Tus datos se quedan en tu equipo.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0d1117",

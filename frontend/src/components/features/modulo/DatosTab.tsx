@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { InfoTip } from "@/components/ui/InfoTip";
 import { Family } from "@/types";
 import { DEFAULT_INSTRUMENTOS_PCT } from "@/data/defaultInstrumentosPct";
+import { horasDeComunidad } from "@/utils/horasComunidad";
 import { PERFILES_COMUNIDAD, horasFeoePorDefecto, FEOE_BASICO_GENERAL } from "@/utils/calificaciones";
 import { resolveModuloNivel } from "@/services/catalogCache";
 import { maxConvocatorias } from "@/utils/estadosActa";
@@ -125,16 +126,19 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
     const mod = degreeModules.find(m => m.codigo === code);
     if (!mod) return;
 
-    const h_feoe = mod.curso === "2º" ? 360 : 140;
-    const h_sem = mod.horas ? Math.round(mod.horas / 30) : 0;
+    const propias = horasDeComunidad(mod, moduleData?.info_modulo?.ccaa);
+    const curso = propias?.curso ?? mod.curso;
+    const horas = propias?.horas ?? 0;
+    const h_feoe = horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, curso, resolveModuloNivel(activeModuleId, moduleData?.info_modulo?.nivel), moduleData?.info_modulo?.ccaa);
+    const h_sem = horas ? Math.round(horas / 30) : 0;
 
     updateInfoModulo("codigo", mod.codigo);
     updateInfoModulo("nombre", mod.nombre);
-    updateInfoModulo("h_boa", mod.horas);
+    updateInfoModulo("h_boa", horas);
     updateInfoModulo("h_sem", h_sem);
     updateInfoModulo("p_ev", 15);
     updateInfoModulo("h_feoe", h_feoe);
-    updateInfoModulo("curso", mod.curso);
+    updateInfoModulo("curso", curso);
     if (!moduleData?.info_modulo?.carga_lectiva_anual) {
       updateInfoModulo("carga_lectiva_anual", 1000);
     }
@@ -161,24 +165,53 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
     }
   };
 
-  // Cambiar el desplegable de Curso resincroniza h_feoe (140 en 1º, 360 en
-  // 2º) -- salvo que el docente ya lo haya personalizado (0, 500, o
+  // ¿Las horas FEOE guardadas son las que puso la app (o ninguna)? Si no, son del docente y no se tocan.
+  const esFeoePorDefecto = (ccaa: string | undefined) => {
+    const info = moduleData?.info_modulo;
+    const actuales = Number(info?.h_feoe) || 0;
+    return actuales === 0 || actuales === horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, info?.curso, resolveModuloNivel(activeModuleId, info?.nivel), ccaa);
+  };
+
+  // Al cambiar de comunidad se traen sus horas, sin pisar las que haya escrito el docente.
+  const handleCcaaChange = (ccaa: string) => {
+    const anterior = moduleData?.info_modulo?.ccaa;
+    const actuales = Number(moduleData?.info_modulo?.h_boa) || 0;
+    updateInfoModulo('ccaa', ccaa);
+    const feoeSinTocar = esFeoePorDefecto(anterior);
+    let curso = moduleData?.info_modulo?.curso;
+    const mod = degreeModules.find(m => m.codigo === moduleData?.info_modulo?.codigo);
+    if (mod && (actuales === 0 || actuales === horasDeComunidad(mod, anterior)?.horas)) {
+      const propias = horasDeComunidad(mod, ccaa);
+      updateInfoModulo('h_boa', propias?.horas ?? 0);
+      updateInfoModulo('h_sem', propias ? Math.round(propias.horas / 30) : 0);
+      if (propias?.curso) {
+        curso = propias.curso;
+        updateInfoModulo('curso', curso);
+      }
+    }
+    // Las horas en empresa dependen del curso, que puede cambiar con la comunidad.
+    if (feoeSinTocar) {
+      updateInfoModulo('h_feoe', horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, curso, resolveModuloNivel(activeModuleId, moduleData?.info_modulo?.nivel), ccaa));
+    }
+  };
+
+  // Cambiar el desplegable de Curso resincroniza h_feoe con las de la comunidad -- salvo que el docente ya lo haya personalizado (0, 500, o
   // cualquier valor fuera de esos dos por defecto), para no pisarle un
   // ajuste ya hecho a propósito (Ítem 2, 00 IDEAS.md, 2026-09-21).
   const handleCursoChange = (nuevoCurso: string) => {
-    const hFeoeActual = Number(moduleData?.info_modulo?.h_feoe);
-    const siguePorDefecto = !moduleData?.info_modulo?.h_feoe || hFeoeActual === 140 || hFeoeActual === 360;
+    const siguePorDefecto = esFeoePorDefecto(moduleData?.info_modulo?.ccaa);
     updateInfoModulo('curso', nuevoCurso);
     if (siguePorDefecto) {
-      updateInfoModulo('h_feoe', horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, nuevoCurso, resolveModuloNivel(activeModuleId, moduleData?.info_modulo?.nivel)));
+      updateInfoModulo('h_feoe', horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, nuevoCurso, resolveModuloNivel(activeModuleId, moduleData?.info_modulo?.nivel), moduleData?.info_modulo?.ccaa));
     }
   };
 
   // --- Data Extraction ---
   const data = moduleData?.info_modulo || {};
   const nivelModulo = resolveModuloNivel(activeModuleId, data.nivel);
+  const horasPropias = horasDeComunidad(degreeModules.find(m => m.codigo === data.codigo), data.ccaa);
   const esBasico = nivelModulo === 'Grado Básico';
-  const hFeoePorDefecto = horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, data.curso, nivelModulo);
+  const hFeoePorDefecto = horasFeoePorDefecto(moduleData?.config_redondeo?.perfil_comunidad, data.curso, nivelModulo, data.ccaa);
 
   const h_sem = Number(data.h_sem) || 0;
   const h_boa = Number(data.h_boa) || 0;
@@ -266,7 +299,7 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
           <Select
             label={t('campos.modulo.comunidadTerritorio', {defaultValue: 'Comunidad / Territorio'})}
             value={data.ccaa || ""}
-            onChange={e => updateInfoModulo('ccaa', e.target.value)}
+            onChange={e => handleCcaaChange(e.target.value)}
           >
             <option value="">{t('campos.modulo.placeholderSelecciona', {defaultValue: '-- Selecciona --'})}</option>
             <option value="andalucia">{t('checks.modulo.ccaaAndalucia', {defaultValue: 'Andalucía'})}</option>
@@ -399,12 +432,12 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
               <p className="text-caption text-muted">
                 {pf?.feoe
                   ? t('campos.modulo.feoeExplica', {defaultValue: '{{texto}} Fuente: {{fuente}}. La casilla guarda siempre un número exacto: es el que se usa en los cálculos y lo puedes cambiar.', texto: esBasico ? (pf.feoe.basico?.texto ?? FEOE_BASICO_GENERAL.texto) : (nivelModulo === 'Grado Superior' && pf.feoe.superior ? pf.feoe.superior.texto : pf.feoe.texto), fuente: pf.feoe.fuente})
-                  : t('campos.modulo.feoeSinPerfil', {defaultValue: 'Valor orientativo de Aragón (140 h en 1.º y 360 h en 2.º). Si tu comunidad no fija las horas por curso (suele dar un intervalo de porcentajes), elige un perfil de comunidad más abajo para ver qué dice su norma, o escribe aquí las horas de tu centro.'})}
+                  : t('campos.modulo.feoeSinPerfil', {defaultValue: 'Las horas las pone el docente. Elige la comunidad o un perfil de comunidad más abajo para ver qué dice su norma.'})}
               </p>
               <p className="text-caption text-muted">
                 {esBasico
-                  ? t('campos.modulo.feoeHabitualBasico', {defaultValue: 'Módulo de grado básico: lo habitual es hacerlas en 2.º (400 h en Aragón), pero no en todas las comunidades (Asturias las reparte en dos periodos de 200 h).'})
-                  : t('campos.modulo.feoeHabitual', {defaultValue: 'Lo habitual: el valor menor en 1.º (140 h) y 360 h en 2.º. A veces se agrupan en 2.º (500 h), más en grado medio y menos en grado superior.'})}
+                  ? t('campos.modulo.feoeHabitualBasico', {defaultValue: 'Módulo de grado básico: lo habitual es hacerlas en 2.º, pero hay comunidades que las reparten entre los dos cursos.'})
+                  : t('campos.modulo.feoeHabitual', {defaultValue: 'Lo habitual: menos horas en 1.º que en 2.º. A veces se agrupan todas en 2.º, más en grado medio y menos en grado superior.'})}
               </p>
             </div>
           );
@@ -425,11 +458,18 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
             onChange={e => updateInfoModulo('h_sem', Number(e.target.value))}
           />
           <Input
-            label={t('campos.modulo.horasBoa', {defaultValue: 'Horas BOA'})}
+            label={t('campos.modulo.horasBoa', {defaultValue: 'Horas del módulo'})}
             type="number"
             value={data.h_boa || 0}
             onChange={e => updateInfoModulo('h_boa', Number(e.target.value))}
           />
+          <p className="col-span-full text-caption text-muted">
+            {!data.ccaa
+              ? t('campos.modulo.horasSinComunidad', {defaultValue: 'Horas: elige la comunidad para traer las suyas, si las tenemos. Si no, las pone el docente desde su norma de currículo.'})
+              : horasPropias && horasPropias.horas === Number(data.h_boa)
+                ? t('campos.modulo.horasDeComunidad', {defaultValue: 'Horas de {{comunidad}}. Fuente: {{fuente}}.', comunidad: horasPropias.comunidad, fuente: horasPropias.fuente})
+                : t('campos.modulo.horasLasPoneElDocente', {defaultValue: 'Horas: las pone el docente desde la norma de currículo de su comunidad.'})}
+          </p>
           <Input
             label={t('campos.modulo.pctPEvContinua', {defaultValue: '% P.Ev. continua'})}
             type="number"

@@ -188,3 +188,16 @@ def test_el_apunte_sobre_el_proyecto_intermodular_llega_a_los_criterios_de_calif
     t = _generar({"config_contexto.proyecto_defensa": "Defensa oral individual ante tres docentes, con rúbrica."})
     assert "Evaluación y defensa del proyecto intermodular: Defensa oral individual ante tres docentes, con rúbrica." in t
     assert "Evaluación y defensa del proyecto intermodular" not in _generar()
+
+
+def test_marco_de_aragon_solo_con_aragon_elegido():
+    t = _generar({"info_modulo.ccaa": "aragon"})
+    assert "Decreto 91/2024, de 5 de junio, del Gobierno de Aragón" in t
+    assert "[[ Completa con el decreto" not in t
+
+
+def test_otra_comunidad_o_ninguna_no_cita_aragon_y_deja_marca():
+    for ccaa, nombre in (("asturias", "Principado de Asturias"), ("", "tu comunidad")):
+        t = _generar({"info_modulo.ccaa": ccaa})
+        assert "del Gobierno de Aragón" not in t
+        assert f"norma de currículo de {nombre} ]]" in t

@@ -141,7 +141,7 @@ export default function AyudaPage() {
       <Sidebar />
       <div className="flex-1 flex flex-col relative z-10 min-w-0">
         <Header breadcrumbSuffix={activeTabCleanLabel} />
-        <div className="flex-1 overflow-y-auto scrollbar-hide">
+        <div id="main-content" role="main" tabIndex={-1} className="flex-1 overflow-y-auto scrollbar-hide">
           <StickyPageHeader icon={Info} title={t('nav.ayuda', { defaultValue: 'Ayuda' })} description={t('pages.ayuda_desc', { defaultValue: 'Guía de inicio, FAQ, acrónimos y contribuciones de la comunidad.' })}>
             <Tabs value={activeTab} onValueChange={setActiveTab} className="flex-1">
               <TabsList className="max-w-full">

@@ -426,6 +426,11 @@
     "legal": "Legal"
   },
   "header": {
+    "plegarMenu": "Collapse or expand the menu",
+    "alumnoEstado": "Status",
+    "alumnoNacimiento": "Date of birth",
+    "manualPantalla": "Manual for this screen",
+    "manualPantallaTitulo": "Manual for this screen (opens on rafaelsanzprades.es)",
     "buscar": "Search...",
     "deshacer": "Undo",
     "rehacer": "Redo",
@@ -908,7 +913,7 @@
       "entornoSocioeconomico": "E.g.: The business fabric of the area stands out for...",
       "infraestructura": "E.g.: Computerized classroom-workshop with 30 workstations...",
       "textoIntroduccion": "Introductory paragraph of the document. If left empty, one is generated automatically with the module name, cycle, arrangement and duration.",
-      "marcoNormativo": "Regulations cited in the introduction. If left blank, the Aragón framework is written: LO 3/2022, RD 659/2023, Decree 91/2024 (amended by Decree 107/2025) and the cycle's curriculum order.",
+      "marcoNormativo": "Regulations cited in the introduction. If left empty: Aragón’s framework in Aragón; elsewhere, the national rules and a gap for your region’s ones.",
       "textoUdsModulo": "Description of how the teaching units are organized. If left empty, it is generated automatically from df_ud."
     },
     "curriculo": {
@@ -1007,7 +1012,7 @@
     },
     "curriculo": {
       "eliminarCe": "Remove CE",
-      "horasTotalesModulo": "Total module hours according to the curriculum (BOA)",
+      "horasTotalesModulo": "Total module hours according to the curriculum",
       "sumaHorasSesiones": "Sum of the hours of all sessions",
       "sumaHorasUd": "Sum of the hours assigned to each UD",
       "recalcularPctRelevancia": "Recalculates each CE's % within the RA based on its relevance (−=half, ==normal, +=double) — a CE with no relevance marked counts as ="
@@ -1936,7 +1941,7 @@
       "familiaProfesional": "Professional family",
       "herramientasRecursosDesc": "Infrastructure, tools and technical materials needed for curriculum development. If you can't find something, add it below as free text.",
       "herramientasRecursosLabel": "Tools, resources and spaces",
-      "horasBoa": "BOA hours",
+      "horasBoa": "Module hours",
       "horasPEvLabel": "P.Ev. hours ({{pev}}%)",
       "horasSemanaClase": "Class hours/week",
       "inclusionResumenTitulo": "Inclusion — general summary",
@@ -2041,7 +2046,13 @@
       "gradoD": "Level D (vocational cycle): up to 4 calls",
       "gradoE": "Level E (specialisation course): 2 calls",
       "reglaAvisoAndalucia": "In Andalusia all learning outcomes, or those set by the teaching programme, must be passed (Evaluation Order, art. 18.1): with \"the average is enough\" you could be passing someone the regulation does not allow to pass.",
-      "reglaAvisoAsturias": "In Asturias, in modules with work placement a student passes only if all learning outcomes linked to it are passed (circular, sections 1.12.4 and 2.4.2). Review this rule and the company tutor assessment."
+      "reglaAvisoAsturias": "In Asturias, in modules with work placement a student passes only if all learning outcomes linked to it are passed (circular, sections 1.12.4 and 2.4.2). Review this rule and the company tutor assessment.",
+      "horasSinComunidad": "Hours: choose your region to load its hours, if we have them. Otherwise, the teacher enters them from the curriculum regulation.",
+      "horasDeComunidad": "Hours for {{comunidad}}. Source: {{fuente}}.",
+      "horasLasPoneElDocente": "Hours: entered by the teacher from the curriculum regulation of their region.",
+      "feoeSinPerfil": "The teacher enters the hours. Choose your region, or a region profile below, to see what its regulation says.",
+      "feoeHabitualBasico": "Basic level module: they are usually done in year 2, but some regions split them between both years.",
+      "feoeHabitual": "Usually fewer hours in year 1 than in year 2. Sometimes all are grouped in year 2, more often at intermediate than at higher level."
     },
     "normativa": {
       "legislacionAutonomica": "Regional legislation ({{comunidad}})",
@@ -2431,7 +2442,8 @@
       "leyendaCompletado": "Completed",
       "leyendaEnCurso": "In progress",
       "leyendaPendiente": "Pending",
-      "progresoRelacionRaUdTitulo": "RA progress by teaching unit"
+      "progresoRelacionRaUdTitulo": "RA progress by teaching unit",
+      "totalModulo": "Module total: {{h}} h"
     },
     "header": {
       "creaOAbreProgramacion": "Create or open a curriculum plan",
@@ -2564,7 +2576,7 @@
       "sinDatosProgramacion": "No curriculum plan data loaded",
       "moduloActivo": "Active module: {{id}}",
       "horasSemanales": "Weekly hours: {{h}} h",
-      "horasBoa": "BOA hours: {{h}} h",
+      "horasBoa": "Module hours: {{h}} h",
       "udTitulo": "Teaching units (UD)",
       "sinUdDefinidas": "No UDs defined",
       "udDefinidas": "{{count}} UDs defined",

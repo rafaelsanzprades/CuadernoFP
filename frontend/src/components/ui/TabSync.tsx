@@ -20,6 +20,7 @@ function TabSyncInner({ activeTab, setActiveTab }: { activeTab?: string, setActi
       const url = new URL(window.location.href);
       url.searchParams.set('tab', activeTab);
       window.history.replaceState(null, '', url.toString());
+      window.dispatchEvent(new CustomEvent('cfp:tab', { detail: activeTab }));
     }
   }, [activeTab]);
   

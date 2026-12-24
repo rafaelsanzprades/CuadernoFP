@@ -23,11 +23,16 @@ import { getApiBase } from "@/services/apiBase";
 
 export default function MetodologiaConfigPage() {
   const { t } = useTranslation();
-  const { activeModuleId, moduleData, setModuleData } = useAppStore();
+  const { activeModuleId, moduleData, setModuleData, dataSource } = useAppStore();
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("estrategias");
 
   useEffect(() => {
+    // Sin módulo activo, o con la demo (que vive en el navegador), no hay nada que pedir al servidor.
+    if (!activeModuleId || dataSource === 'demo') {
+      setLoading(false);
+      return;
+    }
     fetch(`${getApiBase()}/api/module/${activeModuleId}`)
       .then(res => res.json())
       .then(json => {
@@ -49,7 +54,7 @@ export default function MetodologiaConfigPage() {
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, [activeModuleId, setModuleData]);
+  }, [activeModuleId, setModuleData, dataSource]);
 
   const TABS = [
     { id: "estrategias", label: <span className="flex items-center gap-2"><Target className="w-4 h-4 shrink-0" /> {t('tabs.metodologia.metodologia.label', {defaultValue: 'Estrategias e innovación'})}</span>, cleanLabel: t('tabs.metodologia.metodologia.label', {defaultValue: 'Estrategias e innovación'}) },

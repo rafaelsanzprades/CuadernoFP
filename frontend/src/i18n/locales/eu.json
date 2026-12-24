@@ -426,6 +426,11 @@
     "legal": "Legezkoa"
   },
   "header": {
+    "plegarMenu": "Menua tolestu edo zabaldu",
+    "alumnoEstado": "Egoera",
+    "alumnoNacimiento": "Jaiotza-data",
+    "manualPantalla": "Pantaila honen eskuliburua",
+    "manualPantallaTitulo": "Pantailaren eskuliburua (rafaelsanzprades.es-en irekitzen da)",
     "buscar": "Bilatu...",
     "deshacer": "Desegin",
     "rehacer": "Berregin",
@@ -908,7 +913,7 @@
       "entornoSocioeconomico": "Adib: Eremuko enpresa-sarea honengatik nabarmentzen da...",
       "infraestructura": "Adib: Informatikoki hornitutako gela-tailerra, 30 postuko...",
       "textoIntroduccion": "Dokumentuaren sarrera-paragrafoa. Hutsik uzten bada, automatikoki sortzen da moduluaren izena, zikloa, araubidea eta iraupena erabiliz.",
-      "marcoNormativo": "Sarreran aipatzen diren arauak. Hutsik uzten bada, Aragoiko esparrua idazten da: 3/2022 LO, 659/2023 EDa, 91/2024 Dekretua (107/2025 Dekretuak aldatua) eta zikloaren curriculum-agindua.",
+      "marcoNormativo": "Sarreran aipatzen diren arauak. Hutsik utzita: Aragoin, bertako esparrua; gainerakoetan, estatuko arauak eta zure erkidegokoentzako hutsune bat.",
       "textoUdsModulo": "Unitate didaktikoak nola antolatzen diren azaltzen du. Hutsik uzten bada, automatikoki sortzen da df_ud-tik abiatuta."
     },
     "curriculo": {
@@ -1007,7 +1012,7 @@
     },
     "curriculo": {
       "eliminarCe": "CE ezabatu",
-      "horasTotalesModulo": "Moduluaren guztizko orduak curriculumaren arabera (BOA)",
+      "horasTotalesModulo": "Moduluaren ordu guztiak curriculumaren arabera",
       "sumaHorasSesiones": "Saio guztien orduen batura",
       "sumaHorasUd": "UD bakoitzari esleitutako orduen batura",
       "recalcularPctRelevancia": "RAren CE bakoitzaren % berrikalkulatzen du bere garrantziaren arabera (−=erdia, ==normala, +=bikoitza) — garrantzirik markatu gabeko CE batek = balio du"
@@ -1936,7 +1941,7 @@
       "familiaProfesional": "Familia profesionala",
       "herramientasRecursosDesc": "Curriculum-garapenerako beharrezkoak diren azpiegiturak, tresnak eta material teknikoak. Zerbait aurkitzen ez baduzu, gehitu behean testu librean.",
       "herramientasRecursosLabel": "Tresnak, baliabideak eta espazioak",
-      "horasBoa": "BOA orduak",
+      "horasBoa": "Moduluaren orduak",
       "horasPEvLabel": "P.Eb. orduak ({{pev}}%)",
       "horasSemanaClase": "Ordu/aste klase",
       "inclusionResumenTitulo": "Inklusioa — laburpen orokorra",
@@ -2041,7 +2046,13 @@
       "gradoD": "D maila (heziketa-zikloa): 4 deialdi arte",
       "gradoE": "E maila (espezializazio-ikastaroa): 2 deialdi",
       "reglaAvisoAndalucia": "Andaluzian ikaskuntza-emaitza guztiak edo programazioak finkatzen dituenak gainditu behar dira (Ebaluazio Agindua, 18.1 art.): «batez bestekoa aski da» aukerarekin arauak onartzen ez duena gainditzera utz zenezake.",
-      "reglaAvisoAsturias": "Asturiasen, enpresako prestakuntza duten moduluetan, harekin lotutako ikaskuntza-emaitza guztiak gainditzen badira bakarrik gainditzen da (zirkularra, 1.12.4 eta 2.4.2 atalak). Berrikusi arau hau eta tutorearen balorazioa."
+      "reglaAvisoAsturias": "Asturiasen, enpresako prestakuntza duten moduluetan, harekin lotutako ikaskuntza-emaitza guztiak gainditzen badira bakarrik gainditzen da (zirkularra, 1.12.4 eta 2.4.2 atalak). Berrikusi arau hau eta tutorearen balorazioa.",
+      "horasSinComunidad": "Orduak: aukeratu erkidegoa haren orduak kargatzeko, baldin baditugu. Bestela, irakasleak jartzen ditu curriculum-arautik.",
+      "horasDeComunidad": "{{comunidad}}: orduak. Iturria: {{fuente}}.",
+      "horasLasPoneElDocente": "Orduak: irakasleak jartzen ditu bere erkidegoko curriculum-arautik.",
+      "feoeSinPerfil": "Orduak irakasleak jartzen ditu. Aukeratu erkidegoa edo beheragoko erkidego-profil bat, haren arauak dioena ikusteko.",
+      "feoeHabitualBasico": "Oinarrizko mailako modulua: normalean 2. mailan egiten dira, baina erkidego batzuek bi mailetan banatzen dituzte.",
+      "feoeHabitual": "Ohikoa: 1. mailan 2. mailan baino ordu gutxiago. Batzuetan denak 2. mailan biltzen dira, gehiago erdi mailan eta gutxiago goi mailan."
     },
     "normativa": {
       "legislacionAutonomica": "Erkidegoko legedia ({{comunidad}})",
@@ -2431,7 +2442,8 @@
       "leyendaCompletado": "Osatuta",
       "leyendaEnCurso": "Martxan",
       "leyendaPendiente": "Zain",
-      "progresoRelacionRaUdTitulo": "RAen aurrerapena UDen arabera"
+      "progresoRelacionRaUdTitulo": "RAen aurrerapena UDen arabera",
+      "totalModulo": "Modulua guztira: {{h}} h"
     },
     "header": {
       "creaOAbreProgramacion": "Sortu edo ireki programazio bat",
@@ -2564,7 +2576,7 @@
       "sinDatosProgramacion": "Ez da programazio-daturik kargatu",
       "moduloActivo": "Modulu aktiboa: {{id}}",
       "horasSemanales": "Asteko orduak: {{h}} h",
-      "horasBoa": "BOA orduak: {{h}} h",
+      "horasBoa": "Moduluaren orduak: {{h}} h",
       "udTitulo": "Unitate didaktikoak (UD)",
       "sinUdDefinidas": "Ez dago UDrik definituta",
       "udDefinidas": "{{count}} UD definituta",

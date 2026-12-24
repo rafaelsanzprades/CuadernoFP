@@ -337,6 +337,8 @@ export default function AlumnadoPage() {
                 <div className="space-y-3">
                   {df_al.map((al: any, idx: number) => {
                     const isMenor = al.Edad > 0 && al.Edad < 18;
+                    // nombre accesible de cada campo: qué es y de qué alumno (la fila no lleva etiquetas visibles)
+                    const etq = (txt: string) => `${txt.replace(/\.\.\.$/, '')} · ${al.ID}`;
                     const fieldClass = "bg-transparent border-b border-transparent hover:border-[var(--glass-border)] focus:border-accent focus:outline-none transition-colors placeholder:text-muted/40";
 
                     return (
@@ -368,6 +370,7 @@ export default function AlumnadoPage() {
                                 onBlur={handleReordenar}
                                 className={`${fieldClass} flex-1 min-w-0 rounded px-1 py-0.5 font-semibold text-foreground`}
                                 placeholder={t('placeholders.alumnado.apellidos', {defaultValue: 'Apellidos...'})}
+                                aria-label={etq(t('placeholders.alumnado.apellidos', {defaultValue: 'Apellidos...'}))}
                               />
                               <input
                                 type="text"
@@ -376,9 +379,11 @@ export default function AlumnadoPage() {
                                 onBlur={handleReordenar}
                                 className={`${fieldClass} flex-1 min-w-0 rounded px-1 py-0.5 text-foreground`}
                                 placeholder={t('placeholders.alumnado.nombre', {defaultValue: 'Nombre...'})}
+                                aria-label={etq(t('placeholders.alumnado.nombre', {defaultValue: 'Nombre...'}))}
                               />
                               <select
                                 value={al.Estado || "Alta"}
+                                aria-label={etq(t('header.alumnoEstado', {defaultValue: 'Estado'}))}
                                 onChange={(e) => handleUpdateAlumnado(idx, "Estado", e.target.value)}
                                 className={`shrink-0 bg-transparent border border-transparent hover:border-[var(--glass-border)] rounded px-2 py-0.5 text-caption font-semibold focus:outline-none focus:ring-1 focus:ring-accent appearance-none cursor-pointer ${ESTADO_ALUMNO_COLOR[(al.Estado as typeof ESTADOS_ALUMNO[number]) || "Alta"]}`}
                               >
@@ -390,6 +395,7 @@ export default function AlumnadoPage() {
                                 value={al.gev || "general"}
                                 onChange={(e) => handleUpdateAlumnado(idx, "gev", e.target.value)}
                                 title={t('tooltips.alumnado.grupoEvaluacionGev', {defaultValue: 'Grupo de evaluación (GEv)'})}
+                                aria-label={etq(t('tooltips.alumnado.grupoEvaluacionGev', {defaultValue: 'Grupo de evaluación (GEv)'}))}
                                 className="shrink-0 bg-transparent border border-transparent hover:border-[var(--glass-border)] rounded px-2 py-0.5 text-caption font-semibold text-muted focus:outline-none focus:ring-1 focus:ring-accent appearance-none cursor-pointer"
                               >
                                 {gruposEvaluacion.map((g) => (
@@ -410,6 +416,7 @@ export default function AlumnadoPage() {
                                   onChange={(e) => handleUpdateAlumnado(idx, "Edad", e.target.value === "" ? null : Number(e.target.value))}
                                   className={`${fieldClass} w-14`}
                                   placeholder={t('placeholders.alumnado.edad', {defaultValue: 'edad'})}
+                                  aria-label={etq(t('placeholders.alumnado.edad', {defaultValue: 'edad'}))}
                                 />
                                 <span>{t('campos.alumnado.anosSeparador', {defaultValue: 'años ·'})}</span>
                                 <input
@@ -418,6 +425,7 @@ export default function AlumnadoPage() {
                                   onChange={(e) => handleUpdateAlumnado(idx, "Nacimiento", e.target.value)}
                                   className={`${fieldClass} w-28`}
                                   placeholder="DD/MM/YYYY"
+                                  aria-label={etq(t('header.alumnoNacimiento', {defaultValue: 'Fecha de nacimiento'}))}
                                 />
                                 {(() => {
                                   const milestones = computeMilestoneDates(al.Nacimiento);
@@ -448,6 +456,7 @@ export default function AlumnadoPage() {
                                   onChange={(e) => handleUpdateAlumnado(idx, "email", e.target.value)}
                                   className={`${fieldClass} flex-1 min-w-0`}
                                   placeholder={t('placeholders.alumnado.correoEjemplo', {defaultValue: 'correo@ejemplo.com'})}
+                                  aria-label={etq(t('placeholders.alumnado.correoEjemplo', {defaultValue: 'correo@ejemplo.com'}))}
                                 />
                               </span>
 
@@ -459,6 +468,7 @@ export default function AlumnadoPage() {
                                   onChange={(e) => handleUpdateAlumnado(idx, "Movil", e.target.value)}
                                   className={`${fieldClass} flex-1 min-w-0`}
                                   placeholder={t('placeholders.alumnado.telefono', {defaultValue: 'Teléfono'})}
+                                  aria-label={etq(t('placeholders.alumnado.telefono', {defaultValue: 'Teléfono'}))}
                                 />
                               </span>
                             </div>

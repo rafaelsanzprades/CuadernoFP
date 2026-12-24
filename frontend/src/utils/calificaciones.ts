@@ -110,18 +110,18 @@ export interface PerfilComunidad {
 /** Grado básico sin cifras propias del perfil: el 20 % de 2.000 h (400 h), todas en 2.º (lo habitual; Asturias las reparte 200 + 200). */
 export const FEOE_BASICO_GENERAL = { horas_1: 0, horas_2: 400, texto: "Valor orientativo: el 20 % de la duración del ciclo (400 h), todas en 2.º. Algunas comunidades las reparten entre los dos cursos." };
 
-/** Horas FEOE por defecto de 1.º y 2.º: las del perfil si la norma las fija; si no, las de Aragón que usaba la app (140 y 360). */
-export function horasFeoePorDefecto(perfilId: string | undefined, curso: string | undefined, nivel?: string): number {
-  const f = PERFILES_COMUNIDAD.find((p) => p.id === perfilId)?.feoe;
-  if (nivel === "Grado Básico") {
-    const b = f?.basico ?? FEOE_BASICO_GENERAL;
-    return curso === "2º" ? (b.horas_2 ?? FEOE_BASICO_GENERAL.horas_2) : (b.horas_1 ?? FEOE_BASICO_GENERAL.horas_1);
-  }
-  const base = PERFILES_COMUNIDAD[0].feoe!;
-  const sup = nivel === "Grado Superior" ? f?.superior : undefined;
-  const h1 = sup?.horas_1 ?? f?.horas_1 ?? base.horas_1!;
-  const h2 = sup?.horas_2 ?? f?.horas_2 ?? base.horas_2!;
-  return curso === "2º" ? h2 : h1;
+/** Id de perfil de cada valor de «Comunidad / Territorio» (solo difieren los que aquí se listan). */
+const PERFIL_DE_CCAA: Record<string, string> = {
+  "castilla-leon": "castilla-y-leon", "castilla-mancha": "castilla-la-mancha", ceuta: "ceuta-melilla", melilla: "ceuta-melilla",
+};
+
+/** Horas FEOE por defecto de 1.º y 2.º: solo las que fija la norma de la comunidad elegida (o la del perfil si no hay comunidad).
+ * Sin comunidad, o si su norma no las reparte por curso, devuelve 0: las pone el docente. */
+export function horasFeoePorDefecto(perfilId: string | undefined, curso: string | undefined, nivel?: string, ccaa?: string): number {
+  const id = ccaa ? (PERFIL_DE_CCAA[ccaa] ?? ccaa) : perfilId;
+  const f = PERFILES_COMUNIDAD.find((p) => p.id === id)?.feoe;
+  const nivelPropio = nivel === "Grado Básico" ? f?.basico : nivel === "Grado Superior" && f?.superior ? f.superior : f;
+  return (curso === "2º" ? nivelPropio?.horas_2 : nivelPropio?.horas_1) ?? 0;
 }
 
 /** Aviso por faltas según la norma elegida: «perdida» al superar el umbral, «aviso» al alcanzar el de aviso; null si no hay umbral o no se llega. */
@@ -176,6 +176,9 @@ export const PERFILES_COMUNIDAD: PerfilComunidad[] = [
   { id: "extremadura", nombre: "Extremadura", fuente: "Instrucciones 12/2024 (grado medio) y 13/2024 (grado superior) de la Dirección General de FP", config: {},
     feoe: { fuente: "Instrucciones 12/2024 y 13/2024 (cita el RD 659/2023)",
       texto: "Es un intervalo, no una cifra: entre el 25 y el 35 % de la duración total del currículo en régimen general, con el 10-20 % de los RA; dentro de ese rango cada centro fija el porcentaje, y no hay reparto por curso. Escribe en la casilla las horas que decida tu centro." } },
+  { id: "cantabria", nombre: "Cantabria", fuente: "Decreto 87/2026, de 26 de noviembre (BOC 233, 3-12-2026)", config: { ...CONFIG_NOTA_ENTERA, tutor_empresa_modo: "superado" },
+    feoe: { fuente: "Decreto 87/2026, arts. 45.5 y 54.2",
+      texto: "Es un intervalo, no una cifra: en grado medio y superior, entre el 25 y el 35 % de la duración total del currículo en régimen general, con el 10-20 % de los RA, y sin reparto fijo por curso. Si se concentra en 2.º, al menos 500 h. Escribe en la casilla las horas que decida tu centro." } },
   // Perfiles solo de asistencia (sin nota ni tutor: su norma de evaluación no se ha leído entera para la app). Faltas contadas sobre las sesiones registradas.
   { id: "valencia", nombre: "Comunitat Valenciana", fuente: "Orden 8/2025, de 22 de abril (art. 7)", config: { asistencia_perdida_pct: 15, asistencia_aviso_pct: 10 },
     asistencia: { perdida_pct: 15, aviso_pct: 10, fuente: "Orden 8/2025, art. 7.3 y 7.4", nota: "Se pierde la evaluación continua al superar el 15 % de inasistencia; al 10 % el profesorado avisa al tutor." } },
@@ -200,6 +203,8 @@ export const PROYECTO_POR_PERFIL: Record<string, { texto: string; fuente: string
     texto: "Módulo integrador del segundo curso (64 h en grado medio y superior; 66 h en grado básico). Grupal salvo excepciones, con evaluación y calificación individuales y presentación oral ante el equipo docente (puede sumarse el tutor de empresa); se imparte por retos que el equipo fija al empezar el curso." },
   murcia: { fuente: "Orden de 28-07-2026, art. 27",
     texto: "Evaluación continua y formativa, individual aunque el desarrollo sea grupal; en grado medio y superior se presenta oralmente ante el equipo docente, al menos ante dos personas que impartan docencia en el título." },
+  cantabria: { fuente: "Decreto 87/2026, art. 33",
+    texto: "Seguimiento individual y colectivo, a la vez que el resto de los módulos; en grado medio y superior, anual, con 50 horas en cada curso y defensa ante el equipo docente (puede sumarse el tutor de empresa); en grado básico, un único proyecto colaborativo para todo el ciclo." },
   "ceuta-melilla": { fuente: "Órdenes EFD/657/2024 y EFD/659/2024, art. 9",
     texto: "Grupal por defecto; una hora lectiva semanal; retos fijados por el equipo docente cada curso; evaluación continua y formativa, con calificación individual y defensa oral ante el equipo docente (con el tutor de empresa si procede)." },
 };

@@ -426,6 +426,11 @@
     "legal": "Legal"
   },
   "header": {
+    "plegarMenu": "Plega o desplega el menú",
+    "alumnoEstado": "Estat",
+    "alumnoNacimiento": "Data de naixement",
+    "manualPantalla": "Manual d'aquesta pantalla",
+    "manualPantallaTitulo": "Manual de la pantalla (s'obri a rafaelsanzprades.es)",
     "buscar": "Cercar...",
     "deshacer": "Desfer",
     "rehacer": "Refer",
@@ -908,7 +913,7 @@
       "entornoSocioeconomico": "Ex: El teixit empresarial de la zona destaca per...",
       "infraestructura": "Ex: Aula-taller informatitzada amb 30 llocs...",
       "textoIntroduccion": "Paràgraf introductori del document. Si es deixa buit, es genera un automàticament amb el nom del mòdul, cicle, règim i durada.",
-      "marcoNormativo": "Normes que es citen en la introducció. Si es deixa buit, s'escriu el marc d'Aragó: LO 3/2022, RD 659/2023, Decret 91/2024 (modificat pel Decret 107/2025) i l'orde de currículum del cicle.",
+      "marcoNormativo": "Normes que se citen en la introducció. Si es deixa buit: a l’Aragó, el seu marc; en la resta, les normes estatals i un buit per a les de la teua comunitat.",
       "textoUdsModulo": "Descripció de com s'organitzen les unitats didàctiques. Si es deixa buit, es genera automàticament a partir de df_ud."
     },
     "curriculo": {
@@ -1007,7 +1012,7 @@
     },
     "curriculo": {
       "eliminarCe": "Eliminar CE",
-      "horasTotalesModulo": "Hores totals del mòdul segons currículum (BOA)",
+      "horasTotalesModulo": "Hores totals del mòdul segons el currículum",
       "sumaHorasSesiones": "Suma de les hores de totes les sessions",
       "sumaHorasUd": "Suma de les hores assignades a cada UD",
       "recalcularPctRelevancia": "Recalcula el % de cada CE del RA a partir de la seva rellevància (−=meitat, ==normal, +=doble) — un CE sense rellevància marcada compta com ="
@@ -1936,7 +1941,7 @@
       "familiaProfesional": "Família professional",
       "herramientasRecursosDesc": "Infraestructures, eines i materials tècnics necessaris per al desenvolupament curricular. Si no trobes alguna cosa, afegeix-la a sota com a text lliure.",
       "herramientasRecursosLabel": "Eines, recursos i espais",
-      "horasBoa": "Hores BOA",
+      "horasBoa": "Hores del mòdul",
       "horasPEvLabel": "Hores P.Av. ({{pev}}%)",
       "horasSemanaClase": "Hores/setmana de classe",
       "inclusionResumenTitulo": "Inclusió — resum general",
@@ -2041,7 +2046,13 @@
       "gradoD": "Grau D (cicle formatiu): fins a 4 convocatòries",
       "gradoE": "Grau E (curs d'especialització): 2 convocatòries",
       "reglaAvisoAndalucia": "A Andalusia cal superar tots els resultats d'aprenentatge o els que fixe la programació (Ordre d'avaluació, art. 18.1): amb «basta la mitjana» podries aprovar qui la norma no deixa aprovar.",
-      "reglaAvisoAsturias": "A Astúries, en els mòduls amb formació en empresa només s'aprova si se superen tots els resultats d'aprenentatge vinculats (circular, apartats 1.12.4 i 2.4.2). Revisa esta regla i la valoració del tutor."
+      "reglaAvisoAsturias": "A Astúries, en els mòduls amb formació en empresa només s'aprova si se superen tots els resultats d'aprenentatge vinculats (circular, apartats 1.12.4 i 2.4.2). Revisa esta regla i la valoració del tutor.",
+      "horasSinComunidad": "Hores: tria la comunitat per a carregar les seues, si les tenim. Si no, les posa el docent des de la norma de currículum.",
+      "horasDeComunidad": "Hores de {{comunidad}}. Font: {{fuente}}.",
+      "horasLasPoneElDocente": "Hores: les posa el docent des de la norma de currículum de la seua comunitat.",
+      "feoeSinPerfil": "Les hores les posa el docent. Tria la comunitat o un perfil de comunitat més avall per a veure què diu la seua norma.",
+      "feoeHabitualBasico": "Mòdul de grau bàsic: el més habitual és fer-les en 2n, però hi ha comunitats que les repartixen entre els dos cursos.",
+      "feoeHabitual": "El més habitual: menys hores en 1r que en 2n. A vegades s’agrupen totes en 2n, més en grau mitjà i menys en grau superior."
     },
     "normativa": {
       "legislacionAutonomica": "Legislació autonòmica ({{comunidad}})",
@@ -2431,7 +2442,8 @@
       "leyendaCompletado": "Completat",
       "leyendaEnCurso": "En curs",
       "leyendaPendiente": "Pendent",
-      "progresoRelacionRaUdTitulo": "Progrés dels RA segons les UD"
+      "progresoRelacionRaUdTitulo": "Progrés dels RA segons les UD",
+      "totalModulo": "Total del mòdul: {{h}} h"
     },
     "header": {
       "creaOAbreProgramacion": "Crea o obre una programació",
@@ -2564,7 +2576,7 @@
       "sinDatosProgramacion": "Sense dades de programació carregades",
       "moduloActivo": "Mòdul actiu: {{id}}",
       "horasSemanales": "Hores setmanals: {{h}} h",
-      "horasBoa": "Hores BOA: {{h}} h",
+      "horasBoa": "Hores del mòdul: {{h}} h",
       "udTitulo": "Unitats didàctiques (UD)",
       "sinUdDefinidas": "No hi ha UD definides",
       "udDefinidas": "{{count}} UD definides",

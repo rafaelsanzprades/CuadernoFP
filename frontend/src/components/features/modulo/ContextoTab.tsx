@@ -516,7 +516,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             <textarea
               value={config_contexto.marco_normativo || ""}
               onChange={e => handleContextoChange("marco_normativo", e.target.value)}
-              placeholder={t('placeholders.contexto.marcoNormativo', {defaultValue: 'Normas que se citan en la introducción. Si se deja vacío, se escribe el marco de Aragón: LO 3/2022, RD 659/2023, Decreto 91/2024 (modificado por el Decreto 107/2025) y la orden de currículo del ciclo.'})}
+              placeholder={t('placeholders.contexto.marcoNormativo', {defaultValue: 'Normas que se citan en la introducción. Si se deja vacío: en Aragón, su marco; en el resto, las normas estatales y un hueco para las de tu comunidad.'})}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
           </div>

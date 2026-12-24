@@ -112,7 +112,7 @@ export default function LegalPage() {
       <div className="flex-1 flex flex-col relative z-10 min-w-0">
         <Header breadcrumbSuffix={activeTabCleanLabel} />
 
-        <div className="flex-1 overflow-y-auto scrollbar-hide">
+        <div id="main-content" role="main" tabIndex={-1} className="flex-1 overflow-y-auto scrollbar-hide">
           <StickyPageHeader
             icon={Scale}
             title={t('nav.legal', { defaultValue: 'Legal' })}
@@ -264,7 +264,7 @@ export default function LegalPage() {
                   <SectionHeading id="aviso-resumen" number={5}>
                     {t('campos.legal.resumenPracticoTitulo', {defaultValue: 'Resumen práctico para el profesorado'})}
                   </SectionHeading>
-                  <table className="w-full text-body text-left border-collapse">
+                  <table className="w-full text-body text-left border-collapse block overflow-x-auto sm:table">
                     <thead className="text-foreground/90 border-b border-[var(--glass-border)]">
                       <tr>
                         <th className="py-3 font-semibold w-1/2 pr-4">{t('tablas.legal.loQueSiPuedes', {defaultValue: 'Lo que sí puedes hacer'})}</th>
@@ -430,7 +430,7 @@ export default function LegalPage() {
                   <SectionHeading id="cookies-tabla" number={9}>
                     {t('campos.legal.detalleAlmacenamientoTitulo', {defaultValue: 'Detalle de almacenamiento local'})}
                   </SectionHeading>
-                  <table className="w-full text-body text-left border-collapse">
+                  <table className="w-full text-body text-left border-collapse block overflow-x-auto sm:table">
                     <thead className="text-foreground/90 border-b border-[var(--glass-border)]">
                       <tr>
                         <th className="py-3 font-semibold">{t('tablas.legal.clave', {defaultValue: 'Clave'})}</th>

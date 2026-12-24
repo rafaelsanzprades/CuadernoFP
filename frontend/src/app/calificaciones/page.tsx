@@ -97,7 +97,7 @@ export default function AgendaPage() {
       <div className="flex-1 flex flex-col relative z-10 min-w-0">
         <Header breadcrumbSuffix={activeTabCleanLabel} />
 
-        <div className="flex-1 overflow-y-auto scrollbar-hide">
+        <div id="main-content" role="main" tabIndex={-1} className="flex-1 overflow-y-auto scrollbar-hide">
           <StickyPageHeader
             icon={Calendar}
             title={t('nav.calificaciones', { defaultValue: 'Calificaciones' })}

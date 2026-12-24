@@ -47,6 +47,23 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
   }
 
 
+  // Título de la pestaña del navegador por pantalla (la app es de una sola página y todas compartían el mismo)
+  useEffect(() => {
+    const base = '/' + (pathname.split('/')[1] || '');
+    const item = navGroups.flatMap(g => g.items).find(i => i.href.split('?')[0] === base);
+    const nombre = item ? (t('nav.' + base.replace('/', ''), { defaultValue: item.label }) as string) : currentItem;
+    if (!nombre) return;
+    const titulo = nombre + ' · Cuaderno FP';
+    document.title = titulo;
+    // Next vuelve a poner el título general al terminar de hidratar: se vigila unos segundos
+    const tituloEl = document.querySelector('title');
+    if (!tituloEl) return;
+    const vigia = new MutationObserver(() => { if (document.title !== titulo) document.title = titulo; });
+    vigia.observe(tituloEl, { childList: true, characterData: true, subtree: true });
+    const fin = setTimeout(() => vigia.disconnect(), 5000);
+    return () => { clearTimeout(fin); vigia.disconnect(); };
+  }, [pathname, currentItem, t]);
+
   // Autosave Effect for moduleData
   useEffect(() => {
     if (initialLoadRef.current) {

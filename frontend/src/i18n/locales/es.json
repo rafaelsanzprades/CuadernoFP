@@ -166,6 +166,11 @@
     "legal": "Legal"
   },
   "header": {
+    "plegarMenu": "Plegar o desplegar el menú",
+    "alumnoEstado": "Estado",
+    "alumnoNacimiento": "Fecha de nacimiento",
+    "manualPantalla": "Manual de esta pantalla",
+    "manualPantallaTitulo": "Manual de la pantalla (se abre en rafaelsanzprades.es)",
     "buscar": "Buscar...",
     "deshacer": "Deshacer",
     "rehacer": "Rehacer",
@@ -520,12 +525,30 @@
     },
     "modulo": {
       "f1AtencionDiversidadTitulo": "Atención a la diversidad. Adaptaciones no significativas",
-      "marcoInclusionTitulo": "Inclusión. Medidas y anotaciones libres (D 91/2024, art. 29)"
+      "marcoInclusionTitulo": "Inclusión. Medidas y anotaciones libres (D 91/2024, art. 29)",
+      "horasSinComunidad": "Horas: elige la comunidad para traer las suyas, si las tenemos. Si no, las pone el docente desde su norma de currículo.",
+      "horasDeComunidad": "Horas de {{comunidad}}. Fuente: {{fuente}}.",
+      "horasLasPoneElDocente": "Horas: las pone el docente desde la norma de currículo de su comunidad.",
+      "horasBoa": "Horas del módulo",
+      "feoeSinPerfil": "Las horas las pone el docente. Elige la comunidad o un perfil de comunidad más abajo para ver qué dice su norma.",
+      "feoeHabitualBasico": "Módulo de grado básico: lo habitual es hacerlas en 2.º, pero hay comunidades que las reparten entre los dos cursos.",
+      "feoeHabitual": "Lo habitual: menos horas en 1.º que en 2.º. A veces se agrupan todas en 2.º, más en grado medio y menos en grado superior."
+    },
+    "verificacion": {
+      "horasBoa": "Horas del módulo: {{h}} h"
+    },
+    "curriculo": {
+      "totalModulo": "Total del módulo: {{h}} h"
     }
   },
   "archivos": {
     "title": "Archivos",
     "subtitle": "Tus grupos, programaciones y cursos: dónde están, cuáles tienes abiertos y si están completos."
   },
-  "botones": {}
+  "botones": {},
+  "tooltips": {
+    "curriculo": {
+      "horasTotalesModulo": "Horas totales del módulo según el currículo"
+    }
+  }
 }

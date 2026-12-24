@@ -21,10 +21,11 @@ export function NarrativeField({ id, title, description }: NarrativeFieldProps) 
   return (
     <div className="flex flex-col gap-2">
       <div>
-        <h3 className="text-body font-semibold text-foreground">{title}</h3>
+        <h3 id={`narrativa-${id}`} className="text-body font-semibold text-foreground">{title}</h3>
         <p className="text-caption text-muted mt-0.5">{description}</p>
       </div>
       <textarea
+        aria-labelledby={`narrativa-${id}`}
         value={value as string}
         onChange={handleChange}
         className="w-full min-h-[160px] p-4 rounded-md bg-foreground/15 border border-[var(--glass-border)] text-body resize-y focus:outline-none focus:border-info text-foreground"

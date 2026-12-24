@@ -1,4 +1,5 @@
 "use client";
+import { EnlaceManual } from "@/components/layout/EnlaceManual";
 import { ChevronLeft, ChevronRight, CalendarDays, FolderOpen, Hourglass, Save, AlertTriangle, HelpCircle, Cloud, Send, Undo2, Redo2 } from "lucide-react";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -179,16 +180,16 @@ export default function Sidebar() {
       <div className={`px-4 pt-4 pb-1 flex ${isSidebarOpen ? 'justify-between' : 'justify-center'} items-start`}>
         {isSidebarOpen && (
           <div className="flex flex-col w-full pr-2 min-w-0">
-              <Link href="/inicio?tab=bienvenida" onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}>
+              <Link prefetch={false} href="/inicio?tab=bienvenida" onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}>
                 <p className={`text-heading font-extrabold leading-tight transition-colors tracking-tight whitespace-nowrap cursor-pointer ${dataSource === 'demo' ? 'text-warning hover:text-white' : 'text-success hover:text-white'}`}>
                   Cuaderno FP
                 </p>
               </Link>
               <div className="flex flex-col items-start mt-1 w-full gap-1">
-                <Link
+                <Link prefetch={false}
                   href="/archivos?tab=datos"
                   onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}
-                  className="text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity ml-0.5"
+                  className="text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity ml-0.5 min-h-6"
                   style={{ color: dataSource === 'demo' ? 'var(--warning)' : 'var(--success)' }}
                 >
                   <CalendarDays className="w-3.5 h-3.5 shrink-0" />
@@ -203,9 +204,11 @@ export default function Sidebar() {
                     rel="noopener noreferrer"
                     className="p-1.5 rounded-md text-[#229ED9] hover:bg-[#229ED9]/10 transition-colors"
                     title={t('tooltips.header.uneteTelegram', {defaultValue: 'Únete a nuestro grupo de Telegram'})}
+                    aria-label={t('tooltips.header.uneteTelegram', {defaultValue: 'Únete a nuestro grupo de Telegram'})}
                   >
                     <Send className="w-4 h-4" />
                   </a>
+                  <EnlaceManual />
                   <div className="flex items-center gap-1">
                     <button
                       onClick={() => undo()}
@@ -229,7 +232,7 @@ export default function Sidebar() {
               </div>
           </div>
         )}
-        <button onClick={toggleSidebar} className="text-muted hover:text-foreground p-1 rounded-md hover:bg-foreground/10 transition-colors mb-4">
+        <button onClick={toggleSidebar} aria-label={t('header.plegarMenu', {defaultValue: 'Plegar o desplegar el menú'}) as string} aria-expanded={isSidebarOpen} className="text-muted hover:text-foreground p-1 rounded-md hover:bg-foreground/10 transition-colors mb-4">
           {isSidebarOpen ? <ChevronLeft className="w-5 h-5" /> : <ChevronRight className="w-5 h-5" />}
         </button>
       </div>
@@ -256,10 +259,10 @@ export default function Sidebar() {
             </div>
           )}
           {isSidebarOpen && (
-            <Link
+            <Link prefetch={false}
               href="/archivos?tab=datos"
               onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}
-              className="mx-1 text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity"
+              className="mx-1 text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity min-h-6"
               style={{ color: dataSource === 'demo' ? 'var(--warning)' : 'var(--success)' }}
             >
               <FolderOpen className="w-3.5 h-3.5 shrink-0" />
@@ -271,7 +274,7 @@ export default function Sidebar() {
             const basePath = page.href.split('?')[0];
             const translatedLabel = t('nav.' + basePath.replace('/', ''), { defaultValue: page.label });
             const linkContent = (
-              <Link
+              <Link prefetch={false}
                 key={page.href}
                 href={page.href}
                 onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}
@@ -322,10 +325,10 @@ export default function Sidebar() {
                     {translatedBaseTitle}
                   </div>
                   {infoValue && infoValue !== 'CÓDIGO' && infoValue !== 'AÑO' && (
-                    <Link
+                    <Link prefetch={false}
                       href="/archivos?tab=datos"
                       onClick={() => { if (window.innerWidth < 1024) toggleSidebar(); }}
-                      className="mx-1 text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity"
+                      className="mx-1 text-caption font-semibold tracking-wide flex items-center gap-1.5 hover:opacity-80 transition-opacity min-h-6"
                       style={{
                         color: dataSource === 'demo' ? 'var(--warning)' : 'var(--success)',
                       }}
@@ -342,7 +345,7 @@ export default function Sidebar() {
               )}
               {group.items.map((item) => {
                 const linkContent = (
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     onClick={(e) => {
                       if (item.href === "#wizard") {
