@@ -178,7 +178,7 @@ gives false negatives. Better still, render it with real data and grep the *outp
 single-line `[[ ... ]]`/`{{ ... }}` — multi-line `[[ ... ]]` blocks are intentionally left for the
 teacher to hand-edit (documented in the template's own "Instrucciones de uso" section), only
 single-line ones with a real corresponding data field are bugs. Full trace of this specific
-JEG-template investigation lives in the local, gitignored `RF Ideas/00 IDEAS.md` (2026-08-02 entry)
+JEG-template investigation lives in the local, private `C:\GD-rsp\APP-Avance\000 - común\00 IDEAS.md` (2026-08-02 entry)
 — not committed, so it won't be present on a fresh clone or after a machine reset.
 
 `generador_pd_suficiente_tpl.py` (pd=) ships as a correctly-tagged docxtpl template (zero unrendered tags when
@@ -199,7 +199,7 @@ centro/localidad/provincia/comunidad, dual regime, session contents (`df_sesione
 (`df_tareas`), evaluation activities (`df_act`) and the single «características del alumnado» field (Contexto › Alumnado, `textos_pd_caracteristicas_alumnado`). pd- and pd+ got template edits
 (`backend/scripts/ampliar_plantilla_pd_minima_centro.py`, `ampliar_plantilla_jeg_campos.py`, both idempotent); pd= only needed Python
 because its sections are lists. A field is only really «in» a document if a generated-text diff proves it: see
-`APP-www_rsp_es/articulos/12-3-analisis-app-pdx.md` (the comparison table was rebuilt that way on 2026-10-20).
+`APP-PortalRSP/articulos/12-3-analisis-app-pdx.md` (the comparison table was rebuilt that way on 2026-10-20).
 
 To inspect what a `.docx` template actually expects: unzip it (`.docx` is a zip), read
 `word/document.xml`, **strip XML tags before regexing for `{{ }}`** — Word splits text across multiple
@@ -210,7 +210,7 @@ negatives (this bit twice in the same investigation session before the tag-strip
 
 - **Spanish UI text is Sentence case, never Title Case**: "Configuración de instrumentos" not
   "Configuración De Instrumentos" (repo-wide rule, `.agents/AGENTS.md`).
-- **Chapter numbers in `APP-www_rsp_es` collections are automatic.** `generar-claves-fp.py` numbers the chapters 1..N per section when publishing; the epígrafes of each Markdown (`# 21.` / `## 21.1`) keep their own number and are shown with the visible one (`renumerar_epigrafes`, also in the index and in «apartado 3.5» references). The `id`s do not change (they come from the source text), so reordering, adding or deleting chapters never breaks links, index themes (`contenidos/temas/*.json`) or books. Do not edit epígrafe numbers by hand to match.
+- **Chapter numbers in `APP-PortalRSP` collections are automatic.** `generar-claves-fp.py` numbers the chapters 1..N per section when publishing; the epígrafes of each Markdown (`# 21.` / `## 21.1`) keep their own number and are shown with the visible one (`renumerar_epigrafes`, also in the index and in «apartado 3.5» references). The `id`s do not change (they come from the source text), so reordering, adding or deleting chapters never breaks links, index themes (`contenidos/temas/*.json`) or books. Do not edit epígrafe numbers by hand to match.
 - **Typography is 4 tiers only**, aliased in `frontend/src/app/globals.css`: `.text-heading` (2xl),
   `.text-subheading` (lg), `.text-body` (sm), `.text-caption` (xs). Use these classes, not raw
   `text-xs/sm/lg/2xl` Tailwind utilities — they're pure `@apply` aliases kept as the single place to

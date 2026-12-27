@@ -13,7 +13,7 @@
 set -euo pipefail
 
 RAIZ="$(cd "$(dirname "$0")/.." && pwd)"
-WEB="${RSP_ES:-/c/GD-rsp/APP-www_rsp_es}"
+WEB="${RSP_ES:-/c/GD-rsp/APP-PortalRSP}"
 CLAVE="${TAURI_KEY_FILE:-/c/Users/$USERNAME/.tauri/cuadernofp.key}"
 PUBLICAR=0; NOTAS=""; N=""
 while [ $# -gt 0 ]; do
