@@ -104,7 +104,9 @@ export interface PerfilComunidad {
     /** Grado superior, solo si la comunidad fija cifras distintas de las de grado medio (Castilla y León: 90 h en 1.º en medio y 180 h en superior). */
     superior?: { horas_1?: number; horas_2?: number; texto: string } };
   /** Pérdida de la evaluación continua por asistencia, en grados medio y superior presencial: porcentajes de faltas y fuente. */
-  asistencia?: { perdida_pct: number; aviso_pct?: number; fuente: string; nota?: string };
+  asistencia?: { perdida_pct: number; aviso_pct?: number; fuente: string; nota?: string;
+    /** La norma calcula el porcentaje sin las horas del módulo en empresa: siempre, o solo en segundo curso. Vacío = no se descuentan. */
+    sin_horas_empresa?: "siempre" | "segundo" };
 }
 
 /** Grado básico sin cifras propias del perfil: el 20 % de 2.000 h (400 h), todas en 2.º (lo habitual; Asturias las reparte 200 + 200). */
@@ -124,6 +126,15 @@ export function horasFeoePorDefecto(perfilId: string | undefined, curso: string 
   return (curso === "2º" ? nivelPropio?.horas_2 : nivelPropio?.horas_1) ?? 0;
 }
 
+/** Horas del módulo en empresa que la norma manda dejar fuera al calcular el porcentaje de faltas (0 si no lo manda). Usa las horas
+ *  imputadas a este módulo (Módulo › Planes), no `h_feoe`, que son las de todo el curso. */
+export function horasEmpresaDescontables(info: Record<string, any> | undefined, perfilId?: string): number {
+  const id = perfilId || (info?.ccaa ? (PERFIL_DE_CCAA[info.ccaa] ?? info.ccaa) : undefined);
+  const regla = PERFILES_COMUNIDAD.find((p) => p.id === id)?.asistencia?.sin_horas_empresa;
+  if (!regla || (regla === "segundo" && info?.curso !== "2º")) return 0;
+  return Math.max(0, Number(info?.horas_imputadas_feoe) || 0);
+}
+
 /** Aviso por faltas según la norma elegida: «perdida» al superar el umbral, «aviso» al alcanzar el de aviso; null si no hay umbral o no se llega. */
 export function nivelAsistenciaNormativo(pctFaltas: number, config: Pick<ConfigRedondeo, "asistencia_perdida_pct" | "asistencia_aviso_pct">): "perdida" | "aviso" | null {
   const { asistencia_perdida_pct: perdida, asistencia_aviso_pct: aviso } = config;
@@ -135,14 +146,15 @@ export function nivelAsistenciaNormativo(pctFaltas: number, config: Pick<ConfigR
 const CONFIG_NOTA_ENTERA: Partial<ConfigRedondeo> = { nota_aprobado: 5.0, decimales_acta: 0, redondeo_acta: "conservador" };
 
 export const PERFILES_COMUNIDAD: PerfilComunidad[] = [
-  { id: "aragon", nombre: "Aragón", fuente: "Decreto 91/2024 (consolidado con el Decreto 107/2025)", config: { ...CONFIG_NOTA_ENTERA, tutor_empresa_modo: "escala_1_4" },
+  { id: "aragon", nombre: "Aragón", fuente: "Decreto 91/2024 (consolidado con el Decreto 107/2025)", config: { ...CONFIG_NOTA_ENTERA, tutor_empresa_modo: "escala_1_4", asistencia_perdida_pct: 15 },
     feoe: { horas_1: 140, horas_2: 360, fuente: "Decreto 91/2024, art. 56",
       texto: "Dato exacto de la norma: 500 horas en régimen general, en dos periodos (140 h en 1.º y 360 h en 2.º). Si no hay plazas en empresas, previo informe de Inspección y con autorización, se pueden acumular en 2.º (500 h, desde marzo). Turno nocturno o ciclos de tres cursos: 100 h + 100 h + 300 h.",
-      basico: { horas_1: 0, horas_2: 400, texto: "Dato exacto de la norma: 400 h, todas en 2.º (entre marzo y mayo), sin repartir con 1.º." } } },
+      basico: { horas_1: 0, horas_2: 400, texto: "Dato exacto de la norma: 400 h, todas en 2.º (entre marzo y mayo), sin repartir con 1.º." } },
+    asistencia: { perdida_pct: 15, sin_horas_empresa: "siempre", fuente: "Decreto 91/2024, art. 19.5, en la redacción del Decreto 107/2025", nota: "Se pierde la evaluación continua con el 15 % de faltas sobre la duración del módulo, sin contar las horas en empresa. El porcentaje de tu centro está en su Proyecto Curricular." } },
   { id: "andalucia", nombre: "Andalucía", fuente: "Orden de evaluación de 18 de septiembre de 2025", config: { ...CONFIG_NOTA_ENTERA, tutor_empresa_modo: "superado", asistencia_perdida_pct: 20 },
     feoe: { fuente: "Decreto 147/2025, art. 12",
       texto: "Es un intervalo, no una cifra: la norma fija entre el 25 y el 35 % de la duración de la oferta en régimen general (entre el 35 y el 50 % en intensivo), con el 10-20 % de los RA, y no reparte las horas por curso. Escribe en la casilla las horas que decida tu centro." },
-    asistencia: { perdida_pct: 20, fuente: "Decreto 147/2025, art. 27.5, y Orden de evaluación de 18-09-2025", nota: "La evaluación continua exige asistir al menos al 80 % de la duración total del módulo, ámbito o proyecto, contando el centro y la formación en empresa; la app cuenta las sesiones registradas." } },
+    asistencia: { perdida_pct: 20, fuente: "Decreto 147/2025, art. 27.5, y Orden de evaluación de 18-09-2025", nota: "La evaluación continua exige asistir al menos al 80 % de la duración total del módulo, ámbito o proyecto, contando el centro y la formación en empresa; la app cuenta las horas de falta anotadas en clase." } },
   { id: "asturias", nombre: "Asturias", fuente: "Decreto 103/2025, de 25 de agosto", config: { ...CONFIG_NOTA_ENTERA, tutor_empresa_modo: "superado" },
     feoe: { horas_1: 120, horas_2: 380, fuente: "Decreto 103/2025, art. 12",
       texto: "Dato exacto de la norma: 500 horas en régimen general, en dos periodos (120 h en 1.º y 380 h en 2.º). En régimen intensivo son 700 (250 h + 450 h).",
@@ -155,7 +167,7 @@ export const PERFILES_COMUNIDAD: PerfilComunidad[] = [
     feoe: { fuente: "Decreto 20/2026, art. 7.4",
       texto: "Es un intervalo, no una cifra: en grados medio y superior entre el 25 y el 35 % de la duración (en intensivo, del 35 al 50 %), con el 10-20 % de los RA, y sin reparto por curso. Escribe en la casilla las horas que decida tu centro.",
       basico: { texto: "Es un intervalo: entre el 20 y el 35 % de la duración del ciclo, sin reparto por curso en el decreto. Valor orientativo: 400 h (el 20 %), en 2.º." } },
-    asistencia: { perdida_pct: 10, aviso_pct: 6, fuente: "Resolución de 3-07-2026 (DOG 129), apartado cuarto; Orden de 12-07-2011, art. 25", nota: "Se pierde la evaluación continua al acumular el 10 % de faltas del módulo; se avisa por escrito al superar el 6 % de faltas injustificadas. En los módulos de segundo curso solo cuentan las horas en el centro. No se aplica al grado básico en edad de escolarización obligatoria." } },
+    asistencia: { perdida_pct: 10, aviso_pct: 6, sin_horas_empresa: "segundo", fuente: "Resolución de 3-07-2026 (DOG 129), apartado cuarto; Orden de 12-07-2011, art. 25", nota: "Se pierde la evaluación continua al acumular el 10 % de faltas del módulo; se avisa por escrito al superar el 6 % de faltas injustificadas. En los módulos de segundo curso solo cuentan las horas en el centro. No se aplica al grado básico en edad de escolarización obligatoria." } },
   { id: "ceuta-melilla", nombre: "Ceuta y Melilla (gestión del Ministerio)", fuente: "Órdenes EFD/657/2024 y EFD/659/2024 (art. 13)", config: {},
     feoe: { horas_1: 120, horas_2: 380, fuente: "Órdenes EFD/657/2024 (grado medio) y EFD/659/2024 (superior), art. 13.5 y 13.6",
       texto: "El total es exacto (500 h en régimen general; 700 h en intensivo, con 335 h en 1.º y 365 h en 2.º), pero el reparto es un intervalo: en general, de 120 a 240 h en 1.º y de 260 a 380 h en 2.º. La casilla propone el mínimo de 1.º y el máximo de 2.º (120 + 380); escribe las horas de tu centro." } },
@@ -189,7 +201,7 @@ export const PERFILES_COMUNIDAD: PerfilComunidad[] = [
       texto: "Es un intervalo, no una cifra: entre el 25 y el 35 % de la duración total en régimen general (entre el 35 y el 50 % en intensivo), con el 10-20 % de los RA, y sin reparto por curso. Escribe en la casilla las horas que decida tu centro." },
     asistencia: { perdida_pct: 25, fuente: "Orden 19/2026, art. 25.2 y 25.3", nota: "Asistencia mínima del 75 % de las horas de cada módulo (grados C, D y E presencial), condición de la evaluación continua." } },
   { id: "murcia", nombre: "Región de Murcia", fuente: "Orden de 28 de julio de 2026 (art. 4.3)", config: { asistencia_perdida_pct: 30 },
-    asistencia: { perdida_pct: 30, fuente: "Orden de 28-07-2026, art. 4.3", nota: "Se pierde con más del 30 % de faltas, justificadas o no, sobre las horas de la fase de centro del módulo." } },
+    asistencia: { perdida_pct: 30, sin_horas_empresa: "siempre", fuente: "Orden de 28-07-2026, art. 4.3", nota: "Se pierde con más del 30 % de faltas, justificadas o no, sobre las horas de la fase de centro del módulo." } },
 ];
 
 /** Qué fija la norma de cada comunidad sobre el proyecto intermodular (solo las comunidades con la norma leída y no anual). Es una ayuda para la

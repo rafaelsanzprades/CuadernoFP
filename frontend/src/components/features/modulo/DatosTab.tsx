@@ -591,7 +591,7 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
                 </p>
                 {perfil?.asistencia && (
                   <p className="text-caption text-muted">
-                    {t('campos.modulo.perfilAsistencia', {defaultValue: 'Asistencia: {{nota}} ({{fuente}}). Es un dato exacto de la norma, no un intervalo. La alerta de abandono (Sesiones) usa estos porcentajes y cuenta todas las faltas registradas.', nota: perfil.asistencia.nota || '', fuente: perfil.asistencia.fuente})}
+                    {t('campos.modulo.perfilAsistencia', {defaultValue: 'Asistencia: {{nota}} ({{fuente}}). Es un dato exacto de la norma, no un intervalo. La alerta de abandono (Sesiones) usa estos porcentajes sobre las horas del módulo y cuenta todas las faltas registradas.', nota: perfil.asistencia.nota || '', fuente: perfil.asistencia.fuente})}
                   </p>
                 )}
               </div>

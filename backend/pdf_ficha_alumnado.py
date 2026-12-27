@@ -91,8 +91,8 @@ def generar_pdf_ficha_alumnado(info_modulo, al_id, df_al, attendance_summary=Non
     if attendance_summary:
         s = attendance_summary
         elements.append(Paragraph(
-            f"Faltas: <b>{s.get('faltas', 0)}</b>  |  Retrasos: <b>{s.get('retrasos', 0)}</b>  |  "
-            f"% faltas sobre horas lectivas: <b>{s.get('pct_faltas', 0):.1f}%</b>", norm
+            f"Faltas: <b>{s.get('horas_falta', 0):g} h en {s.get('faltas', 0)} días</b>  |  Retrasos: <b>{s.get('retrasos', 0)}</b>  |  "
+            f"% de faltas sobre las horas registradas: <b>{s.get('pct_faltas', 0):.1f}%</b>", norm
         ))
     else:
         elements.append(Paragraph("<i>Datos de asistencia no incluidos en este informe.</i>", sml))
@@ -124,8 +124,8 @@ def generar_docx_ficha_alumnado(info_modulo, al_id, df_al, attendance_summary=No
     if attendance_summary:
         s = attendance_summary
         doc.add_paragraph(
-            f"Faltas: {s.get('faltas', 0)}  |  Retrasos: {s.get('retrasos', 0)}  |  "
-            f"% faltas sobre horas lectivas: {s.get('pct_faltas', 0):.1f}%"
+            f"Faltas: {s.get('horas_falta', 0):g} h en {s.get('faltas', 0)} días  |  Retrasos: {s.get('retrasos', 0)}  |  "
+            f"% de faltas sobre las horas registradas: {s.get('pct_faltas', 0):.1f}%"
         )
     else:
         doc.add_paragraph("Datos de asistencia no incluidos en este informe.")

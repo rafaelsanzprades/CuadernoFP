@@ -5,7 +5,8 @@ import { Card } from "@/components/ui/Card";
 import { useAppStore } from "@/store/useAppStore";
 import { isAlumnoActivo } from "@/utils/alumnado";
 import { calcularNotasJEG, DEFAULT_CONFIG_REDONDEO, filtrarPorGev, nivelAsistenciaNormativo } from "@/utils/calificaciones";
-import { flattenAttendanceLedger } from "@/utils/attendance";
+import { flattenAttendanceLedger, horasDeFalta, horasDelDia } from "@/utils/attendance";
+import { useResumenAsistencia } from "./useResumenAsistencia";
 import { useTranslation } from "react-i18next";
 
 /**
@@ -41,6 +42,7 @@ interface AlumnoAlerta {
 export function AlertaAbandonoTab() {
   const { t } = useTranslation();
   const { cursoData, moduleData } = useAppStore();
+  const { resumenAlumno } = useResumenAsistencia();
   const attendanceData = useMemo(() => flattenAttendanceLedger(cursoData?.attendance_ledger), [cursoData?.attendance_ledger]);
 
   const alumnos = cursoData?.df_al || [];
@@ -61,7 +63,12 @@ export function AlertaAbandonoTab() {
         const registros = attendanceData.filter((r) => r.student_id === id);
         const totalSesiones = registros.length;
         const faltas = registros.filter((r) => r.status === "falta").length;
-        const pctAsistencia = totalSesiones > 0 ? ((totalSesiones - faltas) / totalSesiones) * 100 : 100;
+        // En horas: sobre las registradas (seguimiento) y sobre las del módulo (lo que miran las normas).
+        const horario = cursoData?.horario;
+        const horasRegistradas = registros.reduce((s, r) => s + (horasDelDia(horario, r.date_str) || 1), 0);
+        const horasFalta = registros.reduce((s, r) => s + (r.status === "falta" ? horasDeFalta(cursoData?.attendance_hours, horario, r.date_str, id).horas : 0), 0);
+        const pctAsistencia = horasRegistradas > 0 ? Math.max(0, (horasRegistradas - horasFalta) / horasRegistradas) * 100 : 100;
+        const pctFaltasModulo = resumenAlumno(id).estado.pct;
 
         const notasCalc = calcularNotasJEG(id, filtrarPorGev(df_calificaciones, df_instr, alumno.gev), df_indicadores, df_instr, df_ce, df_ra, config_redondeo);
         const tieneAlgunaNotaPositiva = Object.values(notasCalc.notas_ra).some((v) => typeof v === "number" && v >= config_redondeo.nota_aprobado);
@@ -72,15 +79,15 @@ export function AlertaAbandonoTab() {
         if (totalSesiones <= 10 && faltas >= 7) {
           riesgo = "alto";
           motivo = `${faltas} faltas en las primeras ${totalSesiones} sesiones (posible abandono temprano)`;
-        } else if (nivelAsistenciaNormativo(100 - pctAsistencia, config_redondeo) === "perdida") {
+        } else if (nivelAsistenciaNormativo(pctFaltasModulo, config_redondeo) === "perdida") {
           riesgo = "alto";
-          motivo = `${(100 - pctAsistencia).toFixed(0)}% de faltas: supera el ${config_redondeo.asistencia_perdida_pct}% que fija la norma (pérdida de la evaluación continua)`;
-        } else if (nivelAsistenciaNormativo(100 - pctAsistencia, config_redondeo) === "aviso") {
+          motivo = `${pctFaltasModulo.toFixed(1)}% de faltas sobre las horas del módulo: supera el ${config_redondeo.asistencia_perdida_pct}% que fija la norma (pérdida de la evaluación continua)`;
+        } else if (nivelAsistenciaNormativo(pctFaltasModulo, config_redondeo) === "aviso") {
           riesgo = "medio";
-          motivo = `${(100 - pctAsistencia).toFixed(0)}% de faltas: la norma pide avisar al tutor al llegar al ${config_redondeo.asistencia_aviso_pct}%`;
+          motivo = `${pctFaltasModulo.toFixed(1)}% de faltas sobre las horas del módulo: la norma pide avisar al tutor al llegar al ${config_redondeo.asistencia_aviso_pct}%`;
         } else if (pctAsistencia < 70) {
           riesgo = "alto";
-          motivo = `Solo ${pctAsistencia.toFixed(0)}% de asistencia (${faltas} faltas de ${totalSesiones})`;
+          motivo = `Solo ${pctAsistencia.toFixed(0)}% de asistencia (${horasFalta} h de falta de ${horasRegistradas})`;
         } else if (pctAsistencia < 85) {
           riesgo = "medio";
           motivo = `${pctAsistencia.toFixed(0)}% de asistencia - requiere seguimiento`;
@@ -101,7 +108,7 @@ export function AlertaAbandonoTab() {
       })
       .filter((a: AlumnoAlerta) => a.riesgo !== "bajo")
       .sort((a: AlumnoAlerta, b: AlumnoAlerta) => (a.riesgo === "alto" ? -1 : 1));
-  }, [alumnos, attendanceData, df_calificaciones, df_instr, df_indicadores, df_ce, df_ra, config_redondeo]);
+  }, [alumnos, attendanceData, cursoData, moduleData, df_calificaciones, df_instr, df_indicadores, df_ce, df_ra, config_redondeo]);
 
   const stats = useMemo(() => {
     const total = alumnos.filter(isAlumnoActivo).length;

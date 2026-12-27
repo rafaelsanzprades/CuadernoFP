@@ -2756,7 +2756,7 @@
       "acumEstadoPdevc": "PdEvC status",
       "acumProgreso": "Progress",
       "acumuladoTrimestralTitulo": "Quarterly totals",
-      "acumuladoNota": "PdEvC limit: {{limite}} absences ({{pct}}% of module hours).",
+      "acumuladoNota": "PdEvC limit: {{limite}} h of absence ({{pct}}% of module hours).",
       "alumnadoActivoLabel": "Active students",
       "riesgoAltoLabel": "High risk",
       "riesgoMedioLabel": "Medium risk",

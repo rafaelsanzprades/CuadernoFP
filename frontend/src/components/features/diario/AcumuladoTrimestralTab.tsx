@@ -16,7 +16,7 @@ export function AcumuladoTrimestralTab() {
   return (
     <div className="glass-card p-4 space-y-3">
       <p className="text-caption text-muted">
-        {t('campos.diario.acumuladoNota', { defaultValue: 'Límite de PdEvC: {{limite}} faltas ({{pct}}% de las horas del módulo).', limite: limiteFaltas, pct: p_ev_pct })}
+        {t('campos.diario.acumuladoNota', { defaultValue: 'Límite de PdEvC: {{limite}} h de falta ({{pct}}% de las horas del módulo). Las faltas se cuentan en horas; el asterisco (*) indica días sin detallar, que cuentan enteros.', limite: limiteFaltas, pct: p_ev_pct })}
       </p>
       <div className="overflow-x-auto">
         <table className="w-full text-left text-body">
@@ -42,7 +42,7 @@ export function AcumuladoTrimestralTab() {
                   <td className="p-2 text-center">{r.t1}</td>
                   <td className="p-2 text-center">{r.t2}</td>
                   <td className="p-2 text-center">{r.t3}</td>
-                  <td className="p-2 text-center font-semibold">{r.total}</td>
+                  <td className="p-2 text-center font-semibold">{r.total}{r.sinDetallar > 0 && "*"}</td>
                   <td className="p-2 text-center">{r.retrasos}</td>
                   <td className="p-2"><span className={`px-2 py-0.5 rounded text-caption font-semibold ${r.estado.color}`}>{r.estado.text}</span></td>
                   <td className="p-2"><div className="h-2 rounded bg-foreground/10 overflow-hidden"><div className="h-full bg-warning" style={{ width: `${r.progreso}%` }} /></div></td>

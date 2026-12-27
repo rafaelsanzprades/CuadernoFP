@@ -83,9 +83,10 @@ export function ordenarYRenumerarAlumnado<T extends Record<string, any>>(curso: 
   for (const clave of ["df_eval", "df_feoe", "df_calificaciones", "historial_calificaciones", "df_reclamaciones"]) {
     if (clave in next) next[clave] = remapFilas(next[clave], mapa);
   }
-  if (next.attendance_ledger) {
-    next.attendance_ledger = Object.fromEntries(
-      Object.entries(next.attendance_ledger).map(([fecha, dia]) => [fecha, remapClaves(dia, mapa)])
+  for (const clave of ["attendance_ledger", "attendance_hours"]) {
+    if (!next[clave]) continue;
+    next[clave] = Object.fromEntries(
+      Object.entries(next[clave]).map(([fecha, dia]) => [fecha, remapClaves(dia, mapa)])
     );
   }
   if (next.profesional_ledger) next.profesional_ledger = remapClaves(next.profesional_ledger, mapa);
@@ -116,9 +117,10 @@ export function eliminarAlumnado<T extends Record<string, any>>(curso: T, id: st
   for (const clave of ["df_eval", "df_feoe", "df_calificaciones", "historial_calificaciones", "df_reclamaciones"]) {
     if (Array.isArray(next[clave])) next[clave] = next[clave].filter((f: any) => !CAMPOS_ID.some((c) => f?.[c] === id));
   }
-  if (next.attendance_ledger) {
-    next.attendance_ledger = Object.fromEntries(
-      Object.entries(next.attendance_ledger).map(([fecha, dia]: [string, any]) => {
+  for (const clave of ["attendance_ledger", "attendance_hours"]) {
+    if (!next[clave]) continue;
+    next[clave] = Object.fromEntries(
+      Object.entries(next[clave]).map(([fecha, dia]: [string, any]) => {
         const { [id]: _quitado, ...resto } = dia || {};
         return [fecha, resto];
       })

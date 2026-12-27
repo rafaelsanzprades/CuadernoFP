@@ -73,3 +73,50 @@ export function withAttendanceStatus(
   next[dateStr] = dia;
   return next;
 }
+
+/**
+ * Horas que falta cada alumno/a cada día: { [fecha_ISO]: { [alumno_ID]: horas } }, en cursoData.attendance_hours.
+ * Va aparte del ledger de estados para que los cursos anteriores a 2026-12-27 sigan abriéndose: una falta sin horas
+ * anotadas cuenta como el día completo y se marca «sin detallar».
+ */
+export interface AttendanceHours {
+  [dateStr: string]: { [studentId: string]: number };
+}
+
+const DIAS_HORARIO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+
+/** Horas de clase del módulo un día (aaaa-mm-dd), según el horario semanal. */
+export function horasDelDia(horario: Record<string, unknown> | undefined, dateStr: string): number {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return 0;
+  return Number(horario?.[DIAS_HORARIO[new Date(y, m - 1, d).getDay()]]) || 0;
+}
+
+/** Horas de una falta ya marcada. `detallada` es false si el día tiene varias horas y no se anotó a cuántas faltó. */
+export function horasDeFalta(
+  horas: AttendanceHours | undefined,
+  horario: Record<string, unknown> | undefined,
+  dateStr: string,
+  studentId: string
+): { horas: number; detallada: boolean } {
+  const anotadas = horas?.[dateStr]?.[studentId];
+  if (typeof anotadas === "number" && anotadas > 0) return { horas: anotadas, detallada: true };
+  const delDia = horasDelDia(horario, dateStr) || 1;
+  return { horas: delDia, detallada: delDia <= 1 };
+}
+
+/** Nuevo registro de horas con las de un alumno/a en una fecha (o sin ellas, si es null o 0). */
+export function withAttendanceHours(
+  horas: AttendanceHours | undefined,
+  dateStr: string,
+  studentId: string,
+  valor: number | null
+): AttendanceHours {
+  const next: AttendanceHours = { ...(horas || {}) };
+  const dia = { ...(next[dateStr] || {}) };
+  if (!valor) delete dia[studentId];
+  else dia[studentId] = valor;
+  if (Object.keys(dia).length) next[dateStr] = dia;
+  else delete next[dateStr];
+  return next;
+}

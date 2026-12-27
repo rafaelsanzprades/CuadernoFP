@@ -68,7 +68,7 @@ const ALLOWED_CURSO_KEYS = [
   // Histórico de cambios de calificación (ítem 33) y reclamaciones (ítem 34)
   'historial_calificaciones', 'df_reclamaciones',
   // Seguimiento diario y asistencia
-  'daily_ledger', 'attendance_ledger', 'profesional_ledger',
+  'daily_ledger', 'attendance_ledger', 'attendance_hours', 'profesional_ledger',
   // Horario y fechas (van en .fpc como datos del curso)
   'horario', 'info_fechas', 'calendar_notes',
   // Configuración

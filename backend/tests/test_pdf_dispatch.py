@@ -10,7 +10,7 @@ import zipfile
 
 import pytest
 
-from pdf_dispatch import DocError, generar_documento
+from pdf_dispatch import DocError, _compute_attendance_summary, generar_documento
 
 DEMO = os.path.join(os.path.dirname(__file__), "..", "..", "frontend", "public", "demo")
 FPC = "202526 C 1A-GM 0237-ICTVE.fpc"
@@ -289,3 +289,18 @@ def test_tope_suspenso_nunca_llega_a_aprobado_en_el_acta():
     for modo in ("conservador", "cercano", "abajo", "arriba"):
         conf = {"nota_aprobado": 5.0, "decimales_acta": 0, "redondeo_acta": modo}
         assert nota_acta(tope_suspenso(conf), conf) < 5
+
+
+def test_faltas_en_horas():
+    # Lunes de 3 h y martes de 2 h: una falta de 1 h, otra sin detallar (cuenta el día entero), un retraso y una asistencia.
+    curso = {
+        "horario": {"Lun": 3, "Mar": 2},
+        "attendance_ledger": {
+            "2026-01-12": {"AN01": "falta"}, "2026-01-13": {"AN01": "falta"},
+            "2026-01-19": {"AN01": "retraso"}, "2026-01-20": {"AN01": "presente"},
+        },
+        "attendance_hours": {"2026-01-12": {"AN01": 1}},
+    }
+    r = _compute_attendance_summary(curso, "AN01")
+    assert (r["faltas"], r["horas_falta"], r["retrasos"]) == (2, 3, 1)
+    assert r["pct_faltas"] == pytest.approx(30)

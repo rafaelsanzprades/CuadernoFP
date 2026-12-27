@@ -11,6 +11,7 @@ Por eso este módulo no puede importar fastapi, sqlalchemy ni models, y recibe e
 catálogo ya resuelto (curriculo_data, grado_info) en vez de consultarlo.
 """
 import logging
+from datetime import date
 from typing import Any, Dict, Optional, Tuple
 
 import pandas as pd
@@ -33,18 +34,32 @@ def _compute_attendance_summary(curso_data: Dict[str, Any], al_id: str):
     """Resumen best-effort de asistencia para la Ficha individual. La
     asistencia vive en curso_data["attendance_ledger"] (local, como el resto
     del curso). Estructura del ledger:
-    { fecha: { alumno_id: "presente"|"falta"|"retraso"|"" } }."""
+    { fecha: { alumno_id: "presente"|"falta"|"retraso"|"" } }. Las horas de cada
+    falta están en curso_data["attendance_hours"]; sin dato, cuenta el día completo
+    según el horario (igual que frontend/src/utils/attendance.ts)."""
     ledger = curso_data.get("attendance_ledger") or {}
     if not ledger:
         return None
-    estados = [dia.get(al_id) for dia in ledger.values() if isinstance(dia, dict) and dia.get(al_id)]
+    registros = {f: dia[al_id] for f, dia in ledger.items() if isinstance(dia, dict) and dia.get(al_id)}
+    estados = list(registros.values())
     if not estados:
         return None
     faltas = sum(1 for s in estados if s == "falta")
     retrasos = sum(1 for s in estados if s == "retraso")
-    total = len(estados)
-    pct_faltas = (faltas / total * 100) if total else 0.0
-    return {"faltas": faltas, "retrasos": retrasos, "pct_faltas": pct_faltas}
+    horario = curso_data.get("horario") or {}
+    horas = curso_data.get("attendance_hours") or {}
+
+    def horas_dia(fecha: str) -> float:
+        try:
+            dia = ("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom")[date.fromisoformat(fecha[:10]).weekday()]
+            return float(horario.get(dia) or 0) or 1.0
+        except (TypeError, ValueError):
+            return 1.0
+
+    total = sum(horas_dia(f) for f in registros)
+    horas_falta = sum(float((horas.get(f) or {}).get(al_id) or 0) or horas_dia(f) for f, s in registros.items() if s == "falta")
+    pct_faltas = (horas_falta / total * 100) if total else 0.0
+    return {"faltas": faltas, "horas_falta": horas_falta, "retrasos": retrasos, "pct_faltas": pct_faltas}
 
 
 def generar_documento(

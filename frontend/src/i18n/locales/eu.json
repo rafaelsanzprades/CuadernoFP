@@ -2756,7 +2756,7 @@
       "acumEstadoPdevc": "PdEvC egoera",
       "acumProgreso": "Aurrerapena",
       "acumuladoTrimestralTitulo": "Hiruhileko metatua",
-      "acumuladoNota": "PdEvC muga: {{limite}} hutsegite (moduluaren orduen %{{pct}}).",
+      "acumuladoNota": "PdEvC muga: {{limite}} hutsegite-ordu (moduluaren orduen %{{pct}}).",
       "alumnadoActivoLabel": "Ikasle aktiboak",
       "riesgoAltoLabel": "Arrisku altua",
       "riesgoMedioLabel": "Arrisku ertaina",

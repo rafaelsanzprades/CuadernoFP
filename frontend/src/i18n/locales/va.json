@@ -2756,7 +2756,7 @@
       "acumEstadoPdevc": "Estat PdEvC",
       "acumProgreso": "Progrés",
       "acumuladoTrimestralTitulo": "Acumulat trimestral",
-      "acumuladoNota": "Límit de PdEvC: {{limite}} faltes ({{pct}}% de les hores del mòdul).",
+      "acumuladoNota": "Límit de PdEvC: {{limite}} h de falta ({{pct}}% de les hores del mòdul).",
       "alumnadoActivoLabel": "Alumnat actiu",
       "riesgoAltoLabel": "Risc alt",
       "riesgoMedioLabel": "Risc mitjà",

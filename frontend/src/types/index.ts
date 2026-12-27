@@ -325,6 +325,8 @@ export const CursoDataSchema = z.object({
   // (Ítem 45, 00 IDEAS.md) porque contradecía "el servidor es ciego".
   // Forma: { [fecha_ISO]: { [alumno_ID]: "presente"|"falta"|"retraso"|"" } }
   attendance_ledger: z.record(z.string(), z.any()).optional(),
+  // Horas que falta cada alumno/a cada día: { [fecha_ISO]: { [alumno_ID]: horas } }. Sin dato = el día completo (utils/attendance.ts).
+  attendance_hours: z.record(z.string(), z.record(z.string(), z.number())).optional(),
   profesional_ledger: z.record(z.string(), z.any()).optional(),
   horario: z.record(z.string(), z.any()).optional(),
   info_fechas: z.record(z.string(), z.any()).optional(),
