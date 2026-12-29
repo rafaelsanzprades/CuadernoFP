@@ -1,4 +1,3 @@
-mod credentials;
 mod sidecar;
 
 use std::sync::Mutex;
@@ -14,8 +13,6 @@ pub fn run() {
         // diálogos (recientes), en vez de dar acceso a todo el disco con un ámbito `**`.
         .plugin(tauri_plugin_persisted_scope::init())
         .plugin(tauri_plugin_store::Builder::new().build())
-        .plugin(tauri_plugin_oauth::init())
-        .plugin(tauri_plugin_http::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .manage(sidecar::BackendPort(Mutex::new(None)))
@@ -23,9 +20,6 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             sidecar::get_backend_port,
             sidecar::detener_backend,
-            credentials::store_credential,
-            credentials::get_credential,
-            credentials::delete_credential,
         ])
         .setup(|app| {
             if cfg!(debug_assertions) {

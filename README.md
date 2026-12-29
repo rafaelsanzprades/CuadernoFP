@@ -23,7 +23,7 @@ La aplicación se estructura en un menú principal con tres grandes bloques de t
 
 ### 📁 1. General
 Espacio para la administración global. Gestiona tus entornos activos, explora el catálogo de ciclos, visualiza la agenda y genera informes en PDF.
-- **Entorno de trabajo:** Gestión de las programaciones didácticas, cursos y base de datos activa. Integración con Google Drive y OneDrive para sincronización en la nube.
+- **Entorno de trabajo:** Gestión de las programaciones didácticas, cursos y base de datos activa. Copia en Google Drive desde la versión web; en la de escritorio, guardando en la carpeta de Google Drive u OneDrive del equipo.
 - **Ciclos formativos:** Catálogo oficial de Ciclos Formativos (Grados Básico, Medio y Superior).
 - **Agenda de clase:** Revisa lo que toca impartir hoy y el estado general de tu clase.
 - **Documentos y descargas:** Generador de reportes PDF (seguimiento, boletines, planificación) listos para descargar o imprimir.

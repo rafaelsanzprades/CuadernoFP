@@ -376,6 +376,8 @@ export interface FileSource {
   fileRef?: FileRef;
   driveFileId?: string;
   fileName?: string;
+  /** Distingue en Drive un documento que aún no tiene fichero propio (services/nombreArchivo.ts) */
+  marca?: string;
 }
 
 export interface Family {

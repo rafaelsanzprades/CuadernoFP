@@ -2,10 +2,10 @@ import { test, expect, Page } from '@playwright/test';
 import { abrirConDemo } from './helpers';
 
 // Google simulado: nunca se llama al de verdad. `estado` es lo que responde Drive.
-type Google = { estado: number | 'sinred'; subidas: string[]; existe: boolean };
+type Google = { estado: number | 'sinred'; subidas: string[]; nombres: string[]; existe: boolean };
 
 async function prepararGoogle(page: Page): Promise<Google> {
-  const g: Google = { estado: 200, subidas: [], existe: false };
+  const g: Google = { estado: 200, subidas: [], nombres: [], existe: false };
   await page.route('https://accounts.google.com/gsi/client', (r) => r.fulfill({
     contentType: 'text/javascript',
     body: `window.google={accounts:{oauth2:{revoke(){},initTokenClient:(c)=>({requestAccessToken:()=>c.callback({access_token:'prueba'})})}}};`,
@@ -18,6 +18,7 @@ async function prepararGoogle(page: Page): Promise<Google> {
     if (g.estado === 'sinred') return r.abort();
     if (g.estado !== 200) return r.fulfill({ status: g.estado, json: {}, headers: cors });
     if (url.includes('/upload/')) { g.subidas.push(r.request().method()); g.existe = true; return r.fulfill({ json: { id: '1' }, headers: cors }); }
+    g.nombres.push(/name='(.*?)'/.exec(new URL(url).searchParams.get('q') || '')?.[1] || '');
     return r.fulfill({ json: { files: g.existe ? [{ id: '1' }] : [] }, headers: cors });
   });
   return g;
@@ -112,4 +113,62 @@ test('solo pide el Client ID si la app no trae el suyo', async ({ page }) => {
     await expect(page.getByText('Introduce tu Google Client ID primero.')).toBeVisible();
     await expect(page.getByText('Credenciales OAuth')).toBeVisible();
   }
+});
+
+test('en la app de escritorio no se conectan cuentas: se explica la carpeta de la nube', async ({ page }) => {
+  await abrirConDemo(page, '/inicio');
+  await page.addInitScript(() => { (window as unknown as { isTauri: boolean }).isTauri = true; });
+  await page.goto('/archivos?tab=nube');
+  await expect(page.getByRole('heading', { name: 'Guarda en tu carpeta de Google Drive u OneDrive' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Conectar cuenta' })).toHaveCount(0);
+  await expect(page.getByText('Client ID')).toHaveCount(0);
+  await page.locator('main').screenshot({ path: 'test-results/nube-escritorio.png' });
+});
+
+/** Conecta, espera a que suban los dos documentos abiertos y devuelve sus nombres en Drive. */
+async function nombresSubidos(page: Page, g: Google) {
+  g.nombres.length = 0;
+  await page.getByRole('button', { name: 'Volver a conectar' }).click();
+  await expect.poll(() => new Set(g.nombres).size).toBe(2);
+  await page.keyboard.press('Control+s');
+  await expect(page.getByText('Guardado con éxito').first()).toBeVisible();
+  return [...new Set(g.nombres)].sort();
+}
+
+test('dos documentos sin nombre no se sustituyen en Drive, y cada uno conserva el suyo', async ({ page }) => {
+  const g = await prepararGoogle(page);
+  const vacio = { moduleData: null, cursoData: null, activeModuleId: '', activeCursoId: '' };
+  await abrirConDriveConectado(page, '/archivos?tab=nube', vacio);
+  const primero = await nombresSubidos(page, g);
+  expect(primero[0]).toMatch(/^sin-nombre-curso-\d{8}-[a-z]{7}\.fpc$/);
+  expect(primero[1]).toMatch(/^sin-nombre-pd-\d{8}-[a-z]{7}\.fpp$/);
+
+  // Tras recargar sigue siendo el mismo documento: mismo nombre
+  await page.reload();
+  expect(await nombresSubidos(page, g)).toEqual(primero);
+
+  // Otro documento en blanco: otro nombre
+  await page.goto('/manifest.json');
+  expect(await editarAlmacen(page, vacio)).toBe(true);
+  await page.goto('/archivos?tab=nube');
+  const segundo = await nombresSubidos(page, g);
+  expect(segundo.filter((n) => primero.includes(n))).toEqual([]);
+});
+
+test('un documento con fichero propio sube con el nombre de ese fichero; los de ejemplo no suben', async ({ page }) => {
+  const g = await prepararGoogle(page);
+  await abrirConDriveConectado(page, '/archivos?tab=nube', {
+    pdFileSource: { type: 'local', fileName: 'Mi programación.fpp' }, cursoFileSource: { type: 'local', fileName: 'Mi curso.json' },
+  });
+  expect(await nombresSubidos(page, g)).toEqual(['Mi curso.fpc', 'Mi programación.fpp']);
+
+  await page.goto('/manifest.json');
+  expect(await editarAlmacen(page, { dataSource: 'demo', pdFileSource: { type: 'none' }, cursoFileSource: { type: 'none' } })).toBe(true);
+  await page.goto('/archivos?tab=nube');
+  g.nombres.length = 0;
+  await expect(page.getByText('Conexión caducada')).toBeVisible();
+  await page.keyboard.press('Control+s');
+  await expect(page.getByText('Guardado con éxito')).toBeVisible();
+  await expect(page.getByText(caducado)).toHaveCount(0);
+  expect(g.nombres).toEqual([]);
 });

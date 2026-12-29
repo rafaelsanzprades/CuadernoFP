@@ -3,13 +3,11 @@
 import { useAppStore } from "@/store/useAppStore";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { CheckCircle2, Cloud, CloudOff, Info, RefreshCw, XCircle, Key } from "lucide-react";
+import { CheckCircle2, Cloud, CloudOff, RefreshCw, XCircle, Key } from "lucide-react";
 import toast from "react-hot-toast";
 import { driveService } from "@/services/driveService";
 import { limpiarAvisoDrive } from "@/services/driveSync";
-import { connectGoogleDrive, disconnectGoogleDrive } from "@/services/nativeOAuth";
 import { clientIdDeLaApp, clientIdGoogle } from "@/config/google";
-import { isTauri } from "@tauri-apps/api/core";
 import { useMounted } from "@/hooks/useMounted";
 import { Input } from "@/components/ui/Input";
 import { useTranslation } from "react-i18next";
@@ -22,7 +20,7 @@ export function GoogleDriveSyncPanel() {
     driveAviso, saveModuleData, saveCursoData
   } = useAppStore();
   const { t } = useTranslation();
-  const caducada = montado && isDriveConnected && (driveAviso === 'sesion' || (!isTauri() && !driveService.tieneSesionWeb()));
+  const caducada = montado && isDriveConnected && (driveAviso === 'sesion' || !driveService.tieneSesion());
 
   /** Tras conectar se sube ya lo que esté abierto: puede haber cambios que no llegaron a Drive. */
   const alConectar = async (email?: string) => {
@@ -49,21 +47,6 @@ export function GoogleDriveSyncPanel() {
 
     toast.loading(t('toasts.googleDrive.conectando', {defaultValue: "Conectando con Google Drive..."}), { id: "drive-connect" });
 
-    // Bajo Tauri, el popup de Google Identity Services (driveService.login)
-    // no puede funcionar -- depende de un origen http(s) real ya registrado
-    // en Google, y el origen del webview de Tauri no lo es. Login nativo por
-    // navegador del sistema + loopback en su lugar (Fase 7 del plan Tauri).
-    if (isTauri()) {
-      try {
-        const result = await connectGoogleDrive(clientId);
-        await alConectar(result.email);
-      } catch (e) {
-        console.error("Error conectando Google Drive (nativo)", e);
-        toast.error(t('toasts.googleDrive.errorConectar', {defaultValue: "Fallo al conectar con Google Drive."}), { id: "drive-connect" });
-      }
-      return;
-    }
-
     const result = await driveService.login(clientId);
 
     if (result.success) {
@@ -74,11 +57,7 @@ export function GoogleDriveSyncPanel() {
   };
 
   const handleDisconnect = () => {
-    if (isTauri()) {
-      disconnectGoogleDrive().catch(() => {});
-    } else {
-      driveService.logout();
-    }
+    driveService.logout();
     setDriveConnected(false);
     setDriveUserEmail(null);
     setAutoSyncDrive(false);
@@ -190,12 +169,6 @@ export function GoogleDriveSyncPanel() {
               <p className="text-body text-muted">
                 {t('campos.cloud.introduceClientIdPre', {defaultValue: 'Introduce el'})} <strong>Client ID</strong> {t('campos.cloud.introduceClientIdPost', {defaultValue: 'de tu proyecto de Google Cloud para autorizar la aplicación. Este dato se guarda en tu navegador de forma segura.'})}
               </p>
-              {montado && isTauri() && (
-                <p className="text-caption text-muted flex items-start gap-2 bg-background/50 rounded-lg p-3 border border-[var(--glass-border)]">
-                  <Info className="w-4 h-4 shrink-0 mt-0.5" />
-                  {t('campos.cloud.clientIdTauriHint', {defaultValue: 'En la app de escritorio (Tauri) necesitas un Client ID de tipo "Desktop app", distinto del que usas en el navegador — puedes registrarlo en el mismo proyecto de Google Cloud.'})}
-                </p>
-              )}
               <Input
                 type="password"
                 placeholder={t('campos.cloud.clientIdPlaceholder', {defaultValue: 'Ej: 123456789-abcde.apps.googleusercontent.com'})}

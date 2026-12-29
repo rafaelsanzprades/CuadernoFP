@@ -89,7 +89,9 @@ defensively unwrap with `Array.isArray(...) ? arr[0] : arr` — replicate that g
   `services/cifrado.ts`); no support for the old CryptoJS format. The web version's IndexedDB working
   copy of `moduleData`/`cursoData` is deliberately NOT encrypted (documented for teachers in the Manual
   1.4.4 / 14.2.4 on rafaelsanzprades.es — keep both in sync when this changes). OneDrive can sign in but
-  nothing uploads to it yet; only Google Drive syncs.
+  nothing uploads to it yet; only Google Drive syncs, and only in the web app, never
+  with demo data. Drive files are matched by name: always take it from `services/nombreArchivo.ts`, or two documents overwrite each other. The desktop app connects no
+  accounts: the user saves into a folder synced by Google Drive/OneDrive (`CarpetaNubePanel.tsx`).
 - `zundo` (`temporal`) — undo/redo, scoped only to `moduleData` / `cursoData` / `globalData`, 1s
   debounce, 20-step history. Use `useTemporalStore` to read undo/redo state.
 

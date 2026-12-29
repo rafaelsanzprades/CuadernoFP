@@ -240,7 +240,8 @@
       },
       "nube": {
         "label": "Cloud",
-        "desc": "Connect Google Drive or OneDrive."
+        "desc": "Connect Google Drive or OneDrive.",
+        "descEscritorio": "Save your files in a folder that uploads to your cloud by itself."
       }
     },
     "catalogo": {
@@ -2120,20 +2121,22 @@
       "introduceClientIdPre": "Enter the",
       "introduceClientIdPost": "of your Google Cloud project to authorize the application. This data is stored securely in your browser.",
       "clientIdPlaceholder": "E.g.: 123456789-abcde.apps.googleusercontent.com",
-      "clientIdTauriHint": "In the desktop app (Tauri) you need a \"Desktop app\" type Client ID, different from the one you use in the browser — you can register it in the same Google Cloud project.",
       "moduloDesconocido": "Unknown module",
       "cursoDemoNombre": "Demo course",
       "usuarioMicrosoft": "Microsoft user",
       "oneDriveDescripcion": "Save your .fpp and .fpc files to your Microsoft OneDrive account. (Requires registration in the Azure portal).",
-      "oneDriveProximamente": "Coming soon",
-      "oneDriveNoDisponibleTauri": "Not yet available in the desktop app -- still works in the web version.",
       "sincronizandoCuentaMicrosoft": "Syncing with Microsoft account",
       "iniciaSesionMicrosoft": "Sign in with Microsoft",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Client ID of your app registered in Entra ID (Azure).",
-      "azureClientIdTauriHint": "In the desktop app (Tauri) you need a Client ID registered as \"Mobile and desktop applications\" in Azure, different from the one you use in the browser.",
       "conexionCaducada": "Connection expired",
-      "conexionCaducadaDesc": "Reconnect your account to keep uploading to Drive."
+      "conexionCaducadaDesc": "Reconnect your account to keep uploading to Drive.",
+      "carpetaTitulo": "Save in your Google Drive or OneDrive folder",
+      "carpetaDescripcion": "The desktop app does not need any account: just save your files in a folder that already uploads by itself.",
+      "carpetaPaso1": "Install Google Drive for desktop, or use OneDrive, which usually comes with Windows, and sign in with your account.",
+      "carpetaPaso2": "In Files › Data, click “Save as” (the copy icon, next to “Save”) for the programme and the course, and choose a folder in your Google Drive or OneDrive.",
+      "carpetaPaso3": "Work as usual: each time a file is saved, that program uploads it to your cloud.",
+      "carpetaAviso": "Before continuing on another computer, wait for the upload to finish, and do not open the same file on two computers at once. If it contains student data, turn on encryption in Home › Your privacy and only use a cloud your school allows."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Or start from a programme shared by other teachers, with no school or student data:",

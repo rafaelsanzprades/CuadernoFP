@@ -240,7 +240,8 @@
       },
       "nube": {
         "label": "Hodeia",
-        "desc": "Konektatu Google Drive edo OneDrive."
+        "desc": "Konektatu Google Drive edo OneDrive.",
+        "descEscritorio": "Gorde zure fitxategiak zure hodeira bere kabuz igotzen den karpeta batean."
       }
     },
     "catalogo": {
@@ -2120,20 +2121,22 @@
       "introduceClientIdPre": "Sartu",
       "introduceClientIdPost": "zure Google Cloud proiektukoa, aplikazioa baimentzeko. Datu hori zure nabigatzailean gordetzen da modu seguruan.",
       "clientIdPlaceholder": "Adib: 123456789-abcde.apps.googleusercontent.com",
-      "clientIdTauriHint": "Mahaigaineko aplikazioan (Tauri) \"Desktop app\" motako Client ID bat behar duzu, nabigatzailean erabiltzen duzunaz bestelakoa — Google Cloud proiektu berean erregistra dezakezu.",
       "moduloDesconocido": "Modulu ezezaguna",
       "cursoDemoNombre": "Demo ikastaroa",
       "usuarioMicrosoft": "Microsoft erabiltzailea",
       "oneDriveDescripcion": "Gorde zure .fpp eta .fpc fitxategiak zure Microsoft OneDrive kontuan. (Azure ataritan izena ematea eskatzen du).",
-      "oneDriveProximamente": "Laster",
-      "oneDriveNoDisponibleTauri": "Oraindik ez dago erabilgarri mahaigaineko aplikazioan -- web bertsioan funtzionatzen jarraitzen du.",
       "sincronizandoCuentaMicrosoft": "Microsoft kontuarekin sinkronizatzen",
       "iniciaSesionMicrosoft": "Hasi saioa Microsoft-ekin",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Entra ID-n (Azure) erregistratutako zure aplikazioaren Client ID-a.",
-      "azureClientIdTauriHint": "Mahaigaineko aplikazioan (Tauri) Azuren \"Mobile and desktop applications\" gisa erregistratutako Client ID bat behar duzu, nabigatzailekoaz bestelakoa.",
       "conexionCaducada": "Konexioa iraungita",
-      "conexionCaducadaDesc": "Konektatu berriro zure kontua Drivera igotzen jarraitzeko."
+      "conexionCaducadaDesc": "Konektatu berriro zure kontua Drivera igotzen jarraitzeko.",
+      "carpetaTitulo": "Gorde zure Google Drive edo OneDrive karpetan",
+      "carpetaDescripcion": "Mahaigaineko aplikazioan ez da konturik konektatu behar: nahikoa da fitxategiak bere kabuz igotzen den karpeta batean gordetzea.",
+      "carpetaPaso1": "Instalatu ordenagailurako Google Drive, edo erabili OneDrive, normalean Windowsekin datorrena, eta hasi saioa zure kontuarekin.",
+      "carpetaPaso2": "Fitxategiak › Datuak atalean, sakatu «Gorde honela» (kopiatzeko ikonoa, «Gorde»ren ondoan) programazioan eta ikasturtean, eta aukeratu zure Google Drive edo OneDriveko karpeta bat.",
+      "carpetaPaso3": "Lan egin beti bezala: fitxategi bat gordetzen den bakoitzean, programa horrek zure hodeira igotzen du.",
+      "carpetaAviso": "Beste ordenagailu batean jarraitu aurretik, itxaron igotzen amaitu arte, eta ez ireki fitxategi bera bi ekipotan aldi berean. Ikasleen daturik badu, aktibatu zifratzea Hasiera › Zure pribatutasuna atalean eta erabili zure ikastetxeak onartzen duen hodeia soilik."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Edo hasi beste irakasleek partekatutako programazio batetik, ikastetxeko eta ikasleen daturik gabe:",

@@ -11,6 +11,14 @@ test.describe('Biblioteca de programaciones', () => {
     page.on('dialog', d => { d.accept(); });
     await page.getByRole('button', { name: 'Usar' }).first().click();
     await expect(page.getByText(/Programación importada/)).toBeVisible();
+    // ya no queda enlazado el fichero abierto antes: el autoguardado lo sustituiría
+    await expect.poll(() => page.evaluate(() => new Promise((ok) => {
+      const p = indexedDB.open('keyval-store');
+      p.onsuccess = () => {
+        const q = p.result.transaction('keyval').objectStore('keyval').get('cdd-store-cache-v3');
+        q.onsuccess = () => ok(JSON.parse(q.result).state.pdFileSource);
+      };
+    }))).toEqual({ type: 'new', fileName: '0237-ICTVE-aragon-202526.fpp' });
     // el contenido importado no trae ni centro ni profesorado
     const datos = await page.evaluate(async () => {
       const d = await fetch('/biblioteca/0237-ICTVE-aragon-202526.fpp').then(r => r.json());

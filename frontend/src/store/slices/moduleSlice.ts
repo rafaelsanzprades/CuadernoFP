@@ -78,7 +78,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   }),
 
   saveModuleData: async () => {
-    const { activeModuleId, moduleData, isDriveConnected, autoSyncDrive, pdFileSource, setSyncStatus } = get();
+    const { activeModuleId, moduleData, isDriveConnected, autoSyncDrive, dataSource, pdFileSource, setSyncStatus } = get();
     if (!activeModuleId || !moduleData) return false;
 
     setSyncStatus('saving');
@@ -92,7 +92,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareProgramacionForExport(moduleData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (pdFileSource.type === 'local' && !!pdFileSource.fileRef) || (isDriveConnected && autoSyncDrive);
+    const hayDestino = (pdFileSource.type === 'local' && !!pdFileSource.fileRef) || (isDriveConnected && autoSyncDrive && dataSource !== 'demo');
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -115,9 +115,10 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     }
 
     // Save to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive) {
+    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
       const { subirADrive } = await import('@/services/driveSync');
-      if (!(await subirADrive(`${activeModuleId}.fpp`, jsonStr))) {
+      const { nombreArchivo } = await import('@/services/nombreArchivo');
+      if (!(await subirADrive(nombreArchivo('programacion'), jsonStr))) {
         // subirADrive ya ha avisado. Si el fichero local sí se ha escrito, el cambio está a salvo en el equipo.
         setSyncStatus('error');
         return localSaved;
@@ -133,7 +134,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   },
 
   saveCursoData: async () => {
-    const { activeCursoId, cursoData, isDriveConnected, autoSyncDrive, cursoFileSource, setSyncStatus } = get();
+    const { activeCursoId, cursoData, isDriveConnected, autoSyncDrive, dataSource, cursoFileSource, setSyncStatus } = get();
     if (!activeCursoId || !cursoData) return false;
 
     setSyncStatus('saving');
@@ -143,7 +144,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareCursoForExport(cursoData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (cursoFileSource.type === 'local' && !!cursoFileSource.fileRef) || (isDriveConnected && autoSyncDrive);
+    const hayDestino = (cursoFileSource.type === 'local' && !!cursoFileSource.fileRef) || (isDriveConnected && autoSyncDrive && dataSource !== 'demo');
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -166,9 +167,10 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     }
 
     // Save to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive) {
+    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
       const { subirADrive } = await import('@/services/driveSync');
-      if (!(await subirADrive(`${activeCursoId}.fpc`, jsonStr))) {
+      const { nombreArchivo } = await import('@/services/nombreArchivo');
+      if (!(await subirADrive(nombreArchivo('curso'), jsonStr))) {
         // subirADrive ya ha avisado. Si el fichero local sí se ha escrito, el cambio está a salvo en el equipo.
         setSyncStatus('error');
         return localSaved;

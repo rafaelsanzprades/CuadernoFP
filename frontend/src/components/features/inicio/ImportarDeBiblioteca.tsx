@@ -1,5 +1,6 @@
 "use client";
 
+import { useAppStore } from "@/store/useAppStore";
 import { useEffect, useState } from "react";
 import { Library } from "lucide-react";
 import toast from "react-hot-toast";
@@ -50,6 +51,8 @@ export function ImportarDeBiblioteca({ hayProgramacion, onImported }: {
       const texto = await fetch(BASE + encodeURIComponent(p.archivo)).then(r => { if (!r.ok) throw new Error(); return r.text(); });
       const ok = await fileManager.importProgramacion(texto, p.archivo);
       if (!ok) throw new Error();
+      // Sin esto seguiría enlazado el fichero abierto antes y el autoguardado escribiría encima la programación importada
+      useAppStore.getState().setPdFileSource({ type: 'new', fileName: p.archivo });
       toast.success(t('toasts.archivos.bibliotecaImportada', { defaultValue: 'Programación importada. Adáptala a tu centro y guárdala con tu nombre.' }));
       setAbierto(false);
       onImported();

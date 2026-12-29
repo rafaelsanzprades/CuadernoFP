@@ -1,4 +1,3 @@
-import { isTauri } from "@tauri-apps/api/core";
 import { estaCifrado } from "@/services/cifrado";
 
 let tokenClient: any;
@@ -80,19 +79,8 @@ export const driveService = {
   },
 
   /** `content` es el texto tal como se guarda en disco: cifrado si el usuario tiene una clave, JSON en claro si no. */
-  /** Token de acceso: el del flujo web (Google Identity Services) o, en la app de escritorio, el del inicio de sesión nativo. */
-  async tokenDeAcceso(): Promise<string | null> {
-    if (accessToken) return accessToken;
-    if (!isTauri()) return null;
-    const { clientIdGoogle } = await import("@/config/google");
-    const clientId = clientIdGoogle();
-    if (!clientId) return null;
-    const { getValidGoogleAccessToken } = await import("@/services/nativeOAuth");
-    return getValidGoogleAccessToken(clientId);
-  },
-
-  /** En la web el token solo vive en memoria: tras recargar no hay sesión aunque la cuenta figure como conectada. */
-  tieneSesionWeb(): boolean {
+  /** El token solo vive en memoria: tras recargar no hay sesión aunque la cuenta figure como conectada. */
+  tieneSesion(): boolean {
     return accessToken !== null;
   },
 
@@ -105,11 +93,7 @@ export const driveService = {
     };
 
     try {
-      const token = await this.tokenDeAcceso().catch((e) => {
-        // Escritorio: Google rechaza renovar el permiso (400/401) → hay que volver a conectar. Sin red, es un error normal.
-        if (/^Error 40[01] /.test(e instanceof Error ? e.message : "")) return null;
-        throw e;
-      });
+      const token = accessToken;
       if (!token) return "sesion";
 
       // 1. Search if file exists

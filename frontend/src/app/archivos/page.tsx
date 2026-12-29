@@ -16,6 +16,7 @@ import { ImportarDeBiblioteca } from "@/components/features/inicio/ImportarDeBib
 import { WelcomeWizard } from "@/components/features/dashboard/WelcomeWizard";
 import { GoogleDriveSyncPanel } from "@/components/features/cloud/GoogleDriveSyncPanel";
 import { OneDriveSyncPanel } from "@/components/features/cloud/OneDriveSyncPanel";
+import { CarpetaNubePanel } from "@/components/features/cloud/CarpetaNubePanel";
 import { NewFileWizard } from "@/components/features/cloud/NewFileWizard";
 import { VerificacionTab } from "@/components/features/archivos/VerificacionTab";
 import { Button } from "@/components/ui/Button";
@@ -24,6 +25,8 @@ import i18next from "i18next";
 import { useTranslation } from "react-i18next";
 import { useRouter } from "next/navigation";
 import { fileManager } from "@/services/fileManager";
+import { useMounted } from "@/hooks/useMounted";
+import { isTauri } from "@tauri-apps/api/core";
 
 // ── Página Principal ──────────────────────────────────────────────────────
 export default function ArchivosPage() {
@@ -34,6 +37,7 @@ export default function ArchivosPage() {
   } = useAppStore();
   const [activeTab, setActiveTab] = useState<string>("datos");
   const { t } = useTranslation();
+  const montado = useMounted();
   const router = useRouter();
 
   const [workspaceFiles, setWorkspaceFiles] = useState<{ grupos: string[], programaciones: string[], cursos: string[] }>({ grupos: [], programaciones: [], cursos: [] });
@@ -307,9 +311,13 @@ export default function ArchivosPage() {
 
   const activeTabCleanLabel = TABS.find(tab => tab.id === activeTab)?.cleanLabel;
 
+  const enEscritorio = montado && isTauri();
+
   const TAB_DESCRIPTIONS: Record<string, string> = {
     datos: t('tabs.archivos.datos.desc', {defaultValue: 'Gestión de tus archivos de Grupos, Programaciones y Cursos guardados en local o en la nube.'}),
-    nube: t('tabs.archivos.nube.desc', {defaultValue: 'Conecta Google Drive u OneDrive.'}),
+    nube: enEscritorio
+      ? t('tabs.archivos.nube.descEscritorio', {defaultValue: 'Guarda tus archivos en una carpeta que se suba sola a tu nube.'})
+      : t('tabs.archivos.nube.desc', {defaultValue: 'Conecta Google Drive u OneDrive.'}),
     verificacion: t('tabs.inicio.verificacion.desc', {defaultValue: 'Panel de salud y coherencia de los datos de tu cuaderno.'}),
   };
 
@@ -748,10 +756,12 @@ export default function ArchivosPage() {
                 <SectionHeading id="datos-nube" icon={Cloud} scrollMt="260px" className="pt-2">
                   {t('campos.archivos.nubeTitulo', {defaultValue: 'Nube'})}
                 </SectionHeading>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                  <GoogleDriveSyncPanel />
-                  <OneDriveSyncPanel />
-                </div>
+                {enEscritorio ? <CarpetaNubePanel /> : (
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                    <GoogleDriveSyncPanel />
+                    <OneDriveSyncPanel />
+                  </div>
+                )}
 
               </div>
             )}

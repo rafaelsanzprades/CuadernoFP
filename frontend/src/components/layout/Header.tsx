@@ -10,7 +10,6 @@ import { navGroups } from "@/config/navigation";
 import { getAcronym } from "@/utils/catalogFormat";
 import { showRichToast } from "@/utils/toast";
 import { useTranslation } from "react-i18next";
-import { isTauri } from "@tauri-apps/api/core";
 import { driveService } from "@/services/driveService";
 
 
@@ -68,7 +67,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
   // En la web la conexión con Drive no sobrevive a una recarga: se señala ya, sin esperar a que falle un guardado
   useEffect(() => {
-    if (isDriveConnected && autoSyncDrive && !isTauri() && !driveService.tieneSesionWeb()) setDriveAviso('sesion');
+    if (isDriveConnected && autoSyncDrive && !driveService.tieneSesion()) setDriveAviso('sesion');
   }, [isDriveConnected, autoSyncDrive, setDriveAviso]);
 
   // Autosave Effect for moduleData

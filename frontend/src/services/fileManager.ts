@@ -8,6 +8,7 @@ import {
 import { prepareProgramacionForExport, prepareProgramacionAsTemplate, prepareCursoForExport } from "@/services/fileExport";
 import { serializarParaGuardar, leerFichero, type AlmacenCifrado } from "@/services/cifradoEspacio";
 import { getApiBase } from "@/services/apiBase";
+import { nombreArchivo } from "@/services/nombreArchivo";
 export type DataSourceType = 'demo' | 'local';
 
 // ─── Helpers ────────────────────────────────────────────────
@@ -595,7 +596,7 @@ export const fileManager = {
   /** Save programación: overwrite original file if available, always sync Drive */
   async saveProgramacion(): Promise<boolean> {
     const store = useAppStore.getState();
-    const { activeModuleId, moduleData, pdFileSource, isDriveConnected, autoSyncDrive } = store;
+    const { activeModuleId, moduleData, pdFileSource, isDriveConnected, autoSyncDrive, dataSource } = store;
     if (!activeModuleId || !moduleData) return false;
 
     const exportData = prepareProgramacionForExport(moduleData);
@@ -616,9 +617,9 @@ export const fileManager = {
     }
 
     // 2. Sync to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive) {
+    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
       const { subirADrive } = await import('@/services/driveSync');
-      const subido = await subirADrive(`${activeModuleId}.fpp`, jsonStr);
+      const subido = await subirADrive(nombreArchivo('programacion'), jsonStr);
       if (!subido && !localSaved) return false;
     }
 
@@ -630,7 +631,7 @@ export const fileManager = {
   /** Save curso: overwrite original file if available, always sync Drive */
   async saveCurso(): Promise<boolean> {
     const store = useAppStore.getState();
-    const { activeCursoId, cursoData, cursoFileSource, isDriveConnected, autoSyncDrive } = store;
+    const { activeCursoId, cursoData, cursoFileSource, isDriveConnected, autoSyncDrive, dataSource } = store;
     if (!activeCursoId || !cursoData) return false;
 
     const exportData = prepareCursoForExport(cursoData);
@@ -651,9 +652,9 @@ export const fileManager = {
     }
 
     // 2. Sync to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive) {
+    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
       const { subirADrive } = await import('@/services/driveSync');
-      const subido = await subirADrive(`${activeCursoId}.fpc`, jsonStr);
+      const subido = await subirADrive(nombreArchivo('curso'), jsonStr);
       if (!subido && !localSaved) return false;
     }
 
@@ -673,7 +674,7 @@ export const fileManager = {
     const jsonStr = await serializeData(prepareProgramacionForExport(moduleData));
     if (jsonStr === null) return false;
 
-    const picked = await pickSaveFile(`${activeModuleId}.fpp`, { description: 'Programación Cuaderno FP', extensions: ['fpp'] });
+    const picked = await pickSaveFile(nombreArchivo('programacion'), { description: 'Programación Cuaderno FP', extensions: ['fpp'] });
     if (!picked) return false;
 
     try {
@@ -696,7 +697,7 @@ export const fileManager = {
     const jsonStr = await serializeData(prepareCursoForExport(cursoData));
     if (jsonStr === null) return false;
 
-    const picked = await pickSaveFile(`${activeCursoId}.fpc`, { description: 'Curso Cuaderno FP', extensions: ['fpc'] });
+    const picked = await pickSaveFile(nombreArchivo('curso'), { description: 'Curso Cuaderno FP', extensions: ['fpc'] });
     if (!picked) return false;
 
     try {
@@ -714,11 +715,11 @@ export const fileManager = {
 
   /** Download a copy of programación (legacy export) */
   async downloadProgramacion() {
-    const { activeModuleId, moduleData } = useAppStore.getState();
+    const { moduleData } = useAppStore.getState();
     if (!moduleData) return;
     const exportData = prepareProgramacionForExport(moduleData);
     const jsonStr = await serializeData(exportData);
-    if (jsonStr !== null) downloadJson(jsonStr, `${activeModuleId || 'programacion'}.fpp`);
+    if (jsonStr !== null) downloadJson(jsonStr, nombreArchivo('programacion'));
   },
 
   /** Descarga la programación como PLANTILLA para compartir: sin centro, profesorado,
@@ -732,11 +733,11 @@ export const fileManager = {
 
   /** Download a copy of curso (legacy export) */
   async downloadCurso() {
-    const { activeCursoId, cursoData } = useAppStore.getState();
+    const { cursoData } = useAppStore.getState();
     if (!cursoData) return;
     const exportData = prepareCursoForExport(cursoData);
     const jsonStr = await serializeData(exportData);
-    if (jsonStr !== null) downloadJson(jsonStr, `${activeCursoId || 'curso'}.fpc`);
+    if (jsonStr !== null) downloadJson(jsonStr, nombreArchivo('curso'));
   },
 
   // ── IMPORT (from text, used by open + drag & drop) ──────
