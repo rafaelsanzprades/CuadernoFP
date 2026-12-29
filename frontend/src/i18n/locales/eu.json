@@ -437,7 +437,8 @@
     "guardando": "Gordetzen...",
     "guardado": "Gordeta",
     "error": "Errorea",
-    "settings": "Konfigurazioa"
+    "settings": "Konfigurazioa",
+    "sinSubirDrive": "Drivera igo gabe"
   },
   "pages": {
     "agenda_title": "Klaseak",
@@ -609,7 +610,9 @@
       "errorConectar": "Hutsegitea Google Driverekin konektatzean.",
       "faltaClientId": "Sartu zure Google Client ID-a lehenengo.",
       "faltaConectar": "Konektatu zure Google Drive kontua lehenengo.",
-      "sinDemo": "Ezin duzu driverekin sinkronizatu demo moduan."
+      "sinDemo": "Ezin duzu driverekin sinkronizatu demo moduan.",
+      "sinSubirSesion": "Aldaketa hau ez da Google Drivera igo, konexioa iraungi delako. Konektatu berriro zure kontua Fitxategiak › Hodeia atalean.",
+      "sinSubirError": "Aldaketa hau ez da Google Drivera igo. Egiaztatu konexioa: gordetzen duzun hurrengoan berriro saiatuko da."
     },
     "header": {
       "paletaNoImplementada": "Komando-paleta oraindik ez dago inplementatuta.",
@@ -727,7 +730,8 @@
     "cloud": {
       "accionNoPermitidaDemo": "Ekintza ez da baimenduta demo moduan",
       "conectarCuenta": "Kontua konektatu",
-      "desconectar": "Deskonektatu"
+      "desconectar": "Deskonektatu",
+      "volverAConectar": "Konektatu berriro"
     },
     "comun": {
       "cerrar": "Itxi",
@@ -2127,7 +2131,9 @@
       "iniciaSesionMicrosoft": "Hasi saioa Microsoft-ekin",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Entra ID-n (Azure) erregistratutako zure aplikazioaren Client ID-a.",
-      "azureClientIdTauriHint": "Mahaigaineko aplikazioan (Tauri) Azuren \"Mobile and desktop applications\" gisa erregistratutako Client ID bat behar duzu, nabigatzailekoaz bestelakoa."
+      "azureClientIdTauriHint": "Mahaigaineko aplikazioan (Tauri) Azuren \"Mobile and desktop applications\" gisa erregistratutako Client ID bat behar duzu, nabigatzailekoaz bestelakoa.",
+      "conexionCaducada": "Konexioa iraungita",
+      "conexionCaducadaDesc": "Konektatu berriro zure kontua Drivera igotzen jarraitzeko."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Edo hasi beste irakasleek partekatutako programazio batetik, ikastetxeko eta ikasleen daturik gabe:",

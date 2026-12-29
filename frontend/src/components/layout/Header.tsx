@@ -10,10 +10,12 @@ import { navGroups } from "@/config/navigation";
 import { getAcronym } from "@/utils/catalogFormat";
 import { showRichToast } from "@/utils/toast";
 import { useTranslation } from "react-i18next";
+import { isTauri } from "@tauri-apps/api/core";
+import { driveService } from "@/services/driveService";
 
 
 export default function Header({ title, breadcrumbSuffix }: { title?: React.ReactNode; breadcrumbSuffix?: React.ReactNode }) {
-  const { activeModuleId, activeCursoId, moduleData, cursoData, pdFileSource, cursoFileSource, saveModuleData, saveCursoData, toggleSidebar } = useAppStore();
+  const { activeModuleId, activeCursoId, moduleData, cursoData, pdFileSource, cursoFileSource, saveModuleData, saveCursoData, toggleSidebar, isDriveConnected, autoSyncDrive, setDriveAviso } = useAppStore();
   const [isSaving, setIsSaving] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -63,6 +65,11 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
     const fin = setTimeout(() => vigia.disconnect(), 5000);
     return () => { clearTimeout(fin); vigia.disconnect(); };
   }, [pathname, currentItem, t]);
+
+  // En la web la conexión con Drive no sobrevive a una recarga: se señala ya, sin esperar a que falle un guardado
+  useEffect(() => {
+    if (isDriveConnected && autoSyncDrive && !isTauri() && !driveService.tieneSesionWeb()) setDriveAviso('sesion');
+  }, [isDriveConnected, autoSyncDrive, setDriveAviso]);
 
   // Autosave Effect for moduleData
   useEffect(() => {
@@ -130,7 +137,9 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
     }
     if (cursoData && activeCursoId) {
       cursoOk = await saveCursoData();
-      ok = (ok === true || cursoOk === true) ? true : (ok === "conflict" || cursoOk === "conflict" ? "conflict" : false);
+      // Si uno de los dos falla no se dice «Guardado con éxito»
+      const hayProgramacion = !!moduleData && !!activeModuleId;
+      ok = (ok === "conflict" || cursoOk === "conflict") ? "conflict" : (cursoOk === true && (!hayProgramacion || ok === true));
     }
     
     if (ok === "conflict") {

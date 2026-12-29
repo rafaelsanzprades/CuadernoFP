@@ -116,9 +116,12 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
 
     // Save to Google Drive if connected
     if (isDriveConnected && autoSyncDrive) {
-      import('@/services/driveService').then(({ driveService }) => {
-        driveService.saveFile(`${activeModuleId}.fpp`, jsonStr);
-      });
+      const { subirADrive } = await import('@/services/driveSync');
+      if (!(await subirADrive(`${activeModuleId}.fpp`, jsonStr))) {
+        // subirADrive ya ha avisado. Si el fichero local sí se ha escrito, el cambio está a salvo en el equipo.
+        setSyncStatus('error');
+        return localSaved;
+      }
     }
 
     setSyncStatus('saved');
@@ -164,9 +167,12 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
 
     // Save to Google Drive if connected
     if (isDriveConnected && autoSyncDrive) {
-      import('@/services/driveService').then(({ driveService }) => {
-        driveService.saveFile(`${activeCursoId}.fpc`, jsonStr);
-      });
+      const { subirADrive } = await import('@/services/driveSync');
+      if (!(await subirADrive(`${activeCursoId}.fpc`, jsonStr))) {
+        // subirADrive ya ha avisado. Si el fichero local sí se ha escrito, el cambio está a salvo en el equipo.
+        setSyncStatus('error');
+        return localSaved;
+      }
     }
 
     setSyncStatus('saved');

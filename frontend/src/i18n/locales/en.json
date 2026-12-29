@@ -437,7 +437,8 @@
     "guardando": "Saving...",
     "guardado": "Saved",
     "error": "Error",
-    "settings": "Settings"
+    "settings": "Settings",
+    "sinSubirDrive": "Not uploaded to Drive"
   },
   "pages": {
     "agenda_title": "Classes",
@@ -609,7 +610,9 @@
       "errorConectar": "Failed to connect to Google Drive.",
       "faltaClientId": "Enter your Google Client ID first.",
       "faltaConectar": "Connect your Google Drive account first.",
-      "sinDemo": "You can't sync with Drive in demo mode."
+      "sinDemo": "You can't sync with Drive in demo mode.",
+      "sinSubirSesion": "This change was not uploaded to Google Drive because the connection has expired. Reconnect your account in Files › Cloud.",
+      "sinSubirError": "This change was not uploaded to Google Drive. Check your connection: it will be retried the next time you save."
     },
     "header": {
       "paletaNoImplementada": "Command palette not implemented yet.",
@@ -727,7 +730,8 @@
     "cloud": {
       "accionNoPermitidaDemo": "Action not allowed in demo mode",
       "conectarCuenta": "Connect account",
-      "desconectar": "Disconnect"
+      "desconectar": "Disconnect",
+      "volverAConectar": "Reconnect"
     },
     "comun": {
       "cerrar": "Close",
@@ -2127,7 +2131,9 @@
       "iniciaSesionMicrosoft": "Sign in with Microsoft",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Client ID of your app registered in Entra ID (Azure).",
-      "azureClientIdTauriHint": "In the desktop app (Tauri) you need a Client ID registered as \"Mobile and desktop applications\" in Azure, different from the one you use in the browser."
+      "azureClientIdTauriHint": "In the desktop app (Tauri) you need a Client ID registered as \"Mobile and desktop applications\" in Azure, different from the one you use in the browser.",
+      "conexionCaducada": "Connection expired",
+      "conexionCaducadaDesc": "Reconnect your account to keep uploading to Drive."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Or start from a programme shared by other teachers, with no school or student data:",

@@ -1,6 +1,6 @@
 "use client";
 import { EnlaceManual } from "@/components/layout/EnlaceManual";
-import { ChevronLeft, ChevronRight, CalendarDays, FolderOpen, Hourglass, Save, AlertTriangle, HelpCircle, Cloud, Send, Undo2, Redo2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, CalendarDays, FolderOpen, Hourglass, Save, AlertTriangle, HelpCircle, Cloud, CloudOff, Send, Undo2, Redo2 } from "lucide-react";
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAppStore, useTemporalStore } from '@/store/useAppStore';
@@ -21,7 +21,7 @@ export default function Sidebar() {
   const pathname = usePathname();
   const { t } = useTranslation();
   const storeState = useAppStore();
-  const { activeModuleId, activeCursoId, toggleSidebar, workspaceHandle, syncStatus, groupFileSource } = storeState;
+  const { activeModuleId, activeCursoId, toggleSidebar, workspaceHandle, syncStatus, driveAviso, groupFileSource } = storeState;
   const pastStatesLength = useTemporalStore((state) => state.pastStates.length);
   const futureStatesLength = useTemporalStore((state) => state.futureStates.length);
   const undo = useTemporalStore((state) => state.undo);
@@ -391,8 +391,9 @@ export default function Sidebar() {
             <div className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-foreground/5 text-caption font-medium text-muted/80 whitespace-nowrap border border-[var(--glass-border)] shadow-sm">
               {syncStatus === 'saving' && <><Hourglass className="w-3.5 h-3.5 text-warning animate-spin" /><span className="text-warning">{t('header.guardando', { defaultValue: 'Guardando...' })}</span></>}
               {syncStatus === 'saved' && <><Save className="w-3.5 h-3.5 text-success" /><span className="text-success">{t('header.guardado', { defaultValue: 'Guardado' })}</span></>}
-              {syncStatus === 'error' && <><AlertTriangle className="w-3.5 h-3.5 text-danger" /><span className="text-danger">{t('header.error', { defaultValue: 'Error' })}</span></>}
-              {syncStatus === 'idle' && <><Cloud className="w-3.5 h-3.5 text-muted/50" /><span>{t('header.sincronizado', { defaultValue: 'Sincronizado' })}</span></>}
+              {(syncStatus === 'error' || syncStatus === 'idle') && driveAviso && <><CloudOff className="w-3.5 h-3.5 text-danger" /><Link href="/archivos?tab=nube" className="text-danger underline">{t('header.sinSubirDrive', { defaultValue: 'Sin subir a Drive' })}</Link></>}
+              {syncStatus === 'error' && !driveAviso && <><AlertTriangle className="w-3.5 h-3.5 text-danger" /><span className="text-danger">{t('header.error', { defaultValue: 'Error' })}</span></>}
+              {syncStatus === 'idle' && !driveAviso && <><Cloud className="w-3.5 h-3.5 text-muted/50" /><span>{t('header.sincronizado', { defaultValue: 'Sincronizado' })}</span></>}
             </div>
           </div>
         )}

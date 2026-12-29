@@ -437,7 +437,8 @@
     "guardando": "Gardando...",
     "guardado": "Gardado",
     "error": "Errorea",
-    "settings": "Configuración"
+    "settings": "Configuración",
+    "sinSubirDrive": "Sen subir a Drive"
   },
   "pages": {
     "agenda_title": "Clases",
@@ -609,7 +610,9 @@
       "errorConectar": "Fallo ao conectar con Google Drive.",
       "faltaClientId": "Introduce o teu Google Client ID primeiro.",
       "faltaConectar": "Conecta a túa conta de Google Drive primeiro.",
-      "sinDemo": "Non podes sincronizar con Drive en modo demo."
+      "sinDemo": "Non podes sincronizar con Drive en modo demo.",
+      "sinSubirSesion": "Este cambio non se subiu a Google Drive porque a conexión caducou. Volve conectar a túa conta en Ficheiros › Nube.",
+      "sinSubirError": "Este cambio non se subiu a Google Drive. Comproba a conexión: volverase intentar a próxima vez que gardes."
     },
     "header": {
       "paletaNoImplementada": "Paleta de comandos aínda non implementada.",
@@ -727,7 +730,8 @@
     "cloud": {
       "accionNoPermitidaDemo": "Acción non permitida en modo demo",
       "conectarCuenta": "Conectar conta",
-      "desconectar": "Desconectar"
+      "desconectar": "Desconectar",
+      "volverAConectar": "Volver conectar"
     },
     "comun": {
       "cerrar": "Pechar",
@@ -2127,7 +2131,9 @@
       "iniciaSesionMicrosoft": "Inicia sesión con Microsoft",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Client ID da túa app rexistrada en Entra ID (Azure).",
-      "azureClientIdTauriHint": "Na app de escritorio (Tauri) precisas un Client ID rexistrado como \"Mobile and desktop applications\" en Azure, distinto do que usas no navegador."
+      "azureClientIdTauriHint": "Na app de escritorio (Tauri) precisas un Client ID rexistrado como \"Mobile and desktop applications\" en Azure, distinto do que usas no navegador.",
+      "conexionCaducada": "Conexión caducada",
+      "conexionCaducadaDesc": "Volve conectar a túa conta para seguir subindo a Drive."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Ou parte dunha programación compartida por outros docentes, sen datos do centro nin do alumnado:",

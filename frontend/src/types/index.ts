@@ -423,6 +423,9 @@ export interface AppState {
   driveUserEmail: string | null;
   setDriveUserEmail: (email: string | null) => void;
   autoSyncDrive: boolean;
+  /** Último guardado que no llegó a Drive y por qué. Solo en memoria. */
+  driveAviso: 'sesion' | 'error' | null;
+  setDriveAviso: (aviso: 'sesion' | 'error' | null) => void;
   setAutoSyncDrive: (sync: boolean) => void;
   googleClientId: string;
   setGoogleClientId: (id: string) => void;

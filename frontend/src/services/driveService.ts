@@ -5,6 +5,11 @@ let tokenClient: any;
 let accessToken: string | null = null;
 let scriptLoaded = false;
 
+/** "sesion": no hay token o Google ya no lo acepta (hay que volver a conectar). */
+export type ResultadoSubida = "ok" | "sesion" | "error";
+
+const ESPERA_MS = 30_000;
+
 const SCOPES = 'https://www.googleapis.com/auth/drive.file';
 
 export const driveService = {
@@ -86,15 +91,35 @@ export const driveService = {
     return getValidGoogleAccessToken(clientId);
   },
 
-  async saveFile(filename: string, content: string): Promise<boolean> {
-    const token = await this.tokenDeAcceso();
-    if (!token) return false;
+  /** En la web el token solo vive en memoria: tras recargar no hay sesión aunque la cuenta figure como conectada. */
+  tieneSesionWeb(): boolean {
+    return accessToken !== null;
+  },
+
+  async saveFile(filename: string, content: string): Promise<ResultadoSubida> {
+    const fallo = (res: Response): ResultadoSubida => {
+      console.error("Google Drive ha rechazado la subida", res.status);
+      if (res.status !== 401) return "error";
+      accessToken = null; // caducado: que el siguiente guardado no lo reutilice
+      return "sesion";
+    };
 
     try {
-      // 1. Search if file exists
-      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=name='${filename}' and trashed=false`, {
-        headers: { Authorization: `Bearer ${token}` }
+      const token = await this.tokenDeAcceso().catch((e) => {
+        // Escritorio: Google rechaza renovar el permiso (400/401) → hay que volver a conectar. Sin red, es un error normal.
+        if (/^Error 40[01] /.test(e instanceof Error ? e.message : "")) return null;
+        throw e;
       });
+      if (!token) return "sesion";
+
+      // 1. Search if file exists
+      const consulta = encodeURIComponent(`name='${filename.replace(/[\\']/g, "\\$&")}' and trashed=false`);
+      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${consulta}`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(ESPERA_MS),
+      });
+      // Si la búsqueda falla no se sabe si el fichero ya existe: crear otro lo duplicaría
+      if (!searchRes.ok) return fallo(searchRes);
       const searchData = await searchRes.json();
       const existingFile = searchData.files && searchData.files.length > 0 ? searchData.files[0] : null;
 
@@ -113,21 +138,23 @@ export const driveService = {
         const updateRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${existingFile.id}?uploadType=multipart`, {
           method: 'PATCH',
           headers: { Authorization: `Bearer ${token}` },
-          body: form
+          body: form,
+          signal: AbortSignal.timeout(ESPERA_MS),
         });
-        return updateRes.ok;
+        return updateRes.ok ? "ok" : fallo(updateRes);
       } else {
         // Create new file
         const createRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`, {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}` },
-          body: form
+          body: form,
+          signal: AbortSignal.timeout(ESPERA_MS),
         });
-        return createRes.ok;
+        return createRes.ok ? "ok" : fallo(createRes);
       }
     } catch (e) {
       console.error("Error saving to Drive", e);
-      return false;
+      return "error";
     }
   }
 };

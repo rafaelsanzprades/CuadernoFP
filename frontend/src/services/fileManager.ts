@@ -602,24 +602,24 @@ export const fileManager = {
     const jsonStr = await serializeData(exportData);
     if (jsonStr === null) return false;
 
+    let localSaved = false;
+
     // 1. Overwrite original file
     if (pdFileSource.type === 'local' && pdFileSource.fileRef) {
       try {
         await writeFile(pdFileSource.fileRef, jsonStr);
+        localSaved = true;
       } catch (e: any) {
-        if (e?.name === 'AbortError') return false;
-        console.error("Error saving to local file", e);
+        if (e?.name !== 'AbortError') console.error("Error saving to local file", e);
+        return false;
       }
     }
 
     // 2. Sync to Google Drive if connected
     if (isDriveConnected && autoSyncDrive) {
-      try {
-        const { driveService } = await import('@/services/driveService');
-        await driveService.saveFile(`${activeModuleId}.fpp`, jsonStr);
-      } catch (e) {
-        console.error("Error syncing to Drive", e);
-      }
+      const { subirADrive } = await import('@/services/driveSync');
+      const subido = await subirADrive(`${activeModuleId}.fpp`, jsonStr);
+      if (!subido && !localSaved) return false;
     }
 
     // 3. Update version
@@ -637,24 +637,24 @@ export const fileManager = {
     const jsonStr = await serializeData(exportData);
     if (jsonStr === null) return false;
 
+    let localSaved = false;
+
     // 1. Overwrite original file
     if (cursoFileSource.type === 'local' && cursoFileSource.fileRef) {
       try {
         await writeFile(cursoFileSource.fileRef, jsonStr);
+        localSaved = true;
       } catch (e: any) {
-        if (e?.name === 'AbortError') return false;
-        console.error("Error saving to local curso file", e);
+        if (e?.name !== 'AbortError') console.error("Error saving to local curso file", e);
+        return false;
       }
     }
 
     // 2. Sync to Google Drive if connected
     if (isDriveConnected && autoSyncDrive) {
-      try {
-        const { driveService } = await import('@/services/driveService');
-        await driveService.saveFile(`${activeCursoId}.fpc`, jsonStr);
-      } catch (e) {
-        console.error("Error syncing curso to Drive", e);
-      }
+      const { subirADrive } = await import('@/services/driveSync');
+      const subido = await subirADrive(`${activeCursoId}.fpc`, jsonStr);
+      if (!subido && !localSaved) return false;
     }
 
     // 3. Update version

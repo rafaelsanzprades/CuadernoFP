@@ -437,7 +437,8 @@
     "guardando": "Desant...",
     "guardado": "Desat",
     "error": "Error",
-    "settings": "Configuració"
+    "settings": "Configuració",
+    "sinSubirDrive": "Sense pujar a Drive"
   },
   "pages": {
     "agenda_title": "Classes",
@@ -609,7 +610,9 @@
       "errorConectar": "Error en connectar amb Google Drive.",
       "faltaClientId": "Introdueix el teu Google Client ID primer.",
       "faltaConectar": "Connecta el teu compte de Google Drive primer.",
-      "sinDemo": "No pots sincronitzar amb Drive en mode demo."
+      "sinDemo": "No pots sincronitzar amb Drive en mode demo.",
+      "sinSubirSesion": "Este canvi no s'ha pujat a Google Drive perquè la connexió ha caducat. Torna a connectar el teu compte en Fitxers › Núvol.",
+      "sinSubirError": "Este canvi no s'ha pujat a Google Drive. Comprova la connexió: es tornarà a intentar la pròxima vegada que guardes."
     },
     "header": {
       "paletaNoImplementada": "Paleta d'ordres encara no implementada.",
@@ -727,7 +730,8 @@
     "cloud": {
       "accionNoPermitidaDemo": "Acció no permesa en mode demo",
       "conectarCuenta": "Connectar compte",
-      "desconectar": "Desconnectar"
+      "desconectar": "Desconnectar",
+      "volverAConectar": "Torna a connectar"
     },
     "comun": {
       "cerrar": "Tancar",
@@ -2127,7 +2131,9 @@
       "iniciaSesionMicrosoft": "Inicia sessió amb Microsoft",
       "azureClientIdTitulo": "Azure Client ID",
       "azureClientIdDesc": "Client ID de la teva app registrada a Entra ID (Azure).",
-      "azureClientIdTauriHint": "A l'app d'escriptori (Tauri) necessites un Client ID registrat com a \"Mobile and desktop applications\" a Azure, diferent del que fas servir al navegador."
+      "azureClientIdTauriHint": "A l'app d'escriptori (Tauri) necessites un Client ID registrat com a \"Mobile and desktop applications\" a Azure, diferent del que fas servir al navegador.",
+      "conexionCaducada": "Connexió caducada",
+      "conexionCaducadaDesc": "Torna a connectar el teu compte per a continuar pujant a Drive."
     },
     "dashboard": {
       "bibliotecaDescripcion": "O partix d'una programació compartida per altres docents, sense dades de centre ni d'alumnat:",

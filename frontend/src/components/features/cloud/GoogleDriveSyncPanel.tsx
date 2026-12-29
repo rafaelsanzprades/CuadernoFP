@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { CheckCircle2, Cloud, CloudOff, Info, RefreshCw, XCircle, Key } from "lucide-react";
 import toast from "react-hot-toast";
 import { driveService } from "@/services/driveService";
+import { limpiarAvisoDrive } from "@/services/driveSync";
 import { connectGoogleDrive, disconnectGoogleDrive } from "@/services/nativeOAuth";
 import { isTauri } from "@tauri-apps/api/core";
 import { useMounted } from "@/hooks/useMounted";
@@ -16,9 +17,23 @@ export function GoogleDriveSyncPanel() {
   const montado = useMounted();
   const {
     isDriveConnected, driveUserEmail, autoSyncDrive, googleClientId, dataSource,
-    setDriveConnected, setDriveUserEmail, setAutoSyncDrive, setGoogleClientId
+    setDriveConnected, setDriveUserEmail, setAutoSyncDrive, setGoogleClientId,
+    driveAviso, saveModuleData, saveCursoData
   } = useAppStore();
   const { t } = useTranslation();
+  const caducada = montado && isDriveConnected && (driveAviso === 'sesion' || (!isTauri() && !driveService.tieneSesionWeb()));
+
+  /** Tras conectar se sube ya lo que esté abierto: puede haber cambios que no llegaron a Drive. */
+  const alConectar = async (email?: string) => {
+    setDriveUserEmail(email || t('campos.cloud.usuarioDrive', {defaultValue: 'Usuario de Drive'}));
+    setDriveConnected(true);
+    limpiarAvisoDrive();
+    toast.success(t('toasts.googleDrive.conectado', {defaultValue: "Google Drive conectado correctamente."}), { id: "drive-connect" });
+    if (autoSyncDrive) {
+      await saveModuleData();
+      await saveCursoData();
+    }
+  };
 
   const handleConnect = async () => {
     if (dataSource === 'demo') {
@@ -39,9 +54,7 @@ export function GoogleDriveSyncPanel() {
     if (isTauri()) {
       try {
         const result = await connectGoogleDrive(googleClientId);
-        setDriveUserEmail(result.email || t('campos.cloud.usuarioDrive', {defaultValue: 'Usuario de Drive'}));
-        setDriveConnected(true);
-        toast.success(t('toasts.googleDrive.conectado', {defaultValue: "Google Drive conectado correctamente."}), { id: "drive-connect" });
+        await alConectar(result.email);
       } catch (e) {
         console.error("Error conectando Google Drive (nativo)", e);
         toast.error(t('toasts.googleDrive.errorConectar', {defaultValue: "Fallo al conectar con Google Drive."}), { id: "drive-connect" });
@@ -52,9 +65,7 @@ export function GoogleDriveSyncPanel() {
     const result = await driveService.login(googleClientId);
 
     if (result.success) {
-      setDriveUserEmail(result.email || t('campos.cloud.usuarioDrive', {defaultValue: 'Usuario de Drive'}));
-      setDriveConnected(true);
-      toast.success(t('toasts.googleDrive.conectado', {defaultValue: "Google Drive conectado correctamente."}), { id: "drive-connect" });
+      await alConectar(result.email);
     } else {
       toast.error(t('toasts.googleDrive.errorConectar', {defaultValue: "Fallo al conectar con Google Drive."}), { id: "drive-connect" });
     }
@@ -69,6 +80,7 @@ export function GoogleDriveSyncPanel() {
     setDriveConnected(false);
     setDriveUserEmail(null);
     setAutoSyncDrive(false);
+    limpiarAvisoDrive();
     toast(t('toasts.googleDrive.desconectado', {defaultValue: "Desconectado de Google Drive"}), { icon: "👋" });
   };
 
@@ -110,19 +122,24 @@ export function GoogleDriveSyncPanel() {
           {/* Estado de conexión */}
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between p-5 rounded-xl border bg-background/50 border-[var(--glass-border)]">
             <div className="flex items-center gap-4">
-              <div className={`p-3 rounded-full ${isDriveConnected ? "bg-success/20 text-success" : "bg-muted/20 text-muted"}`}>
-                {isDriveConnected ? <CheckCircle2 className="w-6 h-6" /> : <CloudOff className="w-6 h-6" />}
+              <div className={`p-3 rounded-full ${caducada ? "bg-danger/20 text-danger" : isDriveConnected ? "bg-success/20 text-success" : "bg-muted/20 text-muted"}`}>
+                {isDriveConnected && !caducada ? <CheckCircle2 className="w-6 h-6" /> : <CloudOff className="w-6 h-6" />}
               </div>
               <div>
                 <p className="font-bold text-foreground">
-                  {isDriveConnected ? t('campos.cloud.conectado', {defaultValue: 'Conectado'}) : t('campos.cloud.noConectado', {defaultValue: 'No conectado'})}
+                  {caducada ? t('campos.cloud.conexionCaducada', {defaultValue: 'Conexión caducada'}) : isDriveConnected ? t('campos.cloud.conectado', {defaultValue: 'Conectado'}) : t('campos.cloud.noConectado', {defaultValue: 'No conectado'})}
                 </p>
                 <p className="text-body text-muted">
-                  {isDriveConnected ? t('campos.cloud.sincronizandoCon', {email: driveUserEmail, defaultValue: 'Sincronizando con {{email}}'}) : t('campos.cloud.iniciaSesionGoogle', {defaultValue: 'Inicia sesión con tu cuenta de Google'})}
+                  {caducada ? t('campos.cloud.conexionCaducadaDesc', {defaultValue: 'Vuelve a conectar tu cuenta para seguir subiendo a Drive.'}) : isDriveConnected ? t('campos.cloud.sincronizandoCon', {email: driveUserEmail, defaultValue: 'Sincronizando con {{email}}'}) : t('campos.cloud.iniciaSesionGoogle', {defaultValue: 'Inicia sesión con tu cuenta de Google'})}
                 </p>
               </div>
             </div>
-            <div>
+            <div className="flex gap-2">
+              {caducada && (
+                <Button onClick={handleConnect} className="border bg-[#4285F4]/20 text-[#4285F4] hover:bg-[#4285F4]/30 border-[#4285F4]/30">
+                  {t('botones.cloud.volverAConectar', {defaultValue: 'Volver a conectar'})}
+                </Button>
+              )}
               {isDriveConnected ? (
                 <Button onClick={handleDisconnect} variant="ghost" className="text-danger hover:bg-danger/10">
                   {t('botones.cloud.desconectar', {defaultValue: 'Desconectar'})}
