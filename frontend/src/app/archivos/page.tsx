@@ -13,7 +13,6 @@ import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
 import { SectionIndex } from "@/components/ui/SectionIndex";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImportarDeBiblioteca } from "@/components/features/inicio/ImportarDeBiblioteca";
-import { AISettingsPanel } from "@/components/features/ai/AISettingsPanel";
 import { WelcomeWizard } from "@/components/features/dashboard/WelcomeWizard";
 import { GoogleDriveSyncPanel } from "@/components/features/cloud/GoogleDriveSyncPanel";
 import { OneDriveSyncPanel } from "@/components/features/cloud/OneDriveSyncPanel";
@@ -310,7 +309,7 @@ export default function ArchivosPage() {
 
   const TAB_DESCRIPTIONS: Record<string, string> = {
     datos: t('tabs.archivos.datos.desc', {defaultValue: 'Gestión de tus archivos de Grupos, Programaciones y Cursos guardados en local o en la nube.'}),
-    nube: t('tabs.archivos.nube.desc', {defaultValue: 'Conecta Google Drive u OneDrive y, si quieres importar un currículo en PDF, tu propia clave de IA.'}),
+    nube: t('tabs.archivos.nube.desc', {defaultValue: 'Conecta Google Drive u OneDrive.'}),
     verificacion: t('tabs.inicio.verificacion.desc', {defaultValue: 'Panel de salud y coherencia de los datos de tu cuaderno.'}),
   };
 
@@ -745,17 +744,13 @@ export default function ArchivosPage() {
             {activeTab === "nube" && (
               <div className="space-y-4 animate-in fade-in duration-300">
 
-                {/* Bloque interno: Nube (Google Drive & OneDrive) + Asistente
-                    IA, como tercera columna (antes pestaña propia
-                    "Asistente", eliminada -- petición de Rafael,
-                    2026-09-30). */}
+                {/* Bloque interno: Nube (Google Drive y OneDrive). */}
                 <SectionHeading id="datos-nube" icon={Cloud} scrollMt="260px" className="pt-2">
-                  {t('campos.archivos.nubeTitulo', {defaultValue: 'Nube y clave de IA'})}
+                  {t('campos.archivos.nubeTitulo', {defaultValue: 'Nube'})}
                 </SectionHeading>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
                   <GoogleDriveSyncPanel />
                   <OneDriveSyncPanel />
-                  <AISettingsPanel />
                 </div>
 
               </div>

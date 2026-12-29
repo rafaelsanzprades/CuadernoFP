@@ -112,7 +112,3 @@ class ModuleUpdateBody(BaseModel):
     __version__: Optional[int] = None
 
     model_config = ConfigDict(extra="forbid")
-
-class GenerarTextoRequest(BaseModel):
-    # tope de tamaño: usa la clave de Gemini del servidor
-    prompt: str = Field(min_length=1, max_length=6000)

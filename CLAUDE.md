@@ -136,11 +136,10 @@ copies the backend generator files into `public/pyodide` and `public/generadores
 excluded from the PWA precache and cached on first use). **Adding a generator module to `backend/`
 means checking the `FICHERO_BACKEND` regex in that script**, and `backend/tests/test_pdf_dispatch.py`
 covers every document type. Don't add a new `fetch` of `curso_data`/`module_data` to the API. The floating AI chat was removed on
-purpose (free text can carry student names; teachers should use their own AI tool), and so was the open `/api/ai/chat`.
-`POST /api/ai/generar-texto` (`services/redactor.py`) serves only the "generate text" buttons (Contexto, Alumnado >
-rasgos del grupo), which send checked traits and aggregate statistics, never names. It uses the app's free Gemini key
-(`GEMINI_API_KEY`, a Cloud Run secret from Secret Manager), with 10/min per IP and a daily cap (`AI_TOPE_DIARIO`, default 100 per
-instance); the desktop app calls Cloud Run for it (`getApiBaseIA`). Anything else that needs AI uses the teacher's own key.
+purpose, and on 2026-12-29 so was **all AI** (Rafael's decision): no Gemini key, no PDF import with AI, no teacher API keys. Don't
+add it back. The "Redactar texto" buttons (Contexto, Alumnado > rasgos del grupo) build a paragraph from the ticked boxes in the
+browser: `frontend/src/utils/textosTipo.ts` (pure functions; rules at the top of the file), boxes in `data/rasgosContexto.ts`, tests in
+`e2e/textos-tipo.spec.ts`. Rate limits use `backend/utils/ip_cliente.py`, never `get_remote_address` directly (spoofable on Cloud Run).
 
 ### Desktop (Tauri) security
 `src-tauri/tauri.conf.json` has a real CSP (it was `null`); keep `connect-src` limited to the sidecar

@@ -2,7 +2,6 @@
   "tabs": {
     "bienvenida": "Bienvenida",
     "seguridad": "Seguridad",
-    "asistente": "Asistente IA",
     "verificacion": "Verificación",
     "guia": "Guía",
     "faq": "FAQ",
@@ -86,7 +85,7 @@
     "archivos": {
       "nube": {
         "label": "Nube",
-        "desc": "Conecta Google Drive u OneDrive y, si quieres importar un currículo en PDF, tu propia clave de IA."
+        "desc": "Conecta Google Drive u OneDrive."
       }
     },
     "instrumentos": {
@@ -481,7 +480,7 @@
       "planoAulaTitulo": "Plano de aula"
     },
     "archivos": {
-      "nubeTitulo": "Nube y clave de IA"
+      "nubeTitulo": "Nube"
     },
     "inicio": {
       "tarjetas": {
@@ -521,7 +520,7 @@
     },
     "alumnado": {
       "rasgosRapidosTitulo": "Rasgos rápidos del alumnado",
-      "caracteristicasDesc": "Texto del apartado «Características del alumnado» (PD= y PD+). El botón de IA usa los rasgos marcados arriba, los rasgos del grupo y los datos reales del alumnado."
+      "caracteristicasDesc": "Texto del apartado «Características del alumnado» (PD= y PD+). «Redactar texto» usa los rasgos marcados arriba, los del grupo y los datos de Matrícula, sin nombres."
     },
     "modulo": {
       "f1AtencionDiversidadTitulo": "Atención a la diversidad. Adaptaciones no significativas",
@@ -545,7 +544,11 @@
     "title": "Archivos",
     "subtitle": "Tus grupos, programaciones y cursos: dónde están, cuáles tienes abiertos y si están completos."
   },
-  "botones": {},
+  "botones": {
+    "contexto": {
+      "redactarTexto": "Redactar texto"
+    }
+  },
   "tooltips": {
     "curriculo": {
       "horasTotalesModulo": "Horas totales del módulo según el currículo"

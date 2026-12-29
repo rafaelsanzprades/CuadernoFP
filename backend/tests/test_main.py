@@ -1,10 +1,10 @@
 from fastapi.testclient import TestClient
 
+
 def test_read_root(client: TestClient):
     response = client.get("/")
     assert response.status_code == 200
     assert response.json() == {"status": "ok", "message": "CDD Pro API is running"}
-
 
 
 def test_docs_cerrados_por_defecto(client: TestClient):
@@ -24,53 +24,6 @@ def test_admin_backup_exige_token(client: TestClient, monkeypatch):
     assert client.post("/admin/backup", headers={"X-Admin-Token": "token-de-prueba"}).status_code in (200, 500)
 
 
-def test_el_chat_abierto_ya_no_existe(client: TestClient):
-    assert client.post("/api/ai/chat", json={"messages": [{"role": "user", "parts": "hola"}]}).status_code == 404
-
-
-def test_generar_texto_rechaza_prompts_enormes(client: TestClient):
-    assert client.post("/api/ai/generar-texto", json={"prompt": "x" * 6001}).status_code == 422
-    assert client.post("/api/ai/generar-texto", json={"prompt": ""}).status_code == 422
-
-
-def test_generar_texto_limita_peticiones_por_minuto(client: TestClient, monkeypatch):
-    from services import redactor
-    monkeypatch.setattr(redactor, "generar_texto", lambda p: "ok")
-    codigos = [client.post("/api/ai/generar-texto", json={"prompt": "hola"}).status_code for _ in range(12)]
-    assert codigos[0] == 200
-    assert 429 in codigos
-
-
-def test_generar_texto_sin_clave_responde_503(client: TestClient, monkeypatch):
-    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    from services import redactor
-    monkeypatch.setattr(redactor, "_usados", 0)
-    r = client.post("/api/ai/generar-texto", json={"prompt": "hola"})
-    assert r.status_code in (503, 429)
-
-
-def test_redactor_respeta_el_tope_diario(monkeypatch):
-    import pytest
-    from services import redactor
-    monkeypatch.setenv("GEMINI_API_KEY", "clave-de-prueba")
-    monkeypatch.setattr(redactor, "TOPE_DIARIO", 2)
-    monkeypatch.setattr(redactor, "_dia", None)
-    monkeypatch.setattr(redactor, "_usados", 0)
-
-    class Modelos:
-        def generate_content(self, **k):
-            class R: text = "texto"
-            return R()
-
-    class Falso:
-        def __init__(self, **k): self.models = Modelos()
-    monkeypatch.setattr(redactor.genai, "Client", Falso)
-    assert redactor.generar_texto("a") == "texto"
-    assert redactor.generar_texto("b") == "texto"
-    with pytest.raises(redactor.TopeDiario):
-        redactor.generar_texto("c")
-
-
 def test_cors_permite_la_app_de_escritorio_y_la_web(client: TestClient):
     for origen in ("http://tauri.localhost", "https://cuadernofp.web.app"):
         r = client.get("/", headers={"Origin": origen})
@@ -78,52 +31,26 @@ def test_cors_permite_la_app_de_escritorio_y_la_web(client: TestClient):
     assert "access-control-allow-origin" not in client.get("/", headers={"Origin": "https://otra-web.example"}).headers
 
 
-def test_generar_texto_pasa_al_siguiente_modelo_si_hay_429(monkeypatch):
-    from google.genai import errors as gerr
-    from services import redactor
-    monkeypatch.setenv("GEMINI_API_KEY", "x")
-    monkeypatch.setattr(redactor, "_usados", 0)
-    monkeypatch.setattr(redactor, "MODELOS", ["a", "b"])
-    llamados = []
-
-    def falso(nombre, prompt):
-        llamados.append(nombre)
-        if nombre == "a":
-            raise gerr.ClientError(429, {"error": {"message": "cuota"}})
-        return "texto"
-
-    monkeypatch.setattr(redactor, "_llamar", falso)
-    assert redactor.generar_texto("hola") == "texto"
-    assert llamados == ["a", "b"]
+def test_no_queda_ninguna_ruta_de_ia(client: TestClient):
+    for ruta in ("/api/ai/chat", "/api/ai/generar-texto", "/api/ai/parse-curriculum"):
+        assert client.post(ruta, json={"prompt": "hola"}).status_code == 404
 
 
-def test_generar_texto_reintenta_503_y_luego_avisa(monkeypatch):
-    from google.genai import errors as gerr
-    from services import redactor
-    monkeypatch.setenv("GEMINI_API_KEY", "x")
-    monkeypatch.setattr(redactor, "_usados", 0)
-    monkeypatch.setattr(redactor, "MODELOS", ["a"])
-    monkeypatch.setattr(redactor, "REINTENTOS_503", (0.01, 0.01))
-    intentos = []
-
-    def falso(nombre, prompt):
-        intentos.append(1)
-        raise gerr.ServerError(503, {"error": {"message": "saturado"}})
-
-    monkeypatch.setattr(redactor, "_llamar", falso)
-    import pytest
-    with pytest.raises(redactor.Saturado):
-        redactor.generar_texto("hola")
-    assert len(intentos) == 3
+def _peticion(xff: str | None):
+    from starlette.requests import Request
+    cabeceras = [(b"x-forwarded-for", xff.encode())] if xff else []
+    return Request({"type": "http", "method": "GET", "path": "/", "headers": cabeceras, "client": ("10.0.0.1", 1)})
 
 
-def test_generar_texto_todos_429_da_limite(monkeypatch):
-    from google.genai import errors as gerr
-    from services import redactor
-    monkeypatch.setenv("GEMINI_API_KEY", "x")
-    monkeypatch.setattr(redactor, "_usados", 0)
-    monkeypatch.setattr(redactor, "MODELOS", ["a", "b"])
-    monkeypatch.setattr(redactor, "_llamar", lambda n, p: (_ for _ in ()).throw(gerr.ClientError(429, {"error": {"message": "c"}})))
-    import pytest
-    with pytest.raises(redactor.LimiteGemini):
-        redactor.generar_texto("hola")
+def test_el_limite_usa_la_ip_que_pone_google_y_no_la_inventada(monkeypatch):
+    from utils.ip_cliente import ip_cliente
+    monkeypatch.setenv("K_SERVICE", "cdd-backend")
+    assert ip_cliente(_peticion("1.2.3.4, 203.0.113.9")) == "203.0.113.9"
+    assert ip_cliente(_peticion("203.0.113.9")) == "203.0.113.9"
+    assert ip_cliente(_peticion(None)) == "10.0.0.1"
+
+
+def test_fuera_de_cloud_run_no_se_fia_de_la_cabecera(monkeypatch):
+    from utils.ip_cliente import ip_cliente
+    monkeypatch.delenv("K_SERVICE", raising=False)
+    assert ip_cliente(_peticion("1.2.3.4")) == "10.0.0.1"

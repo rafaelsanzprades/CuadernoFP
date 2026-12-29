@@ -1,29 +1,15 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import { MotionWrapper } from "@/components/ui/MotionWrapper";
 import { NarrativeField } from "@/components/ui/NarrativeField";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Users, Activity, BarChart2, Sparkles } from "lucide-react";
+import { Users, Activity } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
-import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
-import { getApiBaseIA } from "@/services/apiBase";
-import { RASGOS_ALUMNADO } from "@/data/rasgosAlumnado";
-
-const RASGOS_GRUPO = [
-  { id: "GRUPO-HETEROG", label: "Grupo heterogéneo en edad y procedencia" },
-  { id: "GRUPO-COHESION", label: "Buena cohesión y clima de grupo" },
-  { id: "GRUPO-CONVIVENCIA", label: "Dificultades de convivencia" },
-  { id: "GRUPO-MOTIV-ALTA", label: "Alta motivación e implicación" },
-  { id: "GRUPO-MOTIV-BAJA", label: "Desmotivación / baja implicación" },
-  { id: "GRUPO-ABSENTISMO", label: "Absentismo significativo" },
-  { id: "GRUPO-TRABAJO", label: "Alumnado que compagina estudio y trabajo" },
-  { id: "GRUPO-NIVEL-DISPAR", label: "Nivel competencial de partida muy dispar" },
-  { id: "GRUPO-REPETIDORES", label: "Presencia significativa de repetidores" },
-  { id: "GRUPO-ADULTOS", label: "Alumnado adulto / acceso por otras vías" },
-];
+import { RASGOS_GRUPO } from "@/data/rasgosContexto";
+import { BotonTextoTipo, AvisosTextoTipo } from "@/components/features/modulo/TextoTipo";
 
 const EDAD_TRAMOS = [
   { id: "<18", i18nKey: "menores18", label: "Menores de 18", test: (e: number) => e < 18 },
@@ -89,7 +75,6 @@ export function ContextoGrupoTab() {
   const { cursoData, updateCursoData, moduleData, updateModuleData } = useAppStore();
   const { t } = useTranslation();
   const df_al = cursoData?.df_al || [];
-  const [generandoIA, setGenerandoIA] = useState(false);
 
   const rasgos_grupo = cursoData?.rasgos_grupo || [];
     const config_contexto = moduleData?.config_contexto || {};
@@ -104,60 +89,9 @@ export function ContextoGrupoTab() {
 
   const total = df_al.length;
   const conEdad = df_al.filter((a: any) => typeof a.Edad === "number");
-  const menores = conEdad.filter((a: any) => a.Edad < 18).length;
-  const edadMedia = conEdad.length > 0
-    ? (conEdad.reduce((sum: number, a: any) => sum + a.Edad, 0) / conEdad.length).toFixed(1)
-    : "-";
   const repetidores = df_al.filter((a: any) => a.Repite === true).length;
-  const tramosEdad = EDAD_TRAMOS.map((tramo) => ({ label: tramo.label, count: conEdad.filter((a: any) => tramo.test(a.Edad)).length }));
-  const rasgosSeleccionados = RASGOS_GRUPO.filter((r) => rasgos_grupo.includes(r.id)).map((r) => t(`checks.alumnado.rasgoGrupo_${r.id.toLowerCase().replace(/-/g, '_')}`, {defaultValue: r.label}));
-
-  const rasgosRapidos = RASGOS_ALUMNADO.flatMap((g) => g.items)
-    .filter((i) => (config_contexto.rasgos_alumnado || []).includes(i.id))
-    .map((i) => t(`checks.contexto.item_${i.id.toLowerCase().replace(/-/g, '_')}`, {defaultValue: i.label}));
-
-  const handleGenerarIA = async () => {
-    if (total === 0) {
-      toast.error(t('toasts.contextoGrupo.sinAlumnado', {defaultValue: "No hay alumnado registrado en este curso todavía."}));
-      return;
-    }
-    setGenerandoIA(true);
-    try {
-      const prompt = [
-        "Redacta un párrafo (5-8 líneas, tono técnico-docente, sin listas ni encabezados) para la sección " +
-        "\"Características del alumnado\" de una programación didáctica de Formación Profesional, a partir " +
-        "de estos datos reales del grupo. No inventes datos que no estén aquí.",
-        "",
-        `Alumnado total: ${total}`,
-        `Edad media: ${edadMedia} años`,
-        `Menores de edad: ${menores} (${Math.round((menores / total) * 100)}%)`,
-        `Repetidores: ${repetidores} (${Math.round((repetidores / total) * 100)}%)`,
-        `Franjas de edad: ${tramosEdad.map((t) => `${t.label}: ${t.count}`).join(", ")}`,
-        rasgosSeleccionados.length > 0
-          ? `Rasgos característicos marcados por el profesor: ${rasgosSeleccionados.join("; ")}.`
-          : "Sin rasgos característicos marcados por el profesor.",
-        rasgosRapidos.length > 0
-          ? `Rasgos rápidos del alumnado marcados por el profesor: ${rasgosRapidos.join("; ")}.`
-          : "Sin rasgos rápidos del alumnado marcados por el profesor.",
-      ].join("\n");
-
-      const res = await fetch(`${getApiBaseIA()}/api/ai/generar-texto`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
-      });
-      const data = await res.json();
-      if (!res.ok || data.status !== "success") {
-        throw new Error(data.detail || data.message || "Error desconocido");
-      }
-      updateModuleData("textos_pd_caracteristicas_alumnado", data.reply);
-      toast.success(t('toasts.contextoGrupo.textoGenerado', {defaultValue: "Texto generado. Revísalo y edítalo antes de guardar."}));
-    } catch (err: any) {
-      toast.error(err.message || t('toasts.contextoGrupo.errorGenerarIA', {defaultValue: "Error al generar el texto con IA."}));
-    } finally {
-      setGenerandoIA(false);
-    }
-  };
+  const datosGrupo = { total, edades: conEdad.map((a: any) => a.Edad as number), repetidores };
+  const rasgosMarcados = [...(config_contexto.rasgos_alumnado || []), ...rasgos_grupo];
 
   return (
     <MotionWrapper>
@@ -219,21 +153,22 @@ export function ContextoGrupoTab() {
         </div>
         </div>
 
-        <div className="relative">
+        <div className="relative" data-testid="texto-tipo-alumnado">
           <NarrativeField
             id="textos_pd_caracteristicas_alumnado"
             title={t('campos.alumnado.caracteristicasTitulo', {defaultValue: 'Características del alumnado'})}
-            description={t('campos.alumnado.caracteristicasDesc', {defaultValue: 'Texto del apartado «Características del alumnado» (PD= y PD+). El botón de IA usa los rasgos marcados arriba, los rasgos del grupo y los datos reales del alumnado.'})}
+            description={t('campos.alumnado.caracteristicasDesc', {defaultValue: 'Texto del apartado «Características del alumnado» (PD= y PD+). «Redactar texto» usa los rasgos marcados arriba, los del grupo y los datos de Matrícula, sin nombres.'})}
           />
-          <button
-            type="button"
-            onClick={handleGenerarIA}
-            disabled={generandoIA || total === 0}
-            className="absolute top-0 right-0 flex items-center gap-1.5 text-caption font-semibold text-accent hover:text-accent/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <Sparkles className={`w-3.5 h-3.5 ${generandoIA ? "animate-pulse" : ""}`} />
-            {generandoIA ? t('common.generando', {defaultValue: 'Generando...'}) : t('botones.alumnado.generarConIa', {defaultValue: 'Generar con IA'})}
-          </button>
+          <div className="absolute top-0 right-0">
+            <BotonTextoTipo
+              seccion="alumnado"
+              seleccionados={rasgosMarcados}
+              datos={datosGrupo}
+              valor={moduleData?.textos_pd_caracteristicas_alumnado || ""}
+              onTexto={(texto) => updateModuleData("textos_pd_caracteristicas_alumnado", texto)}
+            />
+          </div>
+          <AvisosTextoTipo seccion="alumnado" seleccionados={rasgosMarcados} datos={datosGrupo} />
         </div>
       </div>
     </MotionWrapper>

@@ -1,11 +1,10 @@
 "use client";
-import { Bot, Wrench, Download, CalendarDays, ClipboardList, FileSpreadsheet, type LucideIcon } from "lucide-react";
+import { Wrench, Download, CalendarDays, ClipboardList, FileSpreadsheet, type LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GUIA_PASOS, type GuiaNode } from "@/data/guiaData";
 
 const PASO_ICONS: Record<string, LucideIcon> = {
-  "0": Bot,
   "1": Wrench,
   "2": Download,
   "3": CalendarDays,

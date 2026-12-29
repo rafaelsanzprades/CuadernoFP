@@ -8,7 +8,6 @@
     },
     "bienvenida": "Benvinguda",
     "seguridad": "Seguretat",
-    "asistente": "Assistent IA",
     "verificacion": "Verificació",
     "guia": "Guia",
     "faq": "FAQ",
@@ -243,7 +242,7 @@
       },
       "nube": {
         "label": "Núvol",
-        "desc": "Connecta Google Drive o OneDrive i, si vols importar un currículum en PDF, la teva pròpia clau d'IA."
+        "desc": "Connecta Google Drive o OneDrive."
       }
     },
     "catalogo": {
@@ -277,7 +276,7 @@
       },
       "guia": {
         "label": "Guia",
-        "desc": "Guia d'inici i prompt per a IA: quines dades demanar al docent i on col·locar-les a l'app."
+        "desc": "Guia d'inici: quines dades necessites i on es col·loquen a l'app."
       },
       "programacion": {
         "label": "Programació",
@@ -528,12 +527,6 @@
     "calendario": {
       "importado": "Calendari importat: {{n}} dies afegits."
     },
-    "aiSettings": {
-      "guardadaLocal": "Configuració d'IA desada localment."
-    },
-    "aiWizard": {
-      "documentoProcesado": "Document processat correctament."
-    },
     "alumnado": {
       "errorImportarNinguno": "No s'ha pogut importar cap estudiant vàlid.",
       "errorLeerCsv": "Hi ha hagut un problema en llegir l'arxiu CSV.",
@@ -599,13 +592,7 @@
       "errorCrearProgramacion": "Error en crear la programació.",
       "programacionCreada": "Programació de {{name}} creada correctament."
     },
-    "contextoGrupo": {
-      "errorGenerarIA": "Error en generar el text amb IA.",
-      "sinAlumnado": "No hi ha alumnat registrat en aquest curs encara.",
-      "textoGenerado": "Text generat. Revisa'l i edita'l abans de desar."
-    },
     "curriculo": {
-      "importadoPdf": "S'han afegit {{ra}} RA, {{ce}} criteris i {{ud}} unitats didàctiques ({{omitidos}} omesos perquè ja existien o estaven incomplets). Revisa els pesos.",
       "errorGuardar": "Error en desar les dades.",
       "planAutocompletado": "Pla de sessions autocompletat.",
       "programacionGuardada": "Programació desada correctament.",
@@ -693,17 +680,17 @@
     "feoe": {
       "requisitosIncompletos": "Atenció: falten requisits d'accés a la formació en empresa ({{lista}}). El pla es genera igualment.",
       "errorPlanFormacion": "Error en generar el pla de formació."
+    },
+    "textoTipo": {
+      "sinCasillas": "Marca abans alguna casella: el text surt d'elles.",
+      "redactado": "Text redactat. Revisa'l i adapta'l al teu centre."
     }
   },
   "botones": {
-    "ai": {
-      "guardarConfiguracion": "Desar la configuració"
-    },
     "alumnado": {
       "anadirAlumnado": "Afegir alumnat",
       "anadirRegistro": "Afegir registre",
       "distribucionAlfabetica": "Distribució alfabètica",
-      "generarConIa": "Generar amb IA",
       "importarCsv": "Importar CSV",
       "imprimirBoletin": "Imprimir butlletí",
       "pulsaAnadirRegistro": "Afegir registre",
@@ -756,7 +743,6 @@
       "anadirCeA": "Afegir CE a {{id}}",
       "anadirNuevaUd": "Afegir nova UD",
       "anadirNuevoRa": "Afegir nou RA",
-      "importarPdfIa": "Importa des de PDF amb IA",
       "aplicarACeldas": "Aplicar a {{count}} cel·les",
       "autocompletarPlan": "Autocompletar pla",
       "descargarPdfMagia": "Descarregar PDF/DOCX a MagIA",
@@ -875,12 +861,12 @@
       "todoSuperado": "Tots els RA superats",
       "planPdf": "Pla .pdf",
       "planDocx": "Pla editable .docx"
+    },
+    "contexto": {
+      "redactarTexto": "Redacta el text"
     }
   },
   "placeholders": {
-    "ai": {
-      "pegaClaveSecreta": "Apega ací la teua clau secreta de Google AI Studio..."
-    },
     "alumnado": {
       "acuerdosTutoria": "A quins acords s'ha arribat? Quines tasques pendents queden?",
       "apellidos": "Cognoms...",
@@ -1624,7 +1610,7 @@
       "guardarSinCifrar": "Desa sense xifrar"
     },
     "alumnado": {
-      "caracteristicasDesc": "Text de l'apartat «Característiques de l'alumnat» (PD= i PD+). El botó d'IA utilitza els trets marcats a dalt, els trets del grup i les dades reals de l'alumnat.",
+      "caracteristicasDesc": "Text de l'apartat «Característiques de l'alumnat» (PD= i PD+). «Redacta el text» utilitza els trets marcats a dalt, els del grup i les dades de Matrícula, sense noms.",
       "perfilPdTitulo": "Procedència, implicació i expectatives",
       "procedenciaLabel": "Procedència geogràfica principal",
       "implicacionLabel": "Grau d'implicació",
@@ -2086,28 +2072,13 @@
       "tituloAutoriaPublicidad": "Dades d'autoria i publicitat",
       "cargandoDatos": "Carregant dades del context...",
       "cargandoDatosMetodologia": "Carregant dades de metodologia...",
-      "tituloActividades": "Activitats complementàries i extraescolars"
-    },
-    "ai": {
-      "analizandoDocumento": "Analitzant document...",
-      "apiKeyLabel": "La teva API key (BYOK)",
-      "arrastraCurriculo": "Arrossega el teu currículum (BOE/BOA) en PDF",
-      "asistenteMagicoTitulo": "Assistent màgic IA",
-      "claveSeguraAyuda": "La teva clau es desa de forma segura al teu navegador i mai es comparteix amb tercers.",
-      "clicParaSeleccionar": "O fes clic per seleccionar l'arxiu. La intel·ligència artificial el llegirà i extraurà automàticament tots els RA, Criteris d'avaluació i unitats didàctiques.",
-      "configuracionAsistente": "Configuració de l'Assistent IA",
-      "errorConexionAsistente": "Error de connexió amb l'Assistent",
-      "errorProcesarDocumento": "Error en processar el document amb IA",
-      "iaLeyendoDescripcion": "La IA està llegint i estructurant la informació. Això pot trigar uns 20-30 segons. Si us plau, no tanquis la finestra.",
-      "importaDesdeC": "Importa programacions des de PDF automàticament",
-      "motorIA": "Motor d'Intel·ligència artificial",
-      "noHayApiKey": "No hi ha clau d'IA. Apega-la primer a Arxius › Núvol i clau d'IA.",
-      "avisoClavePropia": "Utilitza la teua pròpia clau de Gemini (gratuïta, de Google AI Studio). El PDF passa pel servidor només per llegir-lo i s'envia a Gemini amb la teua clau; no es guarda res. Puja només currículums oficials, mai documents amb dades de l'alumnat.",
-      "motorGemini": "Google Gemini (gratuït per a docents).",
-      "conseguirClave": "Aconsegueix la teua clau a Google AI Studio",
-      "soloArchivosPdf": "Només s'admeten arxius PDF de moment.",
-      "subeCurriculoDescripcion": "Puja el teu currículum en PDF per extreure la programació",
-      "sueltaPdfAqui": "Deixa anar el PDF aquí"
+      "tituloActividades": "Activitats complementàries i extraescolars",
+      "confirmarTextoTipo": "Ja hi ha un text escrit. El canvio pel text tipus?",
+      "avisoContradiccion": "Es contradiuen: {{opciones}}. Aquesta frase no es redacta fins que en deixis una.",
+      "avisoEdades": "Falten {{n}} edats a Matrícula: no es posa l'edat mitjana.",
+      "avisoSinRepetidores": "Has marcat repetidors, però a Matrícula no en consta cap.",
+      "avisoSinAlumnado": "No hi ha alumnat a Matrícula: el text surt només de les caselles.",
+      "avisoSinMarcar": "Sense marcar: {{grupos}}."
     },
     "analisis": {
       "alumnadoRiesgoDetectado": "S'han detectat {{count}} alumne(s) amb rendiment insuficient.",
@@ -2495,7 +2466,7 @@
       "enlacesRotosDetectados": "S'han detectat els següents enllaços trencats als arxius grup. Això passa quan renombres o elimines una programació o un curs directament a Windows.",
       "programacionNoEncontrada": "Programació no trobada:",
       "cursoNoEncontrado": "Curs no trobat:",
-      "nubeTitulo": "Núvol i clau d'IA"
+      "nubeTitulo": "Núvol"
     },
     "expediente": {
       "tipoCalificacion": "Qualificació",

@@ -21,13 +21,13 @@ import asyncio
 from contextlib import asynccontextmanager
 
 from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.util import get_remote_address
+from utils.ip_cliente import ip_cliente
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
 
 from services.backup_service import backup_task, perform_backup
 
-from routers import modules, catalogs, pdf, ai_assistant
+from routers import modules, catalogs, pdf
 
 logging.basicConfig(
     level=logging.INFO,
@@ -61,7 +61,7 @@ app = FastAPI(
     openapi_url="/openapi.json" if _docs else None,
 )
 
-limiter = Limiter(key_func=get_remote_address, default_limits=["100/minute"])
+limiter = Limiter(key_func=ip_cliente, default_limits=["100/minute"])
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
@@ -91,7 +91,6 @@ app.include_router(catalogs.router)
 app.include_router(modules.router)
 
 app.include_router(pdf.router)
-app.include_router(ai_assistant.router)
 
 
 @app.get("/")

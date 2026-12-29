@@ -8,7 +8,6 @@
     },
     "bienvenida": "Welcome",
     "seguridad": "Security",
-    "asistente": "AI assistant",
     "verificacion": "Verification",
     "guia": "Guide",
     "faq": "FAQ",
@@ -241,7 +240,7 @@
       },
       "nube": {
         "label": "Cloud",
-        "desc": "Connect Google Drive or OneDrive and, to import a curriculum PDF, your own AI key."
+        "desc": "Connect Google Drive or OneDrive."
       }
     },
     "catalogo": {
@@ -275,7 +274,7 @@
       },
       "guia": {
         "label": "Guide",
-        "desc": "Getting-started guide and AI prompt: what data to ask the teacher for and where to place it in the app."
+        "desc": "Getting-started guide: what data you need and where it goes in the app."
       },
       "programacion": {
         "label": "Programming",
@@ -526,12 +525,6 @@
     "calendario": {
       "importado": "Calendar imported: {{n}} days added."
     },
-    "aiSettings": {
-      "guardadaLocal": "AI settings saved locally."
-    },
-    "aiWizard": {
-      "documentoProcesado": "Document processed successfully."
-    },
     "alumnado": {
       "errorImportarNinguno": "Could not import any valid students.",
       "errorLeerCsv": "There was a problem reading the CSV file.",
@@ -597,13 +590,7 @@
       "errorCrearProgramacion": "Error creating the programming.",
       "programacionCreada": "Programming for {{name}} created successfully."
     },
-    "contextoGrupo": {
-      "errorGenerarIA": "Error generating the text with AI.",
-      "sinAlumnado": "No students are registered in this course yet.",
-      "textoGenerado": "Text generated. Review and edit it before saving."
-    },
     "curriculo": {
-      "importadoPdf": "Added {{ra}} RA, {{ce}} criteria and {{ud}} teaching units ({{omitidos}} skipped because they already existed or were incomplete). Check the weights.",
       "errorGuardar": "Error saving the data.",
       "planAutocompletado": "Session plan auto-completed.",
       "programacionGuardada": "Programming saved successfully.",
@@ -691,17 +678,17 @@
     "feoe": {
       "requisitosIncompletos": "Warning: requirements for starting the work placement are missing ({{lista}}). The plan is generated anyway.",
       "errorPlanFormacion": "Error generating the training plan."
+    },
+    "textoTipo": {
+      "sinCasillas": "Tick at least one box first: the text comes from them.",
+      "redactado": "Text written. Review it and adapt it to your school."
     }
   },
   "botones": {
-    "ai": {
-      "guardarConfiguracion": "Save settings"
-    },
     "alumnado": {
       "anadirAlumnado": "Add students",
       "anadirRegistro": "Add record",
       "distribucionAlfabetica": "Alphabetical layout",
-      "generarConIa": "Generate with AI",
       "importarCsv": "Import CSV",
       "imprimirBoletin": "Print report card",
       "pulsaAnadirRegistro": "Add record",
@@ -754,7 +741,6 @@
       "anadirCeA": "Add CE to {{id}}",
       "anadirNuevaUd": "Add new UD",
       "anadirNuevoRa": "Add new RA",
-      "importarPdfIa": "Import from PDF with AI",
       "aplicarACeldas": "Apply to {{count}} cells",
       "autocompletarPlan": "Auto-complete plan",
       "descargarPdfMagia": "Download PDF/DOCX in MagIA",
@@ -873,12 +859,12 @@
       "todoSuperado": "All RA passed",
       "planPdf": "Plan .pdf",
       "planDocx": "Editable plan .docx"
+    },
+    "contexto": {
+      "redactarTexto": "Write the text"
     }
   },
   "placeholders": {
-    "ai": {
-      "pegaClaveSecreta": "Paste your Google AI Studio secret key here..."
-    },
     "alumnado": {
       "acuerdosTutoria": "What agreements were reached? What tasks are pending?",
       "apellidos": "Last name...",
@@ -1622,7 +1608,7 @@
       "guardarSinCifrar": "Save unencrypted"
     },
     "alumnado": {
-      "caracteristicasDesc": "Text for the «Characteristics of the students» section (PD= and PD+). The AI button uses the traits ticked above, the group traits and the real student data.",
+      "caracteristicasDesc": "Text for the «Characteristics of the students» section (PD= and PD+). «Write the text» uses the traits ticked above, the group traits and the Enrolment data, without names.",
       "perfilPdTitulo": "Origin, involvement and expectations",
       "procedenciaLabel": "Main geographic origin",
       "implicacionLabel": "Level of involvement",
@@ -2084,28 +2070,13 @@
       "tituloAutoriaPublicidad": "Authorship and publication details",
       "cargandoDatos": "Loading context data...",
       "cargandoDatosMetodologia": "Loading methodology data...",
-      "tituloActividades": "Complementary and extracurricular activities"
-    },
-    "ai": {
-      "analizandoDocumento": "Analyzing document...",
-      "apiKeyLabel": "Your API key (BYOK)",
-      "arrastraCurriculo": "Drag your curriculum (BOE/BOA) in PDF",
-      "asistenteMagicoTitulo": "Magic AI assistant",
-      "claveSeguraAyuda": "Your key is stored securely in your browser and is never shared with third parties.",
-      "clicParaSeleccionar": "Or click to select the file. The artificial intelligence will read it and automatically extract all RAs, assessment criteria and teaching units.",
-      "configuracionAsistente": "AI assistant configuration",
-      "errorConexionAsistente": "Connection error with the assistant",
-      "errorProcesarDocumento": "Error processing the document with AI",
-      "iaLeyendoDescripcion": "The AI is reading and structuring the information. This may take about 20-30 seconds. Please don't close the window.",
-      "importaDesdeC": "Import curriculum plans from PDF automatically",
-      "motorIA": "AI engine",
-      "noHayApiKey": "No AI key. Paste it first in Files › Cloud and AI key.",
-      "avisoClavePropia": "Uses your own Gemini key (free, from Google AI Studio). The PDF goes through the server only to be read and is sent to Gemini with your key; nothing is stored. Upload official curricula only, never documents with student data.",
-      "motorGemini": "Google Gemini (free for teachers).",
-      "conseguirClave": "Get your key in Google AI Studio",
-      "soloArchivosPdf": "Only PDF files are supported for now.",
-      "subeCurriculoDescripcion": "Upload your curriculum in PDF to extract the curriculum plan",
-      "sueltaPdfAqui": "Drop the PDF here"
+      "tituloActividades": "Complementary and extracurricular activities",
+      "confirmarTextoTipo": "There is already some text. Replace it with the standard text?",
+      "avisoContradiccion": "These contradict each other: {{opciones}}. That sentence is left out until you keep only one.",
+      "avisoEdades": "{{n}} ages are missing in Enrolment: the average age is left out.",
+      "avisoSinRepetidores": "You ticked repeaters, but Enrolment shows none.",
+      "avisoSinAlumnado": "There are no students in Enrolment: the text comes from the boxes only.",
+      "avisoSinMarcar": "Not ticked: {{grupos}}."
     },
     "analisis": {
       "alumnadoRiesgoDetectado": "{{count}} student(s) with insufficient performance have been detected.",
@@ -2493,7 +2464,7 @@
       "enlacesRotosDetectados": "The following broken links have been detected in the group files. This happens when you rename or delete a Curriculum Plan or a course directly in Windows.",
       "programacionNoEncontrada": "Curriculum plan not found:",
       "cursoNoEncontrado": "Course not found:",
-      "nubeTitulo": "Cloud and AI key"
+      "nubeTitulo": "Cloud"
     },
     "expediente": {
       "tipoCalificacion": "Grading",

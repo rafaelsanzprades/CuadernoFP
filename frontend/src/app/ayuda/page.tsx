@@ -118,7 +118,7 @@ export default function AyudaPage() {
   const activeTabCleanLabel = TABS.find(tab => tab.id === activeTab)?.cleanLabel;
 
   const TAB_DESCRIPTIONS: Record<string, string> = {
-    guia: t('tabs.magia.guia.desc', {defaultValue: 'Guía de inicio y prompt para IA: qué datos pedir al docente y dónde colocarlos en la app.'}),
+    guia: t('tabs.magia.guia.desc', {defaultValue: 'Guía de inicio: qué datos necesitas y dónde se colocan en la app.'}),
     faq: t('tabs.ayuda.faq.desc', {defaultValue: 'Respuestas a las preguntas más frecuentes del profesorado.'}),
     glosario: t('tabs.ayuda.acronimos.desc', {defaultValue: 'Glosario de siglas, acrónimos y términos de formación profesional y docencia.'}),
   };

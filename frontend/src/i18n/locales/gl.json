@@ -8,7 +8,6 @@
     },
     "bienvenida": "Benvida",
     "seguridad": "Seguridade",
-    "asistente": "Asistente IA",
     "verificacion": "Verificación",
     "guia": "Guía",
     "faq": "FAQ",
@@ -241,7 +240,7 @@
       },
       "nube": {
         "label": "Nube",
-        "desc": "Conecta Google Drive ou OneDrive e, se queres importar un currículo en PDF, a túa propia clave de IA."
+        "desc": "Conecta Google Drive ou OneDrive."
       }
     },
     "catalogo": {
@@ -275,7 +274,7 @@
       },
       "guia": {
         "label": "Guía",
-        "desc": "Guía de inicio e prompt para IA: que datos pedir ao docente e onde colocalos na app."
+        "desc": "Guía de inicio: que datos necesitas e onde se colocan na app."
       },
       "programacion": {
         "label": "Programación",
@@ -526,12 +525,6 @@
     "calendario": {
       "importado": "Calendario importado: {{n}} días engadidos."
     },
-    "aiSettings": {
-      "guardadaLocal": "Configuración de IA gardada localmente."
-    },
-    "aiWizard": {
-      "documentoProcesado": "Documento procesado correctamente."
-    },
     "alumnado": {
       "errorImportarNinguno": "Non se puido importar ningún estudante válido.",
       "errorLeerCsv": "Houbo un problema ao ler o arquivo CSV.",
@@ -597,13 +590,7 @@
       "errorCrearProgramacion": "Erro ao crear a programación.",
       "programacionCreada": "Programación de {{name}} creada correctamente."
     },
-    "contextoGrupo": {
-      "errorGenerarIA": "Erro ao xerar o texto con IA.",
-      "sinAlumnado": "Non hai alumnado rexistrado neste curso aínda.",
-      "textoGenerado": "Texto xerado. Revísao e edítao antes de gardar."
-    },
     "curriculo": {
-      "importadoPdf": "Engadíronse {{ra}} RA, {{ce}} criterios e {{ud}} unidades didácticas ({{omitidos}} omitidos por existir xa ou estar incompletos). Revisa os pesos.",
       "errorGuardar": "Erro ao gardar os datos.",
       "planAutocompletado": "Plan de sesións autocompletado.",
       "programacionGuardada": "Programación gardada correctamente.",
@@ -691,17 +678,17 @@
     "feoe": {
       "requisitosIncompletos": "Atención: faltan requisitos de acceso á formación en empresa ({{lista}}). O plan xérase igualmente.",
       "errorPlanFormacion": "Erro ao xerar o plan de formación."
+    },
+    "textoTipo": {
+      "sinCasillas": "Marca antes algunha caixa: o texto sae delas.",
+      "redactado": "Texto redactado. Revísao e adáptao ao teu centro."
     }
   },
   "botones": {
-    "ai": {
-      "guardarConfiguracion": "Gardar a configuración"
-    },
     "alumnado": {
       "anadirAlumnado": "Engadir alumnado",
       "anadirRegistro": "Engadir rexistro",
       "distribucionAlfabetica": "Distribución alfabética",
-      "generarConIa": "Xerar con IA",
       "importarCsv": "Importar CSV",
       "imprimirBoletin": "Imprimir boletín",
       "pulsaAnadirRegistro": "Engadir rexistro",
@@ -754,7 +741,6 @@
       "anadirCeA": "Engadir CE a {{id}}",
       "anadirNuevaUd": "Engadir nova UD",
       "anadirNuevoRa": "Engadir novo RA",
-      "importarPdfIa": "Importar desde PDF con IA",
       "aplicarACeldas": "Aplicar a {{count}} celas",
       "autocompletarPlan": "Autocompletar plan",
       "descargarPdfMagia": "Descargar PDF/DOCX en MagIA",
@@ -873,12 +859,12 @@
       "todoSuperado": "Todos os RA superados",
       "planPdf": "Plan .pdf",
       "planDocx": "Plan editable .docx"
+    },
+    "contexto": {
+      "redactarTexto": "Redactar texto"
     }
   },
   "placeholders": {
-    "ai": {
-      "pegaClaveSecreta": "Pega aquí a túa chave secreta de Google AI Studio..."
-    },
     "alumnado": {
       "acuerdosTutoria": "A que acordos se chegou? Que tarefas pendentes quedan?",
       "apellidos": "Apelidos...",
@@ -1622,7 +1608,7 @@
       "guardarSinCifrar": "Gardar sen cifrar"
     },
     "alumnado": {
-      "caracteristicasDesc": "Texto do apartado «Características do alumnado» (PD= e PD+). O botón de IA usa os trazos marcados arriba, os trazos do grupo e os datos reais do alumnado.",
+      "caracteristicasDesc": "Texto do apartado «Características do alumnado» (PD= e PD+). «Redactar texto» usa os trazos marcados arriba, os do grupo e os datos de Matrícula, sen nomes.",
       "perfilPdTitulo": "Procedencia, implicación e expectativas",
       "procedenciaLabel": "Procedencia xeográfica principal",
       "implicacionLabel": "Grao de implicación",
@@ -2084,28 +2070,13 @@
       "tituloAutoriaPublicidad": "Datos de autoría e publicidade",
       "cargandoDatos": "Cargando datos do contexto...",
       "cargandoDatosMetodologia": "Cargando datos de metodoloxía...",
-      "tituloActividades": "Actividades complementarias e extraescolares"
-    },
-    "ai": {
-      "analizandoDocumento": "Analizando documento...",
-      "apiKeyLabel": "A túa API key (BYOK)",
-      "arrastraCurriculo": "Arrastra o teu currículo (BOE/BOA) en PDF",
-      "asistenteMagicoTitulo": "Asistente máxico IA",
-      "claveSeguraAyuda": "A túa clave gárdase de forma segura no teu navegador e nunca se comparte con terceiros.",
-      "clicParaSeleccionar": "Ou fai clic para seleccionar o ficheiro. A intelixencia artificial vai lelo e extraerá automaticamente todos os RA, Criterios de avaliación e unidades didácticas.",
-      "configuracionAsistente": "Configuración do asistente IA",
-      "errorConexionAsistente": "Erro de conexión co asistente",
-      "errorProcesarDocumento": "Erro ao procesar o documento con IA",
-      "iaLeyendoDescripcion": "A IA está lendo e estruturando a información. Isto pode tardar uns 20-30 segundos. Por favor, non peches a xanela.",
-      "importaDesdeC": "Importa programacións desde PDF automaticamente",
-      "motorIA": "Motor de intelixencia artificial",
-      "noHayApiKey": "Non hai chave de IA. Pégaa primeiro en Arquivos › Nube e chave de IA.",
-      "avisoClavePropia": "Usa a túa propia chave de Gemini (gratuíta, de Google AI Studio). O PDF pasa polo servidor só para lelo e envíase a Gemini coa túa chave; non se garda nada. Sube só currículos oficiais, nunca documentos con datos do alumnado.",
-      "motorGemini": "Google Gemini (gratuíto para docentes).",
-      "conseguirClave": "Consigue a túa chave en Google AI Studio",
-      "soloArchivosPdf": "Só se admiten ficheiros PDF polo momento.",
-      "subeCurriculoDescripcion": "Sube o teu currículo en PDF para extraer a programación",
-      "sueltaPdfAqui": "Solta o PDF aquí"
+      "tituloActividades": "Actividades complementarias e extraescolares",
+      "confirmarTextoTipo": "Xa hai un texto escrito. Cámbioo polo texto tipo?",
+      "avisoContradiccion": "Contradinse: {{opciones}}. Esa frase non se redacta ata que deixes unha.",
+      "avisoEdades": "Faltan {{n}} idades en Matrícula: non se pon a idade media.",
+      "avisoSinRepetidores": "Marcaches repetidores, pero en Matrícula non consta ningún.",
+      "avisoSinAlumnado": "Non hai alumnado en Matrícula: o texto sae só das caixas.",
+      "avisoSinMarcar": "Sen marcar: {{grupos}}."
     },
     "analisis": {
       "alumnadoRiesgoDetectado": "Detectáronse {{count}} alumnado(s) con rendemento insuficiente.",
@@ -2493,7 +2464,7 @@
       "enlacesRotosDetectados": "Detectáronse as seguintes ligazóns rotas nos ficheiros grupo. Isto sucede cando renomeas ou eliminas unha programación ou un curso directamente en Windows.",
       "programacionNoEncontrada": "Programación non atopada:",
       "cursoNoEncontrado": "Curso non atopado:",
-      "nubeTitulo": "Nube e clave de IA"
+      "nubeTitulo": "Nube"
     },
     "expediente": {
       "tipoCalificacion": "Cualificación",

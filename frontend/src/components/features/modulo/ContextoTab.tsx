@@ -6,121 +6,12 @@ import { NarrativeField } from "@/components/ui/NarrativeField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
-import toast from "react-hot-toast";
-import { countField, countBoolean } from "@/components/features/alumnado/TendenciasProfesionalTab";
 import { loadCatalogForModule, resolveModuloNivel } from "@/services/catalogCache";
-import { getApiBaseIA } from "@/services/apiBase";
+import { RASGOS_ENTORNO, RASGOS_SOCIOECONOMICO, RASGOS_CONTEXTO_ESCOLAR, RASGOS_INFRAESTRUCTURA } from "@/data/rasgosContexto";
 import { RASGOS_ALUMNADO } from "@/data/rasgosAlumnado";
+import { BotonTextoTipo, AvisosTextoTipo } from "@/components/features/modulo/TextoTipo";
 import { PlanesTab } from "@/components/features/modulo/PlanesTab";
 import { ActividadesComplementariasTab } from "@/components/features/modulo/ActividadesComplementariasTab";
-
-const RASGOS_ENTORNO = [
-  {
-    grupo: "Tipo de entorno", items: [
-      { id: "ENT-URBANO", label: "Urbano" },
-      { id: "ENT-RURAL", label: "Rural" },
-      { id: "ENT-PERIFERIA", label: "Periferia / barrio periférico" },
-      { id: "ENT-INDUSTRIAL", label: "Polígono industrial cercano" },
-    ]
-  },
-  {
-    grupo: "Turno", items: [
-      { id: "TURNO-DIURNO", label: "Diurno" },
-      { id: "TURNO-VESPERTINO", label: "Vespertino" },
-      { id: "TURNO-MIXTO", label: "Mixto" },
-    ]
-  },
-  {
-    grupo: "Modalidad", items: [
-      { id: "MOD-PRESENCIAL", label: "Presencial" },
-      { id: "MOD-SEMIPRESENCIAL", label: "Semipresencial" },
-      { id: "MOD-DISTANCIA", label: "Distancia" },
-    ]
-  },
-];
-
-// Ítems codificados que anteceden a cada campo de texto libre de esta página
-// (mismo patrón que RASGOS_ENTORNO, ya existente para "Entorno geográfico y
-// sociocultural") — preparación para un futuro botón "generar con IA interna"
-// que redacte el texto a partir de estos checks + datos numéricos, en vez de
-// que el profesor parta de una hoja en blanco (pedido por Rafael, 2026-08-17;
-// ítem nuevo anotado en RF Ideas/00 IDEAS.md, el botón de IA en sí no se
-// implementa todavía).
-const RASGOS_SOCIOECONOMICO = [
-  {
-    grupo: "Sector predominante", items: [
-      { id: "SOCIO-INDUSTRIAL", label: "Industrial" },
-      { id: "SOCIO-SERVICIOS", label: "Servicios" },
-      { id: "SOCIO-AGRICOLA", label: "Agrícola/ganadero" },
-      { id: "SOCIO-TURISTICO", label: "Turístico" },
-    ]
-  },
-  {
-    grupo: "Nivel socioeconómico de las familias", items: [
-      { id: "SOCIO-NIVEL-ALTO", label: "Alto" },
-      { id: "SOCIO-NIVEL-MEDIO", label: "Medio" },
-      { id: "SOCIO-NIVEL-BAJO", label: "Bajo" },
-      { id: "SOCIO-NIVEL-MIXTO", label: "Mixto" },
-    ]
-  },
-  {
-    grupo: "Empleo en la zona", items: [
-      { id: "SOCIO-PARO-BAJO", label: "Tasa de paro baja" },
-      { id: "SOCIO-PARO-MEDIO", label: "Tasa de paro media" },
-      { id: "SOCIO-PARO-ALTO", label: "Tasa de paro alta" },
-      { id: "SOCIO-EMPRESAS-SECTOR", label: "Empresas del sector cercanas" },
-    ]
-  },
-];
-
-const RASGOS_CONTEXTO_ESCOLAR = [
-  {
-    grupo: "Titularidad", items: [
-      { id: "ESC-PUBLICO", label: "Público" },
-      { id: "ESC-CONCERTADO", label: "Concertado" },
-      { id: "ESC-PRIVADO", label: "Privado" },
-    ]
-  },
-  {
-    grupo: "Tamaño del centro", items: [
-      { id: "ESC-PEQUENO", label: "Pequeño" },
-      { id: "ESC-MEDIANO", label: "Mediano" },
-      { id: "ESC-GRANDE", label: "Grande" },
-    ]
-  },
-  {
-    grupo: "Oferta educativa", items: [
-      { id: "ESC-ESO", label: "ESO" },
-      { id: "ESC-BACHILLERATO", label: "Bachillerato" },
-      { id: "ESC-FPB", label: "FP grado básico" },
-      { id: "ESC-FPGM", label: "FP grado medio" },
-      { id: "ESC-FPGS", label: "FP grado superior" },
-    ]
-  },
-];
-
-const RASGOS_INFRAESTRUCTURA = [
-  {
-    grupo: "Tipo de aula", items: [
-      { id: "INFRA-AULA-TALLER", label: "Aula-taller" },
-      { id: "INFRA-AULA-CONVENCIONAL", label: "Aula convencional" },
-      { id: "INFRA-AULA-INFORMATICA", label: "Aula de informática" },
-    ]
-  },
-  {
-    grupo: "Equipamiento", items: [
-      { id: "INFRA-EQUIPO-ACTUALIZADO", label: "Actualizado" },
-      { id: "INFRA-EQUIPO-SUFICIENTE", label: "Suficiente" },
-      { id: "INFRA-EQUIPO-LIMITADO", label: "Limitado" },
-    ]
-  },
-  {
-    grupo: "Conectividad", items: [
-      { id: "INFRA-CONECTIVIDAD-BUENA", label: "Buena" },
-      { id: "INFRA-CONECTIVIDAD-LIMITADA", label: "Limitada" },
-    ]
-  },
-];
 
 interface SugerenciaGrupo { grupo: string; id: string; label: string; motivo: string }
 
@@ -183,37 +74,9 @@ function RasgosRapidos({ titulo, grupos, seleccionados, onToggle, sugerencia }: 
   );
 }
 
-// Instrucción común a todos los prompts de IA de esta pestaña (pedido por
-// Rafael, 2026-09-10: no generalizar ni asociar género/origen/nivel
-// socioeconómico a capacidades o comportamiento del alumnado).
-const AVISO_SIN_ESTEREOTIPOS =
-  "No generalices ni asocies género, origen o nivel socioeconómico con capacidades, actitudes o comportamiento esperado del alumnado. Limítate a los datos objetivos indicados.";
-
-function rasgosSeleccionadosTexto(grupos: { grupo: string; items: { id: string; label: string }[] }[], seleccionados: string[]) {
-  const labels = grupos.flatMap((g) => g.items.filter((i) => seleccionados.includes(i.id)).map((i) => i.label));
-  return labels.length > 0 ? labels.join("; ") : "";
-}
-
-interface IaButtonProps { onClick: () => void; loading: boolean; disabled?: boolean }
-function IaButton({ onClick, loading, disabled }: IaButtonProps) {
-  const { t } = useTranslation();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={loading || disabled}
-      className="flex items-center gap-1.5 text-caption font-semibold text-accent hover:text-accent/80 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-    >
-      <Sparkles className={`w-3.5 h-3.5 ${loading ? "animate-pulse" : ""}`} />
-      {loading ? t('common.generando', {defaultValue: 'Generando...'}) : t('botones.alumnado.generarConIa', {defaultValue: 'Generar con IA'})}
-    </button>
-  );
-}
-
 export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
   const { t } = useTranslation();
   const { moduleData, updateModuleData, cursoData, activeModuleId } = useAppStore();
-  const [generandoIA, setGenerandoIA] = useState<Record<string, boolean>>({});
   const [, setCatalogLoaded] = useState(0);
   useEffect(() => {
     if (activeModuleId) loadCatalogForModule(activeModuleId, moduleData?.info_modulo?.titulo_codigo).then(() => setCatalogLoaded(Date.now()));
@@ -238,48 +101,6 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
     handleContextoChange(campo, updated);
   };
 
-  const handleGenerarIA = async (
-    campo: string,
-    tituloSeccion: string,
-    grupos: { grupo: string; items: { id: string; label: string }[] }[],
-    seleccionados: string[],
-    datosExtra: string[] = []
-  ) => {
-    setGenerandoIA((prev) => ({ ...prev, [campo]: true }));
-    try {
-      const rasgosTexto = rasgosSeleccionadosTexto(grupos, seleccionados);
-      const prompt = [
-        `Redacta un párrafo (5-8 líneas, tono técnico-docente, sin listas ni encabezados) para la sección "${tituloSeccion}" ` +
-        "de una programación didáctica de Formación Profesional, a partir de estos datos reales. No inventes datos que no estén aquí.",
-        "",
-        rasgosTexto ? `Rasgos marcados por el profesor: ${rasgosTexto}.` : "Sin rasgos marcados por el profesor.",
-        ...datosExtra,
-        "",
-        AVISO_SIN_ESTEREOTIPOS,
-      ].join("\n");
-
-      const res = await fetch(`${getApiBaseIA()}/api/ai/generar-texto`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt }),
-      });
-      const data = await res.json();
-      if (!res.ok || data.status !== "success") {
-        throw new Error(data.detail || data.message || "Error desconocido");
-      }
-      handleContextoChange(campo, data.reply);
-      toast.success(t('toasts.contextoGrupo.textoGenerado', {defaultValue: "Texto generado. Revísalo y edítalo antes de guardar."}));
-    } catch (err: any) {
-      toast.error(err.message || t('toasts.contextoGrupo.errorGenerarIA', {defaultValue: "Error al generar el texto con IA."}));
-    } finally {
-      setGenerandoIA((prev) => ({ ...prev, [campo]: false }));
-    }
-  };
-
-  // Enriquecimiento del botón de "Características del alumnado" con
-  // agregados de profesional_ledger (orientación profesional), si hay curso
-  // cargado — degrada con gracia a solo Rasgos rápidos si no lo hay.
-  const profesionalLedger = cursoData?.profesional_ledger || {};
   // Sugerencia (no forzada) de "Vía de acceso predominante" según el Grado
   // del módulo (moduleData.info_modulo.nivel, ya poblado por el catálogo al
   // elegir el título) — pedido por Rafael, 2026-09-10. Solo se sugiere donde
@@ -315,13 +136,10 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             seleccionados={rasgos_entorno}
             onToggle={(id) => toggleRasgo("rasgos_entorno", rasgos_entorno, id)}
           />
-          <div>
+          <div data-testid="texto-tipo-entorno_geografico">
             <div className="flex items-center justify-between mb-1">
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.entornoGeograficoLabel', {defaultValue: 'Entorno geográfico y sociocultural'})}</label>
-              <IaButton
-                loading={!!generandoIA.entorno_geografico}
-                onClick={() => handleGenerarIA("entorno_geografico", "Entorno geográfico y sociocultural", RASGOS_ENTORNO, rasgos_entorno)}
-              />
+              <BotonTextoTipo seccion="entorno" seleccionados={rasgos_entorno} valor={config_contexto.entorno_geografico || ""} onTexto={(texto) => handleContextoChange("entorno_geografico", texto)} />
             </div>
             <textarea
               value={config_contexto.entorno_geografico || ""}
@@ -329,6 +147,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               placeholder={t('placeholders.contexto.entornoGeografico', {defaultValue: 'Ej: El IES Andalán se sitúa en el barrio X de Zaragoza...'})}
               className="w-full h-64 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
+            <AvisosTextoTipo seccion="entorno" seleccionados={rasgos_entorno} />
           </div>
           <RasgosRapidos
             titulo={t('checks.contexto.tituloSocioeconomico', {defaultValue: 'Rasgos rápidos del entorno socioeconómico'})}
@@ -336,13 +155,10 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             seleccionados={rasgos_socioeconomico}
             onToggle={(id) => toggleRasgo("rasgos_socioeconomico", rasgos_socioeconomico, id)}
           />
-          <div>
+          <div data-testid="texto-tipo-entorno_socioeconomico">
             <div className="flex items-center justify-between mb-1">
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.entornoSocioeconomicoLabel', {defaultValue: 'Entorno socioeconómico y productivo'})}</label>
-              <IaButton
-                loading={!!generandoIA.entorno_socioeconomico}
-                onClick={() => handleGenerarIA("entorno_socioeconomico", "Entorno socioeconómico y productivo", RASGOS_SOCIOECONOMICO, rasgos_socioeconomico)}
-              />
+              <BotonTextoTipo seccion="socioeconomico" seleccionados={rasgos_socioeconomico} valor={config_contexto.entorno_socioeconomico || ""} onTexto={(texto) => handleContextoChange("entorno_socioeconomico", texto)} />
             </div>
             <textarea
               value={config_contexto.entorno_socioeconomico || ""}
@@ -350,6 +166,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               placeholder={t('placeholders.contexto.entornoSocioeconomico', {defaultValue: 'Ej: El tejido empresarial de la zona destaca por...'})}
               className="w-full h-64 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
+            <AvisosTextoTipo seccion="socioeconomico" seleccionados={rasgos_socioeconomico} />
           </div>
           <RasgosRapidos
             titulo={t('checks.contexto.tituloEscolar', {defaultValue: 'Rasgos rápidos del contexto escolar'})}
@@ -357,13 +174,10 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             seleccionados={rasgos_escolar}
             onToggle={(id) => toggleRasgo("rasgos_escolar", rasgos_escolar, id)}
           />
-          <div>
+          <div data-testid="texto-tipo-contexto_escolar">
             <div className="flex items-center justify-between mb-1">
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.contextoEscolarLabel', {defaultValue: 'Contexto escolar'})}</label>
-              <IaButton
-                loading={!!generandoIA.contexto_escolar}
-                onClick={() => handleGenerarIA("contexto_escolar", "Contexto escolar", RASGOS_CONTEXTO_ESCOLAR, rasgos_escolar)}
-              />
+              <BotonTextoTipo seccion="escolar" seleccionados={rasgos_escolar} valor={config_contexto.contexto_escolar || ""} onTexto={(texto) => handleContextoChange("contexto_escolar", texto)} />
             </div>
             <textarea
               value={config_contexto.contexto_escolar || ""}
@@ -371,6 +185,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               placeholder={t('placeholders.contexto.contextoEscolar', {defaultValue: 'Ej: Centro de referencia en Formación Profesional...'})}
               className="w-full h-64 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
+            <AvisosTextoTipo seccion="escolar" seleccionados={rasgos_escolar} />
           </div>
           <RasgosRapidos
             titulo={t('checks.contexto.tituloInfraestructura', {defaultValue: 'Rasgos rápidos de infraestructura'})}
@@ -378,13 +193,10 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             seleccionados={rasgos_infraestructura}
             onToggle={(id) => toggleRasgo("rasgos_infraestructura", rasgos_infraestructura, id)}
           />
-          <div>
+          <div data-testid="texto-tipo-infraestructura">
             <div className="flex items-center justify-between mb-1">
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.infraestructuraLabel', {defaultValue: 'Infraestructura y recursos educativos'})}</label>
-              <IaButton
-                loading={!!generandoIA.infraestructura}
-                onClick={() => handleGenerarIA("infraestructura", "Infraestructura y recursos educativos", RASGOS_INFRAESTRUCTURA, rasgos_infraestructura)}
-              />
+              <BotonTextoTipo seccion="infraestructura" seleccionados={rasgos_infraestructura} valor={config_contexto.infraestructura || ""} onTexto={(texto) => handleContextoChange("infraestructura", texto)} />
             </div>
             <textarea
               value={config_contexto.infraestructura || ""}
@@ -392,6 +204,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               placeholder={t('placeholders.contexto.infraestructura', {defaultValue: 'Ej: Aula-taller informatizada con 30 puestos...'})}
               className="w-full h-64 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
+            <AvisosTextoTipo seccion="infraestructura" seleccionados={rasgos_infraestructura} />
           </div>
         </div>
       </div>

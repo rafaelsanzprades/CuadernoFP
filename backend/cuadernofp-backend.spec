@@ -33,13 +33,13 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     # Recortes de peso (2026-10-20): ninguno de estos módulos se importa desde el código del backend.
-    # pymupdf (el extractor usa pypdf), pywin32 (lo arrastra un hook de PyInstaller) y el códec AVIF de Pillow.
+    # pymupdf, pywin32 (lo arrastra un hook de PyInstaller) y el códec AVIF de Pillow.
     excludes=['pytest', 'pytest_asyncio', 'pymupdf', 'fitz', 'pythonwin', 'win32ui', 'win32com', 'PIL._avif'],
     noarchive=False,
     optimize=0,
 )
 # googleapiclient trae 95 MB de documentos de descubrimiento (discovery_cache/documents) que solo usaría un cliente
-# de las APIs de Google; el backend no lo usa (google-genai solo necesita el paquete, no esos JSON).
+# de las APIs de Google; el backend no lo usa.
 a.datas = [d for d in a.datas if 'discovery_cache' + os.sep + 'documents' not in d[0] and 'discovery_cache/documents' not in d[0]]
 
 pyz = PYZ(a.pure)
