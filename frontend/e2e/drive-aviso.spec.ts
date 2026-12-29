@@ -24,17 +24,17 @@ async function prepararGoogle(page: Page): Promise<Google> {
 }
 
 /** Deja la app como tras recargar con Drive conectado: datos propios, cuenta «conectada» y ningún token en memoria. */
-async function abrirConDriveConectado(page: Page, ruta: string) {
+async function abrirConDriveConectado(page: Page, ruta: string, cambios: Record<string, unknown> = {}) {
   await abrirConDemo(page, '/inicio');
   // Se espera a que la app haya guardado sus datos en IndexedDB…
-  await expect.poll(() => editarAlmacen(page, false)).toBe(true);
+  await expect.poll(() => editarAlmacen(page, null)).toBe(true);
   // …y se cambian con la app cerrada (un fichero suelto del mismo origen): si sigue abierta, los sobrescribe
   await page.goto('/manifest.json');
-  expect(await editarAlmacen(page, true)).toBe(true);
+  expect(await editarAlmacen(page, cambios)).toBe(true);
   await page.goto(ruta);
 }
 
-const editarAlmacen = (page: Page, escribir: boolean) => page.evaluate((escribir) => new Promise<boolean>((ok) => {
+const editarAlmacen = (page: Page, cambios: Record<string, unknown> | null) => page.evaluate((cambios) => new Promise<boolean>((ok) => {
   const p = indexedDB.open('keyval-store');
   p.onsuccess = () => {
     if (!p.result.objectStoreNames.contains('keyval')) return ok(false);
@@ -43,12 +43,12 @@ const editarAlmacen = (page: Page, escribir: boolean) => page.evaluate((escribir
     q.onsuccess = () => {
       const d = q.result && JSON.parse(q.result);
       if (!d?.state?.moduleData || !d.state.cursoData) return ok(false);
-      if (!escribir) return ok(true);
-      Object.assign(d.state, { dataSource: 'local', isDriveConnected: true, autoSyncDrive: true, googleClientId: 'prueba', isSidebarOpen: true });
+      if (!cambios) return ok(true);
+      Object.assign(d.state, { dataSource: 'local', isDriveConnected: true, autoSyncDrive: true, googleClientId: 'prueba', isSidebarOpen: true, ...cambios });
       s.put(JSON.stringify(d), 'cdd-store-cache-v3').onsuccess = () => ok(true);
     };
   };
-}), escribir);
+}), cambios);
 
 const caducado = /no se ha subido a Google Drive porque la conexión ha caducado/;
 const fallo = /no se ha subido a Google Drive\. Comprueba la conexión/;
@@ -98,4 +98,18 @@ test('si Drive falla, avisa; si vuelve a funcionar, el aviso se va', async ({ pa
   await page.keyboard.press('Control+s');
   await expect(page.getByText(caducado)).toHaveCount(1);
   await expect(page.getByText('Conexión caducada')).toBeVisible();
+});
+
+// La app trae su Client ID; solo lo pide si se compila con NEXT_PUBLIC_GOOGLE_CLIENT_ID vacío
+test('solo pide el Client ID si la app no trae el suyo', async ({ page }) => {
+  await prepararGoogle(page);
+  await abrirConDriveConectado(page, '/archivos?tab=nube', { isDriveConnected: false, googleClientId: '' });
+  await page.getByRole('button', { name: 'Conectar cuenta' }).first().click();
+  if (process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID !== '') {
+    await expect(page.getByText('Sincronizando con prueba@example.com')).toBeVisible();
+    await expect(page.getByText('Credenciales OAuth')).toHaveCount(0);
+  } else {
+    await expect(page.getByText('Introduce tu Google Client ID primero.')).toBeVisible();
+    await expect(page.getByText('Credenciales OAuth')).toBeVisible();
+  }
 });

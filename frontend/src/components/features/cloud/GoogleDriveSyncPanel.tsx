@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { driveService } from "@/services/driveService";
 import { limpiarAvisoDrive } from "@/services/driveSync";
 import { connectGoogleDrive, disconnectGoogleDrive } from "@/services/nativeOAuth";
+import { clientIdDeLaApp, clientIdGoogle } from "@/config/google";
 import { isTauri } from "@tauri-apps/api/core";
 import { useMounted } from "@/hooks/useMounted";
 import { Input } from "@/components/ui/Input";
@@ -40,7 +41,8 @@ export function GoogleDriveSyncPanel() {
       toast.error(t('toasts.googleDrive.sinDemo', {defaultValue: "No puedes sincronizar con Drive en modo demo."}));
       return;
     }
-    if (!googleClientId) {
+    const clientId = clientIdGoogle();
+    if (!clientId) {
       toast.error(t('toasts.googleDrive.faltaClientId', {defaultValue: "Introduce tu Google Client ID primero."}));
       return;
     }
@@ -53,7 +55,7 @@ export function GoogleDriveSyncPanel() {
     // navegador del sistema + loopback en su lugar (Fase 7 del plan Tauri).
     if (isTauri()) {
       try {
-        const result = await connectGoogleDrive(googleClientId);
+        const result = await connectGoogleDrive(clientId);
         await alConectar(result.email);
       } catch (e) {
         console.error("Error conectando Google Drive (nativo)", e);
@@ -62,7 +64,7 @@ export function GoogleDriveSyncPanel() {
       return;
     }
 
-    const result = await driveService.login(googleClientId);
+    const result = await driveService.login(clientId);
 
     if (result.success) {
       await alConectar(result.email);
@@ -179,8 +181,8 @@ export function GoogleDriveSyncPanel() {
             </button>
           </div>
 
-          {/* Configuración de Client ID */}
-          {!isDriveConnected && (
+          {/* Client ID: solo se pide si la app no trae el suyo (config/google.ts) */}
+          {montado && !isDriveConnected && !clientIdDeLaApp() && (
             <div className="flex flex-col gap-3 p-5 rounded-xl border bg-background/50 border-[var(--glass-border)]">
               <h3 className="font-bold text-foreground flex items-center gap-2">
                 <Key className="w-5 h-5 text-[#4285F4]" /> {t('campos.cloud.credencialesOAuthTitulo', {defaultValue: 'Credenciales OAuth'})}

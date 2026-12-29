@@ -84,8 +84,8 @@ export const driveService = {
   async tokenDeAcceso(): Promise<string | null> {
     if (accessToken) return accessToken;
     if (!isTauri()) return null;
-    const { useAppStore } = await import("@/store/useAppStore");
-    const clientId = useAppStore.getState().googleClientId;
+    const { clientIdGoogle } = await import("@/config/google");
+    const clientId = clientIdGoogle();
     if (!clientId) return null;
     const { getValidGoogleAccessToken } = await import("@/services/nativeOAuth");
     return getValidGoogleAccessToken(clientId);
