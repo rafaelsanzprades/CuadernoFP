@@ -413,9 +413,6 @@ export interface AppState {
   toggleSidebar: () => void;
   isWizardOpen: boolean;
   setWizardOpen: (open: boolean) => void;
-  isLoggedIn: boolean;
-  login: () => void;
-  logout: () => void;
   
   dataSource: 'demo' | 'local';
   setDataSource: (source: 'demo' | 'local') => void;

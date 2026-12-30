@@ -1,14 +1,10 @@
 import useSWR from 'swr';
-import { useSession } from 'next-auth/react';
 import { fetcher } from '@/services/api';
 import { ModuleData, CursoData, ModuleDataSchema, CursoDataSchema } from '@/types';
 import { getApiBase } from "@/services/apiBase";
 
 export function useModulesList() {
-  const { data: session } = useSession();
-  const userId = session?.user?.id;
-  const url = userId ? `${getApiBase()}/api/modules?user_id=${userId}` : `${getApiBase()}/api/modules`;
-  return useSWR(url, fetcher);
+  return useSWR(`${getApiBase()}/api/modules`, fetcher);
 }
 
 export function useModule(moduleId: string | null) {

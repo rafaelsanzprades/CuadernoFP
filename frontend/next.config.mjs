@@ -53,7 +53,6 @@ try {
 // estáticos en `out/`, sin función de servidor. La función de SSR de Firebase no arrancaba con Next 16 (dejaba la web con un
 // /api/auth/session en 500 y los despliegues fallaban por «Container Healthcheck failed»). Los encabezados (CSP...) los pone
 // firebase.json y la API se llama con su dirección completa (getApiBase), así que no hacen falta rewrites ni headers aquí.
-// El workflow quita antes src/app/api/auth (NextAuth, que necesita servidor y que la web no usa: AuthProvider va sin sesión).
 const estatico = process.env.WEB_ESTATICO === "1";
 
 const nextConfig = {

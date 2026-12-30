@@ -28,7 +28,6 @@ export const metadata: Metadata = {
 };
 
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { AuthProvider } from "@/components/AuthProvider";
 import { Toaster } from "react-hot-toast";
 import { GlobalErrorBoundary } from "@/components/GlobalErrorBoundary";
 import { PageTransition } from "@/components/layout/PageTransition";
@@ -50,26 +49,24 @@ export default function RootLayout({
         <SkipToContentLink />
         <EtiquetasAuto />
         <I18nProvider>
-          <AuthProvider>
-            <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
-              <DataSourceTheme />
-              <CargaDemoAutomatica />
-              <GlobalErrorBoundary>
-                <PageTransition>
-                  {children}
-                </PageTransition>
-              </GlobalErrorBoundary>
-              <PedirClaveModal />
-              <Toaster position="bottom-right" toastOptions={{
-                style: { background: 'var(--glass-bg)', color: 'var(--foreground)', backdropFilter: 'blur(12px)', border: '1px solid var(--glass-border)' },
-                success: { iconTheme: { primary: '#14a085', secondary: '#fff' } },
-                ariaProps: {
-                  role: 'status',
-                  'aria-live': 'polite',
-                }
-              }} />
-            </ThemeProvider>
-          </AuthProvider>
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={true}>
+            <DataSourceTheme />
+            <CargaDemoAutomatica />
+            <GlobalErrorBoundary>
+              <PageTransition>
+                {children}
+              </PageTransition>
+            </GlobalErrorBoundary>
+            <PedirClaveModal />
+            <Toaster position="bottom-right" toastOptions={{
+              style: { background: 'var(--glass-bg)', color: 'var(--foreground)', backdropFilter: 'blur(12px)', border: '1px solid var(--glass-border)' },
+              success: { iconTheme: { primary: '#14a085', secondary: '#fff' } },
+              ariaProps: {
+                role: 'status',
+                'aria-live': 'polite',
+              }
+            }} />
+          </ThemeProvider>
         </I18nProvider>
       </body>
     </html>
