@@ -15,7 +15,6 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ImportarDeBiblioteca } from "@/components/features/inicio/ImportarDeBiblioteca";
 import { WelcomeWizard } from "@/components/features/dashboard/WelcomeWizard";
 import { GoogleDriveSyncPanel } from "@/components/features/cloud/GoogleDriveSyncPanel";
-import { OneDriveSyncPanel } from "@/components/features/cloud/OneDriveSyncPanel";
 import { CarpetaNubePanel } from "@/components/features/cloud/CarpetaNubePanel";
 import { NewFileWizard } from "@/components/features/cloud/NewFileWizard";
 import { VerificacionTab } from "@/components/features/archivos/VerificacionTab";
@@ -317,7 +316,7 @@ export default function ArchivosPage() {
     datos: t('tabs.archivos.datos.desc', {defaultValue: 'Gestión de tus archivos de Grupos, Programaciones y Cursos guardados en local o en la nube.'}),
     nube: enEscritorio
       ? t('tabs.archivos.nube.descEscritorio', {defaultValue: 'Guarda tus archivos en una carpeta que se suba sola a tu nube.'})
-      : t('tabs.archivos.nube.desc', {defaultValue: 'Conecta Google Drive u OneDrive.'}),
+      : t('tabs.archivos.nube.desc', {defaultValue: 'Conecta tu cuenta de Google Drive.'}),
     verificacion: t('tabs.inicio.verificacion.desc', {defaultValue: 'Panel de salud y coherencia de los datos de tu cuaderno.'}),
   };
 
@@ -752,16 +751,11 @@ export default function ArchivosPage() {
             {activeTab === "nube" && (
               <div className="space-y-4 animate-in fade-in duration-300">
 
-                {/* Bloque interno: Nube (Google Drive y OneDrive). */}
+                {/* Bloque interno: Nube (Google Drive en la web, carpeta en el escritorio). */}
                 <SectionHeading id="datos-nube" icon={Cloud} scrollMt="260px" className="pt-2">
                   {t('campos.archivos.nubeTitulo', {defaultValue: 'Nube'})}
                 </SectionHeading>
-                {enEscritorio ? <CarpetaNubePanel /> : (
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                    <GoogleDriveSyncPanel />
-                    <OneDriveSyncPanel />
-                  </div>
-                )}
+                {enEscritorio ? <CarpetaNubePanel /> : <GoogleDriveSyncPanel />}
 
               </div>
             )}

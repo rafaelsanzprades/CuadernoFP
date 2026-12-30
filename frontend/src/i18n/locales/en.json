@@ -240,7 +240,7 @@
       },
       "nube": {
         "label": "Cloud",
-        "desc": "Connect Google Drive or OneDrive.",
+        "desc": "Connect your Google Drive account.",
         "descEscritorio": "Save your files in a folder that uploads to your cloud by itself."
       }
     },
@@ -602,18 +602,16 @@
       "errorInformeRefuerzo": "Error generating the reinforcement report."
     },
     "googleDrive": {
-      "autoguardadoActivado": "Cloud autosave enabled.",
-      "autoguardadoDesactivado": "Cloud autosave disabled.",
-      "autoguardadoSinDemo": "Autosave is not available in demo mode.",
       "conectado": "Google Drive connected successfully.",
       "conectando": "Connecting to Google Drive...",
       "desconectado": "Disconnected from Google Drive",
       "errorConectar": "Failed to connect to Google Drive.",
       "faltaClientId": "Enter your Google Client ID first.",
-      "faltaConectar": "Connect your Google Drive account first.",
-      "sinDemo": "You can't sync with Drive in demo mode.",
       "sinSubirSesion": "This change was not uploaded to Google Drive because the connection has expired. Reconnect your account in Files › Cloud.",
-      "sinSubirError": "This change was not uploaded to Google Drive. Check your connection: it will be retried the next time you save."
+      "sinSubirError": "This change was not uploaded to Google Drive. Check your connection: it will be retried the next time you save.",
+      "sinSubirConflicto": "This change was not uploaded: there is another version of this file in Google Drive. Choose which one to keep in Files › Cloud.",
+      "archivoAbierto": "Opened from Google Drive: {{nombre}}",
+      "errorAbrir": "The Google Drive file could not be opened."
     },
     "header": {
       "paletaNoImplementada": "Command palette not implemented yet.",
@@ -644,14 +642,6 @@
       "errorClonar": "Could not clone the programming.",
       "errorCrearCurso": "Could not create the new course.",
       "errorGenerico": "An error occurred while creating the new course."
-    },
-    "oneDrive": {
-      "conectado": "OneDrive connected successfully.",
-      "conectando": "Connecting to OneDrive...",
-      "desconectado": "Disconnected from OneDrive",
-      "errorConectar": "Failed to connect to OneDrive.",
-      "faltaClientId": "Enter your Microsoft Client ID first.",
-      "sinDemo": "You can't sync in demo mode."
     },
     "recientes": {
       "errorGenerico": "Error reopening the file.",
@@ -729,10 +719,13 @@
       "nuevaProgramacion": "New programming"
     },
     "cloud": {
-      "accionNoPermitidaDemo": "Action not allowed in demo mode",
-      "conectarCuenta": "Connect account",
       "desconectar": "Disconnect",
-      "volverAConectar": "Reconnect"
+      "volverAConectar": "Reconnect",
+      "conectarGoogle": "Connect with Google",
+      "abrirLaDeDrive": "Open the Drive version",
+      "subirLaMia": "Upload the one I have open",
+      "actualizarLista": "Refresh the list",
+      "abrir": "Open"
     },
     "comun": {
       "cerrar": "Close",
@@ -891,9 +884,6 @@
     },
     "catalogo": {
       "buscarTerminoDescripcion": "Search term or description..."
-    },
-    "cloud": {
-      "ejemploClientId": "E.g.: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     },
     "comun": {
       "escribeSobre": "Write here about: {{tema}}..."
@@ -2110,25 +2100,17 @@
       "tipoProgramacion": "Curriculum plan",
       "tituloOption": "-- Qualification --",
       "usuarioDrive": "Drive user",
-      "driveDescripcion": "Automatically save your .fpp and .fpc files to Google's cloud so you can access them from any device without having to download them manually.",
+      "driveDescripcion": "Connect your account and that’s it: every time your work is saved, it is uploaded to the “{{carpeta}}” folder in your Drive, and you can open it from any computer. The app only sees the files it saves itself.",
       "conectado": "Connected",
       "noConectado": "Not connected",
       "sincronizandoCon": "Syncing with {{email}}",
       "iniciaSesionGoogle": "Sign in with your Google account",
-      "autoguardadoAutomaticoTitulo": "Automatic saving",
-      "autoguardadoAutomaticoDesc": "Automatically uploads to Drive every time you press \"Save\" in the app.",
       "credencialesOAuthTitulo": "OAuth credentials",
       "introduceClientIdPre": "Enter the",
       "introduceClientIdPost": "of your Google Cloud project to authorize the application. This data is stored securely in your browser.",
       "clientIdPlaceholder": "E.g.: 123456789-abcde.apps.googleusercontent.com",
       "moduloDesconocido": "Unknown module",
       "cursoDemoNombre": "Demo course",
-      "usuarioMicrosoft": "Microsoft user",
-      "oneDriveDescripcion": "Save your .fpp and .fpc files to your Microsoft OneDrive account. (Requires registration in the Azure portal).",
-      "sincronizandoCuentaMicrosoft": "Syncing with Microsoft account",
-      "iniciaSesionMicrosoft": "Sign in with Microsoft",
-      "azureClientIdTitulo": "Azure Client ID",
-      "azureClientIdDesc": "Client ID of your app registered in Entra ID (Azure).",
       "conexionCaducada": "Connection expired",
       "conexionCaducadaDesc": "Reconnect your account to keep uploading to Drive.",
       "carpetaTitulo": "Save in your Google Drive or OneDrive folder",
@@ -2136,7 +2118,14 @@
       "carpetaPaso1": "Install Google Drive for desktop, or use OneDrive, which usually comes with Windows, and sign in with your account.",
       "carpetaPaso2": "In Files › Data, click “Save as” (the copy icon, next to “Save”) for the programme and the course, and choose a folder in your Google Drive or OneDrive.",
       "carpetaPaso3": "Work as usual: each time a file is saved, that program uploads it to your cloud.",
-      "carpetaAviso": "Before continuing on another computer, wait for the upload to finish, and do not open the same file on two computers at once. If it contains student data, turn on encryption in Home › Your privacy and only use a cloud your school allows."
+      "carpetaAviso": "Before continuing on another computer, wait for the upload to finish, and do not open the same file on two computers at once. If it contains student data, turn on encryption in Home › Your privacy and only use a cloud your school allows.",
+      "confirmarAbrir": "This will replace what you have open. Any unsaved changes will be lost. Continue?",
+      "demoNoSube": "Sample data is not uploaded.",
+      "conflictoTitulo": "There is another version of “{{nombre}}” in Drive",
+      "conflictoDesc": "You probably saved it from another computer. Nothing has been changed: choose which one to keep. The other one will be replaced.",
+      "tusArchivos": "Your files in Drive",
+      "errorLista": "The list could not be read. Check your connection and try again.",
+      "sinArchivos": "None yet. They will appear here when you save."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Or start from a programme shared by other teachers, with no school or student data:",

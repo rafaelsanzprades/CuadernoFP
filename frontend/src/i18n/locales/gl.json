@@ -240,7 +240,7 @@
       },
       "nube": {
         "label": "Nube",
-        "desc": "Conecta Google Drive ou OneDrive.",
+        "desc": "Conecta a túa conta de Google Drive.",
         "descEscritorio": "Garda os teus ficheiros nun cartafol que se suba só á túa nube."
       }
     },
@@ -602,18 +602,16 @@
       "errorInformeRefuerzo": "Erro ao xerar o informe de reforzo."
     },
     "googleDrive": {
-      "autoguardadoActivado": "Gardado automático na nube activado.",
-      "autoguardadoDesactivado": "Gardado automático na nube desactivado.",
-      "autoguardadoSinDemo": "O gardado automático non está dispoñible en modo demo.",
       "conectado": "Google Drive conectado correctamente.",
       "conectando": "Conectando con Google Drive...",
       "desconectado": "Desconectado de Google Drive",
       "errorConectar": "Fallo ao conectar con Google Drive.",
       "faltaClientId": "Introduce o teu Google Client ID primeiro.",
-      "faltaConectar": "Conecta a túa conta de Google Drive primeiro.",
-      "sinDemo": "Non podes sincronizar con Drive en modo demo.",
       "sinSubirSesion": "Este cambio non se subiu a Google Drive porque a conexión caducou. Volve conectar a túa conta en Ficheiros › Nube.",
-      "sinSubirError": "Este cambio non se subiu a Google Drive. Comproba a conexión: volverase intentar a próxima vez que gardes."
+      "sinSubirError": "Este cambio non se subiu a Google Drive. Comproba a conexión: volverase intentar a próxima vez que gardes.",
+      "sinSubirConflicto": "Este cambio non se subiu: en Google Drive hai outra versión deste ficheiro. Escolle con cal quedas en Ficheiros › Nube.",
+      "archivoAbierto": "Aberto desde Google Drive: {{nombre}}",
+      "errorAbrir": "Non se puido abrir o ficheiro de Google Drive."
     },
     "header": {
       "paletaNoImplementada": "Paleta de comandos aínda non implementada.",
@@ -644,14 +642,6 @@
       "errorClonar": "Non se puido clonar a programación.",
       "errorCrearCurso": "Non se puido crear o curso novo.",
       "errorGenerico": "Produciuse un erro ao crear o novo curso."
-    },
-    "oneDrive": {
-      "conectado": "OneDrive conectado correctamente.",
-      "conectando": "Conectando con OneDrive...",
-      "desconectado": "Desconectado de OneDrive",
-      "errorConectar": "Fallo ao conectar con OneDrive.",
-      "faltaClientId": "Introduce o teu Client ID de Microsoft primeiro.",
-      "sinDemo": "Non podes sincronizar en modo demo."
     },
     "recientes": {
       "errorGenerico": "Erro ao reabrir o arquivo.",
@@ -729,10 +719,13 @@
       "nuevaProgramacion": "Nova programación"
     },
     "cloud": {
-      "accionNoPermitidaDemo": "Acción non permitida en modo demo",
-      "conectarCuenta": "Conectar conta",
       "desconectar": "Desconectar",
-      "volverAConectar": "Volver conectar"
+      "volverAConectar": "Volver conectar",
+      "conectarGoogle": "Conectar con Google",
+      "abrirLaDeDrive": "Abrir a de Drive",
+      "subirLaMia": "Subir a que teño aberta",
+      "actualizarLista": "Actualizar a lista",
+      "abrir": "Abrir"
     },
     "comun": {
       "cerrar": "Pechar",
@@ -891,9 +884,6 @@
     },
     "catalogo": {
       "buscarTerminoDescripcion": "Buscar termo ou descrición..."
-    },
-    "cloud": {
-      "ejemploClientId": "Ex: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     },
     "comun": {
       "escribeSobre": "Escribe aquí sobre: {{tema}}..."
@@ -2110,25 +2100,17 @@
       "tipoProgramacion": "Programación",
       "tituloOption": "-- Título --",
       "usuarioDrive": "Usuario de Drive",
-      "driveDescripcion": "Garda os teus ficheiros .fpp e .fpc automaticamente na nube de Google para acceder a eles desde calquera dispositivo sen necesidade de descargalos manualmente.",
+      "driveDescripcion": "Conecta a túa conta e listo: cada vez que se garda o teu traballo, súbese ao cartafol «{{carpeta}}» do teu Drive, e podes abrilo desde calquera ordenador. A app só ve os ficheiros que garda ela.",
       "conectado": "Conectado",
       "noConectado": "Non conectado",
       "sincronizandoCon": "Sincronizando con {{email}}",
       "iniciaSesionGoogle": "Inicia sesión coa túa conta de Google",
-      "autoguardadoAutomaticoTitulo": "Gardado automático",
-      "autoguardadoAutomaticoDesc": "Sube automaticamente a Drive cada vez que premas \"Gardar\" na app.",
       "credencialesOAuthTitulo": "Credenciais OAuth",
       "introduceClientIdPre": "Introduce o",
       "introduceClientIdPost": "do teu proxecto de Google Cloud para autorizar a aplicación. Este dato gárdase no teu navegador de forma segura.",
       "clientIdPlaceholder": "Ex: 123456789-abcde.apps.googleusercontent.com",
       "moduloDesconocido": "Módulo descoñecido",
       "cursoDemoNombre": "Curso demo",
-      "usuarioMicrosoft": "Usuario de Microsoft",
-      "oneDriveDescripcion": "Garda os teus ficheiros .fpp e .fpc na túa conta de Microsoft OneDrive. (Require rexistro no portal de Azure).",
-      "sincronizandoCuentaMicrosoft": "Sincronizando con conta Microsoft",
-      "iniciaSesionMicrosoft": "Inicia sesión con Microsoft",
-      "azureClientIdTitulo": "Azure Client ID",
-      "azureClientIdDesc": "Client ID da túa app rexistrada en Entra ID (Azure).",
       "conexionCaducada": "Conexión caducada",
       "conexionCaducadaDesc": "Volve conectar a túa conta para seguir subindo a Drive.",
       "carpetaTitulo": "Garda no teu cartafol de Google Drive ou OneDrive",
@@ -2136,7 +2118,14 @@
       "carpetaPaso1": "Instala Google Drive para ordenador, ou usa OneDrive, que adoita vir con Windows, e inicia sesión coa túa conta.",
       "carpetaPaso2": "En Ficheiros › Datos, preme «Gardar como» (a icona de copiar, xunto a «Gardar») na programación e no curso, e escolle un cartafol do teu Google Drive ou OneDrive.",
       "carpetaPaso3": "Traballa coma sempre: cada vez que se garda un ficheiro, ese programa sóbeo á túa nube.",
-      "carpetaAviso": "Antes de seguir noutro ordenador, agarda a que remate de subir, e non abras o mesmo ficheiro en dous equipos á vez. Se contén datos do alumnado, activa o cifrado en Inicio › A túa privacidade e usa só unha nube que permita o teu centro."
+      "carpetaAviso": "Antes de seguir noutro ordenador, agarda a que remate de subir, e non abras o mesmo ficheiro en dous equipos á vez. Se contén datos do alumnado, activa o cifrado en Inicio › A túa privacidade e usa só unha nube que permita o teu centro.",
+      "confirmarAbrir": "Substituirá o que tes aberto. Se tes cambios sen gardar, perderanse. Queres continuar?",
+      "demoNoSube": "Os datos de exemplo non se soben.",
+      "conflictoTitulo": "En Drive hai outra versión de «{{nombre}}»",
+      "conflictoDesc": "Seguramente o gardaches desde outro ordenador. Non se cambiou nada: escolle con cal quedas. A outra substitúese.",
+      "tusArchivos": "Os teus ficheiros en Drive",
+      "errorLista": "Non se puido ler a lista. Comproba a conexión e téntao de novo.",
+      "sinArchivos": "Aínda non hai ningún. Aparecerán aquí cando gardes."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Ou parte dunha programación compartida por outros docentes, sen datos do centro nin do alumnado:",

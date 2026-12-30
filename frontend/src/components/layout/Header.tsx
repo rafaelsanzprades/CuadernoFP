@@ -11,10 +11,11 @@ import { getAcronym } from "@/utils/catalogFormat";
 import { showRichToast } from "@/utils/toast";
 import { useTranslation } from "react-i18next";
 import { driveService } from "@/services/driveService";
+import { isTauri } from "@tauri-apps/api/core";
 
 
 export default function Header({ title, breadcrumbSuffix }: { title?: React.ReactNode; breadcrumbSuffix?: React.ReactNode }) {
-  const { activeModuleId, activeCursoId, moduleData, cursoData, pdFileSource, cursoFileSource, saveModuleData, saveCursoData, toggleSidebar, isDriveConnected, autoSyncDrive, setDriveAviso } = useAppStore();
+  const { activeModuleId, activeCursoId, moduleData, cursoData, pdFileSource, cursoFileSource, saveModuleData, saveCursoData, toggleSidebar, isDriveConnected, setDriveAviso } = useAppStore();
   const [isSaving, setIsSaving] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -67,8 +68,8 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
   // En la web la conexión con Drive no sobrevive a una recarga: se señala ya, sin esperar a que falle un guardado
   useEffect(() => {
-    if (isDriveConnected && autoSyncDrive && !driveService.tieneSesion()) setDriveAviso('sesion');
-  }, [isDriveConnected, autoSyncDrive, setDriveAviso]);
+    if (isDriveConnected && !isTauri() && !driveService.tieneSesion()) setDriveAviso('sesion');
+  }, [isDriveConnected, setDriveAviso]);
 
   // Autosave Effect for moduleData
   useEffect(() => {

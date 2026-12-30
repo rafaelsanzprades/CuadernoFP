@@ -3,6 +3,7 @@ import { AppState, ModuleData, CursoData } from '@/types';
 import { writeFile } from '@/services/fileBackend';
 import { prepareProgramacionForExport, prepareCursoForExport } from '@/services/fileExport';
 import { serializarParaGuardar } from '@/services/cifradoEspacio';
+import { subeADrive } from '@/services/subeADrive';
 
 type ModuleSlice = Pick<AppState,
   | 'activeModuleId' | 'setActiveModuleId'
@@ -78,7 +79,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   }),
 
   saveModuleData: async () => {
-    const { activeModuleId, moduleData, isDriveConnected, autoSyncDrive, dataSource, pdFileSource, setSyncStatus } = get();
+    const { activeModuleId, moduleData, pdFileSource, setSyncStatus } = get();
     if (!activeModuleId || !moduleData) return false;
 
     setSyncStatus('saving');
@@ -92,7 +93,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareProgramacionForExport(moduleData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (pdFileSource.type === 'local' && !!pdFileSource.fileRef) || (isDriveConnected && autoSyncDrive && dataSource !== 'demo');
+    const hayDestino = (pdFileSource.type === 'local' && !!pdFileSource.fileRef) || subeADrive(get());
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -115,7 +116,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     }
 
     // Save to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
+    if (subeADrive(get())) {
       const { subirADrive } = await import('@/services/driveSync');
       const { nombreArchivo } = await import('@/services/nombreArchivo');
       if (!(await subirADrive(nombreArchivo('programacion'), jsonStr))) {
@@ -134,7 +135,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   },
 
   saveCursoData: async () => {
-    const { activeCursoId, cursoData, isDriveConnected, autoSyncDrive, dataSource, cursoFileSource, setSyncStatus } = get();
+    const { activeCursoId, cursoData, cursoFileSource, setSyncStatus } = get();
     if (!activeCursoId || !cursoData) return false;
 
     setSyncStatus('saving');
@@ -144,7 +145,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareCursoForExport(cursoData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (cursoFileSource.type === 'local' && !!cursoFileSource.fileRef) || (isDriveConnected && autoSyncDrive && dataSource !== 'demo');
+    const hayDestino = (cursoFileSource.type === 'local' && !!cursoFileSource.fileRef) || subeADrive(get());
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -167,7 +168,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     }
 
     // Save to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
+    if (subeADrive(get())) {
       const { subirADrive } = await import('@/services/driveSync');
       const { nombreArchivo } = await import('@/services/nombreArchivo');
       if (!(await subirADrive(nombreArchivo('curso'), jsonStr))) {

@@ -242,7 +242,7 @@
       },
       "nube": {
         "label": "Núvol",
-        "desc": "Connecta Google Drive o OneDrive.",
+        "desc": "Connecta el teu compte de Google Drive.",
         "descEscritorio": "Desa els fitxers en una carpeta que es pugi sola al teu núvol."
       }
     },
@@ -604,18 +604,16 @@
       "errorInformeRefuerzo": "Error en generar l'informe de reforç."
     },
     "googleDrive": {
-      "autoguardadoActivado": "Desat automàtic al núvol activat.",
-      "autoguardadoDesactivado": "Desat automàtic al núvol desactivat.",
-      "autoguardadoSinDemo": "El desat automàtic no està disponible en mode demo.",
       "conectado": "Google Drive connectat correctament.",
       "conectando": "Connectant amb Google Drive...",
       "desconectado": "Desconnectat de Google Drive",
       "errorConectar": "Error en connectar amb Google Drive.",
       "faltaClientId": "Introdueix el teu Google Client ID primer.",
-      "faltaConectar": "Connecta el teu compte de Google Drive primer.",
-      "sinDemo": "No pots sincronitzar amb Drive en mode demo.",
       "sinSubirSesion": "Aquest canvi no s'ha pujat a Google Drive perquè la connexió ha caducat. Torna a connectar el teu compte a Fitxers › Núvol.",
-      "sinSubirError": "Aquest canvi no s'ha pujat a Google Drive. Comprova la connexió: es tornarà a intentar la pròxima vegada que desis."
+      "sinSubirError": "Aquest canvi no s'ha pujat a Google Drive. Comprova la connexió: es tornarà a intentar la pròxima vegada que desis.",
+      "sinSubirConflicto": "Aquest canvi no s'ha pujat: a Google Drive hi ha una altra versió d'aquest fitxer. Tria amb quina et quedes a Fitxers › Núvol.",
+      "archivoAbierto": "Obert des de Google Drive: {{nombre}}",
+      "errorAbrir": "No s'ha pogut obrir el fitxer de Google Drive."
     },
     "header": {
       "paletaNoImplementada": "Paleta d'ordres encara no implementada.",
@@ -646,14 +644,6 @@
       "errorClonar": "No s'ha pogut clonar la programació.",
       "errorCrearCurso": "No s'ha pogut crear el curs nou.",
       "errorGenerico": "S'ha produït un error en crear el nou curs."
-    },
-    "oneDrive": {
-      "conectado": "OneDrive connectat correctament.",
-      "conectando": "Connectant amb OneDrive...",
-      "desconectado": "Desconnectat de OneDrive",
-      "errorConectar": "Error en connectar amb OneDrive.",
-      "faltaClientId": "Introdueix el teu Client ID de Microsoft primer.",
-      "sinDemo": "No pots sincronitzar en mode demo."
     },
     "recientes": {
       "errorGenerico": "Error en tornar a obrir l'arxiu.",
@@ -731,10 +721,13 @@
       "nuevaProgramacion": "Nova programació"
     },
     "cloud": {
-      "accionNoPermitidaDemo": "Acció no permesa en mode demo",
-      "conectarCuenta": "Connectar compte",
       "desconectar": "Desconnectar",
-      "volverAConectar": "Torna a connectar"
+      "volverAConectar": "Torna a connectar",
+      "conectarGoogle": "Connectar amb Google",
+      "abrirLaDeDrive": "Obrir la de Drive",
+      "subirLaMia": "Pujar la que tinc oberta",
+      "actualizarLista": "Actualitzar la llista",
+      "abrir": "Obrir"
     },
     "comun": {
       "cerrar": "Tancar",
@@ -893,9 +886,6 @@
     },
     "catalogo": {
       "buscarTerminoDescripcion": "Cerca terme o descripció..."
-    },
-    "cloud": {
-      "ejemploClientId": "Ex: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     },
     "comun": {
       "escribeSobre": "Escriu aquí sobre: {{tema}}..."
@@ -2112,25 +2102,17 @@
       "tipoProgramacion": "Programació",
       "tituloOption": "-- Títol --",
       "usuarioDrive": "Usuari de Drive",
-      "driveDescripcion": "Desa els teus fitxers .fpp i .fpc automàticament al núvol de Google per accedir-hi des de qualsevol dispositiu sense necessitat de descarregar-los manualment.",
+      "driveDescripcion": "Connecta el teu compte i ja està: cada vegada que es desa la teva feina, es puja a la carpeta «{{carpeta}}» del teu Drive, i pots obrir-la des de qualsevol ordinador. L'app només veu els fitxers que desa ella.",
       "conectado": "Connectat",
       "noConectado": "No connectat",
       "sincronizandoCon": "Sincronitzant amb {{email}}",
       "iniciaSesionGoogle": "Inicia sessió amb el teu compte de Google",
-      "autoguardadoAutomaticoTitulo": "Desat automàtic",
-      "autoguardadoAutomaticoDesc": "Puja automàticament a Drive cada vegada que prems \"Desa\" a l'app.",
       "credencialesOAuthTitulo": "Credencials OAuth",
       "introduceClientIdPre": "Introdueix el",
       "introduceClientIdPost": "del teu projecte de Google Cloud per autoritzar l'aplicació. Aquesta dada es desa al teu navegador de forma segura.",
       "clientIdPlaceholder": "Ex: 123456789-abcde.apps.googleusercontent.com",
       "moduloDesconocido": "Mòdul desconegut",
       "cursoDemoNombre": "Curs demo",
-      "usuarioMicrosoft": "Usuari de Microsoft",
-      "oneDriveDescripcion": "Desa els teus fitxers .fpp i .fpc al teu compte de Microsoft OneDrive. (Requereix registre al portal d'Azure).",
-      "sincronizandoCuentaMicrosoft": "Sincronitzant amb compte de Microsoft",
-      "iniciaSesionMicrosoft": "Inicia sessió amb Microsoft",
-      "azureClientIdTitulo": "Azure Client ID",
-      "azureClientIdDesc": "Client ID de la teva app registrada a Entra ID (Azure).",
       "conexionCaducada": "Connexió caducada",
       "conexionCaducadaDesc": "Torna a connectar el teu compte per continuar pujant a Drive.",
       "carpetaTitulo": "Desa a la teva carpeta de Google Drive o OneDrive",
@@ -2138,7 +2120,14 @@
       "carpetaPaso1": "Instal·la Google Drive per a ordinador, o fes servir OneDrive, que sol venir amb Windows, i inicia la sessió amb el teu compte.",
       "carpetaPaso2": "A Fitxers › Dades, prem «Desar com a» (la icona de copiar, al costat de «Desa») a la programació i al curs, i tria una carpeta del teu Google Drive o OneDrive.",
       "carpetaPaso3": "Treballa com sempre: cada vegada que es desa un fitxer, aquest programa el puja al teu núvol.",
-      "carpetaAviso": "Abans de continuar en un altre ordinador, espera que acabi de pujar, i no obris el mateix fitxer en dos equips alhora. Si conté dades de l'alumnat, activa el xifratge a Inici › La teva privadesa i fes servir només un núvol que permeti el teu centre."
+      "carpetaAviso": "Abans de continuar en un altre ordinador, espera que acabi de pujar, i no obris el mateix fitxer en dos equips alhora. Si conté dades de l'alumnat, activa el xifratge a Inici › La teva privadesa i fes servir només un núvol que permeti el teu centre.",
+      "confirmarAbrir": "Substituirà el que tens obert. Si tens canvis sense desar, es perdran. Vols continuar?",
+      "demoNoSube": "Les dades d'exemple no es pugen.",
+      "conflictoTitulo": "A Drive hi ha una altra versió de «{{nombre}}»",
+      "conflictoDesc": "Segurament el vas desar des d'un altre ordinador. No s'ha canviat res: tria amb quina et quedes. L'altra se substitueix.",
+      "tusArchivos": "Els teus fitxers a Drive",
+      "errorLista": "No s'ha pogut llegir la llista. Comprova la connexió i torna-ho a provar.",
+      "sinArchivos": "Encara no n’hi ha cap. Apareixeran aquí quan desis."
     },
     "dashboard": {
       "bibliotecaDescripcion": "O parteix d'una programació compartida per altres docents, sense dades de centre ni d'alumnat:",

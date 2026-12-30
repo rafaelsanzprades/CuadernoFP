@@ -240,7 +240,7 @@
       },
       "nube": {
         "label": "Hodeia",
-        "desc": "Konektatu Google Drive edo OneDrive.",
+        "desc": "Konektatu zure Google Drive kontua.",
         "descEscritorio": "Gorde zure fitxategiak zure hodeira bere kabuz igotzen den karpeta batean."
       }
     },
@@ -602,18 +602,16 @@
       "errorInformeRefuerzo": "Errorea errefortzu-txostena sortzean."
     },
     "googleDrive": {
-      "autoguardadoActivado": "Hodeiko gordetze automatikoa aktibatuta.",
-      "autoguardadoDesactivado": "Hodeiko gordetze automatikoa desaktibatuta.",
-      "autoguardadoSinDemo": "Gordetze automatikoa ez dago erabilgarri demo moduan.",
       "conectado": "Google Drive ondo konektatu da.",
       "conectando": "Google Driverekin konektatzen...",
       "desconectado": "Google Drivetik deskonektatuta",
       "errorConectar": "Hutsegitea Google Driverekin konektatzean.",
       "faltaClientId": "Sartu zure Google Client ID-a lehenengo.",
-      "faltaConectar": "Konektatu zure Google Drive kontua lehenengo.",
-      "sinDemo": "Ezin duzu driverekin sinkronizatu demo moduan.",
       "sinSubirSesion": "Aldaketa hau ez da Google Drivera igo, konexioa iraungi delako. Konektatu berriro zure kontua Fitxategiak › Hodeia atalean.",
-      "sinSubirError": "Aldaketa hau ez da Google Drivera igo. Egiaztatu konexioa: gordetzen duzun hurrengoan berriro saiatuko da."
+      "sinSubirError": "Aldaketa hau ez da Google Drivera igo. Egiaztatu konexioa: gordetzen duzun hurrengoan berriro saiatuko da.",
+      "sinSubirConflicto": "Aldaketa hau ez da igo: Google Driven fitxategi honen beste bertsio bat dago. Aukeratu zeinekin geratu Fitxategiak › Hodeia atalean.",
+      "archivoAbierto": "Google Drivetik irekita: {{nombre}}",
+      "errorAbrir": "Ezin izan da Google Driveko fitxategia ireki."
     },
     "header": {
       "paletaNoImplementada": "Komando-paleta oraindik ez dago inplementatuta.",
@@ -644,14 +642,6 @@
       "errorClonar": "Ezin izan da programazioa klonatu.",
       "errorCrearCurso": "Ezin izan da ikasturte berria sortu.",
       "errorGenerico": "Errore bat gertatu da ikasturte berria sortzean."
-    },
-    "oneDrive": {
-      "conectado": "OneDrive ondo konektatu da.",
-      "conectando": "OneDriverekin konektatzen...",
-      "desconectado": "OneDrivetik deskonektatuta",
-      "errorConectar": "Hutsegitea OneDriverekin konektatzean.",
-      "faltaClientId": "Sartu zure Microsoft Client ID-a lehenengo.",
-      "sinDemo": "Ezin duzu sinkronizatu demo moduan."
     },
     "recientes": {
       "errorGenerico": "Errorea fitxategia berriro irekitzean.",
@@ -729,10 +719,13 @@
       "nuevaProgramacion": "Programazio berria"
     },
     "cloud": {
-      "accionNoPermitidaDemo": "Ekintza ez da baimenduta demo moduan",
-      "conectarCuenta": "Kontua konektatu",
       "desconectar": "Deskonektatu",
-      "volverAConectar": "Konektatu berriro"
+      "volverAConectar": "Konektatu berriro",
+      "conectarGoogle": "Konektatu Googlerekin",
+      "abrirLaDeDrive": "Ireki Drivekoa",
+      "subirLaMia": "Igo irekita dudana",
+      "actualizarLista": "Eguneratu zerrenda",
+      "abrir": "Ireki"
     },
     "comun": {
       "cerrar": "Itxi",
@@ -891,9 +884,6 @@
     },
     "catalogo": {
       "buscarTerminoDescripcion": "Bilatu terminoa edo deskribapena..."
-    },
-    "cloud": {
-      "ejemploClientId": "Adib: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     },
     "comun": {
       "escribeSobre": "Idatzi hemen honi buruz: {{tema}}..."
@@ -2110,25 +2100,17 @@
       "tipoProgramacion": "Programazioa",
       "tituloOption": "-- Titulua --",
       "usuarioDrive": "Drive erabiltzailea",
-      "driveDescripcion": "Gorde zure .fpp eta .fpc fitxategiak automatikoki Google-ren hodeian, edozein gailutatik eskuz deskargatu behar izan gabe atzitzeko.",
+      "driveDescripcion": "Konektatu zure kontua eta kito: zure lana gordetzen den bakoitzean, zure Driveko «{{carpeta}}» karpetara igotzen da, eta edozein ordenagailutatik ireki dezakezu. Aplikazioak berak gordetako fitxategiak baino ez ditu ikusten.",
       "conectado": "Konektatuta",
       "noConectado": "Konektatu gabe",
       "sincronizandoCon": "{{email}}(r)ekin sinkronizatzen",
       "iniciaSesionGoogle": "Hasi saioa zure Google kontuarekin",
-      "autoguardadoAutomaticoTitulo": "Gordetze automatikoa",
-      "autoguardadoAutomaticoDesc": "Automatikoki igotzen du Drive-ra aplikazioan \"Gorde\" sakatzen duzun bakoitzean.",
       "credencialesOAuthTitulo": "OAuth kredentzialak",
       "introduceClientIdPre": "Sartu",
       "introduceClientIdPost": "zure Google Cloud proiektukoa, aplikazioa baimentzeko. Datu hori zure nabigatzailean gordetzen da modu seguruan.",
       "clientIdPlaceholder": "Adib: 123456789-abcde.apps.googleusercontent.com",
       "moduloDesconocido": "Modulu ezezaguna",
       "cursoDemoNombre": "Demo ikastaroa",
-      "usuarioMicrosoft": "Microsoft erabiltzailea",
-      "oneDriveDescripcion": "Gorde zure .fpp eta .fpc fitxategiak zure Microsoft OneDrive kontuan. (Azure ataritan izena ematea eskatzen du).",
-      "sincronizandoCuentaMicrosoft": "Microsoft kontuarekin sinkronizatzen",
-      "iniciaSesionMicrosoft": "Hasi saioa Microsoft-ekin",
-      "azureClientIdTitulo": "Azure Client ID",
-      "azureClientIdDesc": "Entra ID-n (Azure) erregistratutako zure aplikazioaren Client ID-a.",
       "conexionCaducada": "Konexioa iraungita",
       "conexionCaducadaDesc": "Konektatu berriro zure kontua Drivera igotzen jarraitzeko.",
       "carpetaTitulo": "Gorde zure Google Drive edo OneDrive karpetan",
@@ -2136,7 +2118,14 @@
       "carpetaPaso1": "Instalatu ordenagailurako Google Drive, edo erabili OneDrive, normalean Windowsekin datorrena, eta hasi saioa zure kontuarekin.",
       "carpetaPaso2": "Fitxategiak › Datuak atalean, sakatu «Gorde honela» (kopiatzeko ikonoa, «Gorde»ren ondoan) programazioan eta ikasturtean, eta aukeratu zure Google Drive edo OneDriveko karpeta bat.",
       "carpetaPaso3": "Lan egin beti bezala: fitxategi bat gordetzen den bakoitzean, programa horrek zure hodeira igotzen du.",
-      "carpetaAviso": "Beste ordenagailu batean jarraitu aurretik, itxaron igotzen amaitu arte, eta ez ireki fitxategi bera bi ekipotan aldi berean. Ikasleen daturik badu, aktibatu zifratzea Hasiera › Zure pribatutasuna atalean eta erabili zure ikastetxeak onartzen duen hodeia soilik."
+      "carpetaAviso": "Beste ordenagailu batean jarraitu aurretik, itxaron igotzen amaitu arte, eta ez ireki fitxategi bera bi ekipotan aldi berean. Ikasleen daturik badu, aktibatu zifratzea Hasiera › Zure pribatutasuna atalean eta erabili zure ikastetxeak onartzen duen hodeia soilik.",
+      "confirmarAbrir": "Irekita duzuna ordeztuko du. Gorde gabeko aldaketak badituzu, galdu egingo dira. Jarraitu nahi duzu?",
+      "demoNoSube": "Adibideko datuak ez dira igotzen.",
+      "conflictoTitulo": "Driven «{{nombre}}» fitxategiaren beste bertsio bat dago",
+      "conflictoDesc": "Ziurrenik beste ordenagailu batetik gorde zenuen. Ez da ezer aldatu: aukeratu zeinekin geratu. Bestea ordeztu egingo da.",
+      "tusArchivos": "Zure fitxategiak Driven",
+      "errorLista": "Ezin izan da zerrenda irakurri. Egiaztatu konexioa eta saiatu berriro.",
+      "sinArchivos": "Oraindik ez dago bat ere. Gordetzean agertuko dira hemen."
     },
     "dashboard": {
       "bibliotecaDescripcion": "Edo hasi beste irakasleek partekatutako programazio batetik, ikastetxeko eta ikasleen daturik gabe:",

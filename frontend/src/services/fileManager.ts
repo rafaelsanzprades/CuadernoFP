@@ -9,6 +9,7 @@ import { prepareProgramacionForExport, prepareProgramacionAsTemplate, prepareCur
 import { serializarParaGuardar, leerFichero, type AlmacenCifrado } from "@/services/cifradoEspacio";
 import { getApiBase } from "@/services/apiBase";
 import { nombreArchivo } from "@/services/nombreArchivo";
+import { subeADrive } from "@/services/subeADrive";
 export type DataSourceType = 'demo' | 'local';
 
 // ─── Helpers ────────────────────────────────────────────────
@@ -596,7 +597,7 @@ export const fileManager = {
   /** Save programación: overwrite original file if available, always sync Drive */
   async saveProgramacion(): Promise<boolean> {
     const store = useAppStore.getState();
-    const { activeModuleId, moduleData, pdFileSource, isDriveConnected, autoSyncDrive, dataSource } = store;
+    const { activeModuleId, moduleData, pdFileSource } = store;
     if (!activeModuleId || !moduleData) return false;
 
     const exportData = prepareProgramacionForExport(moduleData);
@@ -617,7 +618,7 @@ export const fileManager = {
     }
 
     // 2. Sync to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
+    if (subeADrive(useAppStore.getState())) {
       const { subirADrive } = await import('@/services/driveSync');
       const subido = await subirADrive(nombreArchivo('programacion'), jsonStr);
       if (!subido && !localSaved) return false;
@@ -631,7 +632,7 @@ export const fileManager = {
   /** Save curso: overwrite original file if available, always sync Drive */
   async saveCurso(): Promise<boolean> {
     const store = useAppStore.getState();
-    const { activeCursoId, cursoData, cursoFileSource, isDriveConnected, autoSyncDrive, dataSource } = store;
+    const { activeCursoId, cursoData, cursoFileSource } = store;
     if (!activeCursoId || !cursoData) return false;
 
     const exportData = prepareCursoForExport(cursoData);
@@ -652,7 +653,7 @@ export const fileManager = {
     }
 
     // 2. Sync to Google Drive if connected
-    if (isDriveConnected && autoSyncDrive && dataSource !== 'demo') {
+    if (subeADrive(useAppStore.getState())) {
       const { subirADrive } = await import('@/services/driveSync');
       const subido = await subirADrive(nombreArchivo('curso'), jsonStr);
       if (!subido && !localSaved) return false;
@@ -862,14 +863,6 @@ export const fileManager = {
       this.loadDemoData();
     }
   },
-
-  isGoogleConnected() { return false; },
-  setGoogleConnected() {},
-  getGoogleUser() { return ""; },
-
-  isOneDriveConnected() { return false; },
-  setOneDriveConnected() {},
-  getOneDriveUser() { return "";  },
 
   async validateWorkspaceLinks(dir: DirRef): Promise<{
     brokenGroups: { groupName: string; missingFile: string; type: 'programacion' | 'curso' }[];

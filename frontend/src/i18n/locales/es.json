@@ -85,7 +85,7 @@
     "archivos": {
       "nube": {
         "label": "Nube",
-        "desc": "Conecta Google Drive u OneDrive."
+        "desc": "Conecta tu cuenta de Google Drive."
       }
     },
     "instrumentos": {

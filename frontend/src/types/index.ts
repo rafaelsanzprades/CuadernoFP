@@ -424,20 +424,16 @@ export interface AppState {
   setDriveConnected: (connected: boolean) => void;
   driveUserEmail: string | null;
   setDriveUserEmail: (email: string | null) => void;
-  autoSyncDrive: boolean;
   /** Último guardado que no llegó a Drive y por qué. Solo en memoria. */
-  driveAviso: 'sesion' | 'error' | null;
-  setDriveAviso: (aviso: 'sesion' | 'error' | null) => void;
-  setAutoSyncDrive: (sync: boolean) => void;
+  driveAviso: 'sesion' | 'error' | 'conflicto' | null;
+  setDriveAviso: (aviso: 'sesion' | 'error' | 'conflicto' | null) => void;
+  /** Archivos que no se han subido porque en Drive hay otra versión (guardada desde otro equipo). Solo en memoria. */
+  driveConflictos: string[];
+  /** Por nombre de archivo, la versión (md5) de Drive que se guardó o abrió por última vez desde este navegador. */
+  driveVersiones: Record<string, string>;
   googleClientId: string;
   setGoogleClientId: (id: string) => void;
   
-  isOneDriveConnected: boolean;
-  setOneDriveConnected: (connected: boolean) => void;
-  oneDriveUserEmail: string | null;
-  setOneDriveUserEmail: (email: string | null) => void;
-  oneDriveClientId: string;
-  setOneDriveClientId: (id: string) => void;
 
   isLoadingData: boolean;
   setLoadingData: (loading: boolean) => void;

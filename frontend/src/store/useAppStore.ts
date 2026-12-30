@@ -50,7 +50,7 @@ export const useAppStore = create<AppState>()(
         },
         partialize: (state) => {
           // encryptionKey NUNCA se persiste: solo vive en memoria (ver services/cifrado.ts)
-          const { workspaceHandle, encryptionKey, driveAviso, ...rest } = state;
+          const { workspaceHandle, encryptionKey, driveAviso, driveConflictos, ...rest } = state;
           // Bajo Tauri, moduleData/cursoData/*FileSource NUNCA se cachean en el
           // storage propio del webview -- Rafael ha sido explícito en que los
           // datos del profesor viven SIEMPRE y SOLO en los ficheros .fpg/.fpp/
