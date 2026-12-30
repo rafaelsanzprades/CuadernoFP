@@ -2377,7 +2377,8 @@
       "debeAcreditarTodas": "You must accredit ALL of these competencies:",
       "debeAcreditarUna": "You must accredit this competency:",
       "conjuntoRequerido": "Required set",
-      "tambienConvalidarias": "With this option you would also validate: "
+      "tambienConvalidarias": "With this option you would also validate: ",
+      "horasPorComunidad": "Hours: set by each region"
     },
     "curriculo": {
       "sinUnidadesDidacticas": "There are no teaching units defined yet -- create them in the \"Teaching units\" tab.",

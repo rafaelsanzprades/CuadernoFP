@@ -47,7 +47,8 @@ export interface Cualificacion {
 export interface CurriculumModulo {
   codigo: string;
   nombre: string;
-  horas: number;
+  /** null: las fija cada comunidad y el catálogo no tiene el dato */
+  horas: number | null;
   curso: string;
   resultados_aprendizaje: CurriculumRA[];
 }

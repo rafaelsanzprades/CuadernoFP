@@ -33,6 +33,12 @@ import { ProcedenciaDatos, CotejoBadge } from "@/components/features/catalogo/Pr
 type Tab = "familias" | "ecp-incual" | "titulos" | "modulos" | "ra-ce" | "autonomias";
 
 
+/** Hay módulos sin horas en el catálogo: las fija cada comunidad y no tenemos su dato. */
+function HorasModulo({ horas }: { horas: number | null }) {
+  const { t } = useTranslation();
+  return <>{horas ? `${horas}h` : t('campos.catalogo.horasPorComunidad', {defaultValue: 'Horas: las fija cada comunidad'})}</>;
+}
+
 export default function CiclosPage() {
   return (
     <React.Suspense
@@ -704,7 +710,7 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
   const renderCursoBlock = (mods: CurriculumModulo[], cursoLabel: string) => {
     if (mods.length === 0) return null;
     const abierto = cursosAbiertos.has(cursoLabel);
-    const totalHoras = mods.reduce((s, m) => s + m.horas, 0);
+    const totalHoras = mods.reduce((s, m) => s + (m.horas || 0), 0);
 
     return (
       <Card key={cursoLabel} className="overflow-hidden">
@@ -739,7 +745,7 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
                     <div className="min-w-0">
                       <h3 className="text-body font-semibold text-foreground">{mod.nombre}</h3>
                       <span className="flex items-center gap-2 flex-wrap text-caption text-muted mt-1">
-                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{mod.horas}h</span>
+                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /><HorasModulo horas={mod.horas} /></span>
                         <CotejoBadge cotejo={(mod as any).cotejo} ambito={(mod as any).ambito} />
                       </span>
                     </div>
@@ -1037,7 +1043,7 @@ function TabModulos({ globalSelection, updateGlobalSelection }: { globalSelectio
                 {modulo.codigo}
               </span>
               <h2 className="text-subheading font-bold text-foreground">{formatModuleName(modulo.codigo, modulo.nombre, true)}</h2>
-              <Badge variant="info">{modulo.horas}h</Badge>
+              <Badge variant="info"><HorasModulo horas={modulo.horas} /></Badge>
               <Badge>{t('campos.catalogo.cursoLabelSufijo', {curso: modulo.curso, defaultValue: '{{curso}} curso'})}</Badge>
               <Button
                 variant="primary"

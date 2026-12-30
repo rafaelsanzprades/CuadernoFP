@@ -2377,7 +2377,8 @@
       "debeAcreditarTodas": "Gaitasun HAUEK GUZTIAK egiaztatu behar dituzu:",
       "debeAcreditarUna": "Gaitasun hau egiaztatu behar duzu:",
       "conjuntoRequerido": "Beharrezko multzoa",
-      "tambienConvalidarias": "Aukera honekin, honako hau ere baliozkotuko zenuke: "
+      "tambienConvalidarias": "Aukera honekin, honako hau ere baliozkotuko zenuke: ",
+      "horasPorComunidad": "Orduak: erkidego bakoitzak finkatzen ditu"
     },
     "curriculo": {
       "sinUnidadesDidacticas": "Oraindik ez dago unitate didaktikorik definituta -- sortu itzazu \"Unitate didaktikoak\" fitxan.",

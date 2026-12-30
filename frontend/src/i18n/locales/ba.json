@@ -2377,7 +2377,8 @@
       "debeAcreditarTodas": "Has d'acreditar TOTES aquestes competències:",
       "debeAcreditarUna": "Has d'acreditar aquesta competència:",
       "conjuntoRequerido": "Conjunt requerit",
-      "tambienConvalidarias": "Amb aquesta opció també convalidaries: "
+      "tambienConvalidarias": "Amb aquesta opció també convalidaries: ",
+      "horasPorComunidad": "Hores: les fixa cada comunitat"
     },
     "curriculo": {
       "sinUnidadesDidacticas": "Encara no hi ha unitats didàctiques definides -- crea-les a la pestanya \"Unitats didàctiques\".",

@@ -2377,7 +2377,8 @@
       "debeAcreditarTodas": "Debes acreditar TODAS estas competencias:",
       "debeAcreditarUna": "Debes acreditar esta competencia:",
       "conjuntoRequerido": "Conxunto requirido",
-      "tambienConvalidarias": "Con esta opción tamén convalidarías: "
+      "tambienConvalidarias": "Con esta opción tamén convalidarías: ",
+      "horasPorComunidad": "Horas: fíxaas cada comunidade"
     },
     "curriculo": {
       "sinUnidadesDidacticas": "Aínda non hai unidades didácticas definidas -- creaas na pestana \"Unidades didácticas\".",
