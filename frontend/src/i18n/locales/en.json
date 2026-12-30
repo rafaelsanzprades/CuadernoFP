@@ -3018,6 +3018,13 @@
     "agenda": {
       "planificacionSeguimientoMensualTitulo": "Monthly planning and tracking",
       "planoAulaTitulo": "Classroom layout"
+    },
+    "actualizaciones": {
+      "actualizado": "Up to date",
+      "descargarBoton": "Download update",
+      "descargarAyuda": "Version {{version}}. It installs and the app closes to finish.",
+      "confirmarSinGuardar": "Updating closes the app and you will lose anything not yet saved to a file. Continue?",
+      "errorGuardar": "Your work could not be saved. Save it before updating."
     }
   },
   "t1": "1st term",

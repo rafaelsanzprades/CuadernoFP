@@ -3018,6 +3018,13 @@
     "agenda": {
       "planificacionSeguimientoMensualTitulo": "Planificació i seguiment mensual",
       "planoAulaTitulo": "Plànol d'aula"
+    },
+    "actualizaciones": {
+      "actualizado": "Actualitzat",
+      "descargarBoton": "Descarregar actualització",
+      "descargarAyuda": "Versió {{version}}. S’instal·la i l’aplicació es tanca per a acabar.",
+      "confirmarSinGuardar": "En actualitzar, l’aplicació es tanca i perdràs el que encara no has guardat en un fitxer. Vols continuar?",
+      "errorGuardar": "No s’ha pogut guardar el teu treball. Guarda’l abans d’actualitzar."
     }
   },
   "t1": "1r trimestre",

@@ -3018,6 +3018,13 @@
     "agenda": {
       "planificacionSeguimientoMensualTitulo": "Hileko plangintza eta jarraipena",
       "planoAulaTitulo": "Gelako plana"
+    },
+    "actualizaciones": {
+      "actualizado": "Eguneratuta",
+      "descargarBoton": "Deskargatu eguneraketa",
+      "descargarAyuda": "{{version}} bertsioa. Instalatu egiten da eta aplikazioa itxi egiten da amaitzeko.",
+      "confirmarSinGuardar": "Eguneratzean, aplikazioa itxi egingo da eta fitxategi batean gorde ez duzuna galduko duzu. Jarraitu nahi duzu?",
+      "errorGuardar": "Ezin izan da zure lana gorde. Gorde ezazu eguneratu aurretik."
     }
   },
   "t1": "1. hiruhilekoa",

@@ -1,10 +1,9 @@
 "use client";
-import React, { useState } from "react";
 import { Download, RefreshCw, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { isTauri } from "@tauri-apps/api/core";
-import { checkForUpdates, downloadAndInstallUpdate, UpdateInfo } from "@/services/updater";
+import { useActualizacion } from "@/hooks/useActualizacion";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 
@@ -14,40 +13,20 @@ import { useTranslation } from "react-i18next";
 // Tauri.
 export function UpdateChecker() {
   const { t } = useTranslation();
-  const [checking, setChecking] = useState(false);
-  const [installing, setInstalling] = useState(false);
-  const [update, setUpdate] = useState<UpdateInfo | null>(null);
-  const [checked, setChecked] = useState(false);
+  const { estado, comprobando: checking, instalando: installing, comprobar, instalar: handleInstall } = useActualizacion();
+  const update = estado && estado !== "al-dia" ? estado : null;
+  const checked = estado !== null;
 
   if (!isTauri()) return null;
 
   const handleCheck = async () => {
-    setChecking(true);
     try {
-      const found = await checkForUpdates();
-      setUpdate(found);
-      setChecked(true);
-      if (!found) {
+      if ((await comprobar()) === "al-dia") {
         toast.success(t('campos.actualizaciones.yaAlDia', { defaultValue: 'Ya tienes la última versión.' }));
       }
     } catch (e) {
       console.error("Error comprobando actualizaciones", e);
       toast.error(t('campos.actualizaciones.errorComprobar', { defaultValue: 'No se pudo comprobar si hay actualizaciones.' }));
-    } finally {
-      setChecking(false);
-    }
-  };
-
-  const handleInstall = async () => {
-    setInstalling(true);
-    toast.loading(t('campos.actualizaciones.descargando', { defaultValue: 'Descargando actualización...' }), { id: "update-install" });
-    try {
-      await downloadAndInstallUpdate();
-      toast.success(t('campos.actualizaciones.instalada', { defaultValue: 'Actualización instalada, reiniciando...' }), { id: "update-install" });
-    } catch (e) {
-      console.error("Error instalando actualización", e);
-      toast.error(t('campos.actualizaciones.errorInstalar', { defaultValue: 'No se pudo instalar la actualización.' }), { id: "update-install" });
-      setInstalling(false);
     }
   };
 

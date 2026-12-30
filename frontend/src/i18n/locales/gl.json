@@ -3018,6 +3018,13 @@
     "agenda": {
       "planificacionSeguimientoMensualTitulo": "Planificación e seguimento mensual",
       "planoAulaTitulo": "Plano de aula"
+    },
+    "actualizaciones": {
+      "actualizado": "Actualizado",
+      "descargarBoton": "Descargar actualización",
+      "descargarAyuda": "Versión {{version}}. Instálase e a aplicación péchase para rematar.",
+      "confirmarSinGuardar": "Ao actualizar, a aplicación péchase e perderás o que aínda non gardaches nun ficheiro. Queres continuar?",
+      "errorGuardar": "Non se puido gardar o teu traballo. Gárdao antes de actualizar."
     }
   },
   "t1": "1º trimestre",
