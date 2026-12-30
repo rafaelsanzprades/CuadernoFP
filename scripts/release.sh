@@ -32,6 +32,11 @@ if [ "$PUBLICAR" = 1 ] && [ -d "$WEB" ]; then
   python -c "import pymupdf" 2>/dev/null || { echo "Falta pymupdf en $(command -v python) ($(python --version 2>&1)). Instálalo con: python -m pip install pymupdf"; exit 2; }
 fi
 [ -z "$(git status --porcelain | grep -v '^??' || true)" ] || { echo "Hay cambios sin confirmar en el repositorio: confírmalos antes de compilar."; git status --short | head; exit 2; }
+# Glosario: la fuente es la de rafaelsanzprades.es; se trae en cada publicación para que no se separen
+if [ "$PUBLICAR" = 1 ] && [ -d "$WEB" ]; then
+  python -X utf8 "$WEB/herramientas/exportar-glosario-app.py" || { echo "FALLÓ la copia del glosario"; exit 1; }
+  git diff --quiet -- frontend/src/data/glosario.json || git commit -q -m "docs: glosario al día con rafaelsanzprades.es" -- frontend/src/data/glosario.json
+fi
 
 # ── versión ────────────────────────────────────────────────────────────────
 AA=$(date +%y); MM=$(date +%-m); DD=$(date +%-d)
