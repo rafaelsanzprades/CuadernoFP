@@ -304,3 +304,56 @@ def test_faltas_en_horas():
     r = _compute_attendance_summary(curso, "AN01")
     assert (r["faltas"], r["horas_falta"], r["retrasos"]) == (2, 3, 1)
     assert r["pct_faltas"] == pytest.approx(30)
+
+
+# ── Fallos vistos el 2026-12-31 al reproducir la programación 3013 en cfp web ──
+
+def _tabla(contenido, cabecera):
+    from docx import Document
+    for t in Document(io.BytesIO(contenido)).tables:
+        filas = [[c.text.strip() for c in r.cells] for r in t.rows]
+        if any(f[:len(cabecera)] == cabecera for f in filas):
+            return filas
+    raise AssertionError(f"No está la tabla {cabecera}")
+
+
+def _modulo_como_la_web():
+    """Como lo guarda cfp: ids con punto («RA1.») y la evaluación escrita en la Temporización de cada unidad."""
+    m = {"info_modulo": {"codigo": "3013", "p_ev": 15, "ccaa": "aragon"}}
+    m["df_ra"] = [{"id_ra": "RA1.", "peso_ra": 40}, {"id_ra": "RA2.", "peso_ra": 60}]
+    m["df_ud"] = [
+        {"id_ud": "UD01", "desc_ud": "Primera", "horas_ud": 10, "RA1.": 4, "Temporizacion": "1.er trimestre. 10 h."},
+        {"id_ud": "UD02", "desc_ud": "Segunda", "horas_ud": 10, "RA2.": 7, "Temporizacion": "2.º trimestre. 10 h."},
+        {"id_ud": "UD03", "desc_ud": "Tercera", "horas_ud": 10, "RA2.": 3},
+    ]
+    m["instrumentos_seleccionados"], m["recursos_espacios"] = ["PRU-OBJ"], ["REC-AULA"]
+    m["df_act"] = [{"tri_act": "1T", "Tipo": "Examen teórico escrito (E3)", "desc_act": "E3. Examen teórico escrito", "peso_act": 30}]
+    m["config_contexto"] = {"texto_modelo_recuperacion": "La evaluación final consta de dos pruebas."}
+    m["textos_pd_eval_recuperacion"] = "Texto general de recuperación."
+    return m
+
+
+def test_pd_suficiente_rellena_ra_y_evaluacion_sin_calendario():
+    curso = {"df_sgmt": [{"id_ud": f"UD0{i}", "ev": 1} for i in (1, 2, 3)]}  # lo que manda la web sin fechas: «1» en todas
+    contenido, _, _ = generar_documento("programacion_suficiente_tpl", _modulo_como_la_web(), curso, file_format="docx")
+    filas = _tabla(contenido, ["N", "Ev.", "Unidades didácticas"])
+    assert filas[-3:] == [["1", "1ª", "Primera", "10", "4", ""], ["2", "2ª", "Segunda", "10", "", "7"], ["3", "", "Tercera", "10", "", "3"]]
+    assert [f[0] for f in _tabla(contenido, ["Tri."])[1:]] == ["1ª", "2ª", ""]
+    texto = _texto_docx(contenido)
+    assert "superior al 85 %" in texto and "superior al 15" not in texto
+    assert "La evaluación final consta de dos pruebas." in texto and "Texto general de recuperación." in texto
+    assert "E3. Examen teórico escrito (30 %)" in texto
+
+
+def test_pd_suficiente_con_calendario_respeta_la_evaluacion_calculada():
+    curso = {"info_fechas": {"ini_1t": "2026-09-08", "fin_1t": "2026-12-18"}, "horario": {"Lun": 2},
+             "df_sgmt": [{"id_ud": "UD01", "ev": 3}, {"id_ud": "UD02", "ev": 3}, {"id_ud": "UD03", "ev": 3}]}
+    contenido, _, _ = generar_documento("programacion_suficiente_tpl", _modulo_como_la_web(), curso, file_format="docx")
+    assert [f[1] for f in _tabla(contenido, ["N", "Ev.", "Unidades didácticas"])[-3:]] == ["3ª"] * 3
+
+
+def test_pd_jeg_sin_codigos_internos_y_con_ra():
+    contenido, _, _ = generar_documento("programacion_jeg", _modulo_como_la_web(), {}, file_format="docx")
+    texto = _texto_docx(contenido)
+    assert "PRU-OBJ" not in texto and "REC-AULA" not in texto and "Prueba objetiva escrita" in texto
+    assert [f[2] for f in _tabla(contenido, ["N", "Título"])[1:]] == ["RA1", "RA2", "RA2"]

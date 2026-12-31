@@ -41,7 +41,7 @@ def _generar(cambios=None, tipo="programacion_suficiente_tpl"):
 def test_las_cifras_ya_no_estan_escritas_a_fuego():
     t = _generar({"info_modulo.p_ev": 20})
     assert "superior al 85%" not in t
-    assert "superior al 20%" in t
+    assert "superior al 80 %" in t
 
 
 def test_calificacion_minima_por_ra_se_imprime_en_el_apartado_h():

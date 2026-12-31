@@ -277,6 +277,7 @@ def _build_context(data: dict) -> dict:
         list_intro.append(f"Características del alumnado. {caract}")
     context["list_intro"] = list_intro
     context["p_ev"] = p_ev
+    context["p_asistencia"] = _fmt_nota(100 - float(p_ev))  # asistencia mínima: lo contrario del % de faltas
 
     texto_uds = config.get("texto_uds_modulo", "")
     if not texto_uds:
@@ -559,6 +560,10 @@ def _build_context(data: dict) -> dict:
         or config.get("texto_modelo_recuperacion", "")
         or config.get("E5_recuperacion", "")  # nombre heredado, ver nota de A1/A2 arriba
     )
+    # El cuadro «Describe cómo aplicas estas recuperaciones» se imprime siempre, no solo cuando falta el texto general
+    texto_modelo_recup = (config.get("texto_modelo_recuperacion") or "").strip()
+    if texto_modelo_recup and texto_modelo_recup != texto_recuperacion.strip():
+        list_g.append(texto_modelo_recup)
     list_g.append(texto_recuperacion if texto_recuperacion else (
         "Las actividades de recuperación y refuerzo se fundamentan en los resultados de "
         "aprendizaje en los que el alumnado haya tenido dificultades, e incluyen actividades "

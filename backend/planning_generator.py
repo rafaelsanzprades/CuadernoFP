@@ -15,6 +15,7 @@ cambia — no hay compartición de código entre frontend (TS) y backend (Python
 """
 
 import datetime
+import re
 
 MONTH_KEYS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
 MESES_DISPLAY = ["Sep", "Oct", "Nov", "Dic", "Ene", "Feb", "Mar", "Abr", "May", "Jun"]
@@ -62,6 +63,12 @@ def _parse_horario_hours(horario_val):
     except (ValueError, TypeError):
         return 0
     return max(0, round(end_h - start_h))
+
+
+def evaluacion_en_temporizacion(ud):
+    """Evaluación (1, 2 o 3) escrita por el docente en «Temporización» de la unidad («2.º trimestre. 30 h.»), o None."""
+    m = re.match(r"\s*([123])\s*\.?\s*(?:er|ª|º|a|o|ro|do)?\.?\s*(?:trimestre|evaluaci)", str((ud or {}).get("Temporizacion") or ""), re.I)
+    return int(m.group(1)) if m else None
 
 
 def generate_planning(df_ud, info_fechas, horario, calendar_notes):
@@ -205,8 +212,12 @@ def generate_planning(df_ud, info_fechas, horario, calendar_notes):
     # le toque turno en la cola) hereda el ev de la UD anterior, así que la
     # última UD del módulo cae en el mismo trimestre que la última que sí
     # llegó a impartirse, en vez de quedar sin trimestre.
+    # Sin calendario (ninguna UD con fecha) no se inventa «1ª» en todas: se usa la Temporización de cada UD o se deja en blanco.
+    if not ud_first_date:
+        for row, ud in zip(new_df_sgmt, df_ud):
+            row["ev"] = evaluacion_en_temporizacion(ud)
     last_known_ev = 1
-    for row in new_df_sgmt:
+    for row in new_df_sgmt if ud_first_date else []:
         if row["ev"] is None:
             row["ev"] = last_known_ev
         else:

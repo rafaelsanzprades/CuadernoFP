@@ -353,6 +353,20 @@ def generar_documento(
         config_contexto_pd = dict(module_data.get("config_contexto") or {})
         config_contexto_pd.update({k: v for k, v in grado_info.items() if v})
 
+        # cfp guarda el % de cada RA en la unidad con el id del catálogo («RA1.», con punto) y los generadores lo leen sin él («RA1»).
+        df_ud_pd = [
+            {**ud, **{k.rstrip("."): v for k, v in ud.items() if isinstance(k, str) and k.startswith("RA") and k.endswith(".")}}
+            for ud in (module_data.get("df_ud") or [])
+        ]
+        # Evaluación de cada UD: sin fechas ni horario en el Calendario, el df_sgmt que llega pone «1ª» en todas y no vale.
+        df_sgmt_pd = curso_data.get("df_sgmt") or []
+        if not any(horario.values()) or not any(info_fechas.values()):
+            from planning_generator import evaluacion_en_temporizacion
+            df_sgmt_pd = [{"id_ud": ud.get("id_ud"), "ev": evaluacion_en_temporizacion(ud)} for ud in df_ud_pd]
+        elif not df_sgmt_pd:
+            from planning_generator import generate_planning
+            df_sgmt_pd = generate_planning(df_ud_pd, curso_data.get("info_fechas") or {}, curso_data.get("horario") or {}, calendar_notes)
+
         data_pd = {
             "departamento": departamento,
             "ciclo": info_mod.get("titulo_fp") or info_mod.get("ciclo", "Ciclo Formativo"),
@@ -371,10 +385,10 @@ def generar_documento(
             "profesorado": info_mod.get("profesorado", ""),
             "familia": info_mod.get("familia", ""),
             "df_ra": module_data.get("df_ra") or [],
-            "df_ud": module_data.get("df_ud") or [],
+            "df_ud": df_ud_pd,
             "df_act": module_data.get("df_act") or [],
             "df_ce": module_data.get("df_ce") or [],
-            "df_sgmt": curso_data.get("df_sgmt") or [],
+            "df_sgmt": df_sgmt_pd,
             "df_sesiones": module_data.get("df_sesiones") or [],
             "df_tareas": module_data.get("df_tareas") or [],
             "dual_regimen": module_data.get("dual_regimen") or "",

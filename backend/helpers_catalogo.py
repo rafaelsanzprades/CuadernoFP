@@ -185,6 +185,21 @@ RECURSOS_LABELS = {
 }
 
 
+# Mismas etiquetas que frontend/src/data/instrumentosEvaluacion.ts
+INSTRUMENTOS_LABELS = {
+    "PRU-OBJ": "Prueba objetiva escrita",
+    "PRU-EJEC": "Prueba de ejecución práctica",
+    "PORTF": "Portfolio / Cuaderno",
+    "DIARIO": "Diario de aprendizaje",
+    "DEF-ORAL": "Exposición oral",
+    "AUTOEVAL": "Autoevaluación",
+    "COEVAL": "Coevaluación",
+    "RUBR": "Rúbrica de evaluación",
+    "COTEJO": "Lista de control / Cotejo",
+    "ESCALA": "Escala de valoración (Likert)",
+}
+
+
 def resolve_recursos(recursos_espacios: list) -> list:
     """Resuelve una lista de recursos_espacios (ids del catálogo o texto libre
     añadido por el profesorado) a sus etiquetas legibles."""

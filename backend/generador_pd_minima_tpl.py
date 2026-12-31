@@ -155,7 +155,8 @@ def _build_context(data: dict) -> dict:
     # ── H1 6: Recordad ─────────────────────────────────────────────────
     texto_recordatorio = config.get("minima_recordatorio", "")
     if not texto_recordatorio:
-        texto_recordatorio = "Más del 15% de faltas de asistencia a clase implica la pérdida del derecho a la evaluación continua."
+        p_ev = (data.get("info_modulo") or {}).get("p_ev") or 15
+        texto_recordatorio = f"Más del {p_ev}% de faltas de asistencia a clase implica la pérdida del derecho a la evaluación continua."
     context["texto_recordatorio"] = texto_recordatorio
 
     return context

@@ -7,6 +7,8 @@ falta y que el ancho de columna se controle de forma fiable — ver el propio
 comentario de insertar_tabla_instrumentos sobre el bug de table.columns[i].width.
 """
 
+import re
+
 from docx.shared import Cm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
@@ -262,6 +264,8 @@ def lineas_actividades_evaluacion(df_act):
         if not desc:
             continue
         tipo = _TIPO_ACT.get(str(a.get("Tipo") or "").lower(), str(a.get("Tipo") or "").lower())
+        if tipo and re.sub(r"\W+", " ", re.sub(r"\s*\([^)]*\)\s*$", "", tipo)).strip() in re.sub(r"\W+", " ", desc.lower()):
+            tipo = ""  # el tipo ya está en la descripción: «E3. Examen teórico escrito (examen teórico escrito (e3), 30 %)»
         peso = a.get("peso_act")
         detalle = ", ".join(x for x in (tipo, f"{peso} %" if peso not in (None, "") else "") if x)
         por_tri.setdefault(str(a.get("tri_act") or ""), []).append(f"{desc} ({detalle})" if detalle else desc)
@@ -271,6 +275,7 @@ def lineas_actividades_evaluacion(df_act):
 
 def proyectos_retos(df_tareas):
     """Proyectos y retos de Currículo › Proyectos y retos, como dicts con tipo, título, reto, RA, instrumento y descripción."""
+    from helpers_catalogo import INSTRUMENTOS_LABELS
     res = []
     for t in df_tareas or []:
         titulo = str(t.get("Nombre_Tarea") or "").strip()
@@ -282,7 +287,7 @@ def proyectos_retos(df_tareas):
             "titulo": titulo,
             "reto": reto,
             "ra": str(t.get("RA_Asociados") or "").strip(),
-            "instrumento": str(t.get("Instrumento") or "").strip(),
+            "instrumento": INSTRUMENTOS_LABELS.get(str(t.get("Instrumento") or "").strip(), str(t.get("Instrumento") or "").strip()),
             "descripcion": str(t.get("desc_act") or "").strip(),
         })
     return res

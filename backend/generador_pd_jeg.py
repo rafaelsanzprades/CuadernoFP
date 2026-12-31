@@ -18,8 +18,9 @@ from helpers_pd_tablas import (
 from helpers_catalogo import (
     build_ra_desc_map, build_ud_desc_map, build_ce_desc_map,
     resolve_ra_desc, resolve_ud_desc, resolve_ce_desc, resolve_recursos,
-    resolve_feoe_dual,
+    resolve_feoe_dual, INSTRUMENTOS_LABELS,
 )
+from generador_pd_suficiente_tpl import METODOLOGIAS_LABELS, INCLUSION_LABELS
 
 TEMPLATE_PATH = os.path.join(os.path.dirname(__file__), 'templates', 'modelo_pd_jeg_tpl_final.docx')
 
@@ -50,6 +51,13 @@ def _ra_id_full(ra: dict) -> str:
     id_str = str(ra.get('id_ra', '')).strip().rstrip('.')
     prefix = "" if id_str.upper().startswith("RA") else "RA"
     return f"{prefix}{id_str}"
+
+
+def _enlazar(nexo: str, texto: str) -> str:
+    """La plantilla deja la frase a medias («no realice la FEOE …»). Si el docente ha escrito un texto completo (empieza en
+    mayúscula), se une con un nexo para que la frase no quede rota."""
+    texto = (texto or "").strip()
+    return f"{nexo} {texto}" if texto[:1].isupper() else texto
 
 
 def _build_context(data: dict) -> dict:
@@ -169,7 +177,7 @@ def _build_context(data: dict) -> dict:
     # --- Espacios y equipamiento (contextualizacion) ---
     espacios_list = data.get("recursos_espacios", [])
     if isinstance(espacios_list, list):
-        context["espacios_recursos"] = ", ".join(espacios_list)
+        context["espacios_recursos"] = ", ".join(resolve_recursos(espacios_list))
     else:
         context["espacios_recursos"] = str(espacios_list)
 
@@ -354,7 +362,7 @@ def _build_context(data: dict) -> dict:
     context["fecha_fin_feoe"] = fechas.get("fin_feoe", "")
     context["num_ra_feoe"] = str(len(feoe["ra_ids_dual"]))
     context["num_total_ra"] = str(len(df_ra))
-    context["organizacion_no_feoe"] = (
+    context["organizacion_no_feoe"] = _enlazar("seguirá esta organización:", 
         data.get("textos_pd_feoe_organizacion")
         or config.get("texto_feoe_trabajos_alternativos", "")
         or config.get("organizacion_no_feoe", "")
@@ -363,6 +371,7 @@ def _build_context(data: dict) -> dict:
     # --- Metodologia ---
     met_list = data.get("metodologias_seleccionadas", [])
     if isinstance(met_list, list):
+        met_list = [METODOLOGIAS_LABELS.get(m, m) for m in met_list]
         context["metodologias_seleccionadas"] = ". ".join(met_list)
     else:
         context["metodologias_seleccionadas"] = str(met_list)
@@ -412,6 +421,7 @@ def _build_context(data: dict) -> dict:
     # --- Evaluacion ---
     inst_list = data.get("instrumentos_seleccionados", [])
     if isinstance(inst_list, list):
+        inst_list = [INSTRUMENTOS_LABELS.get(i, i) for i in inst_list]
         context["instrumentos_seleccionados"] = ". ".join(inst_list)
     else:
         context["instrumentos_seleccionados"] = str(inst_list)
@@ -432,7 +442,7 @@ def _build_context(data: dict) -> dict:
     # --- Calificacion ---
     context["ponderacion_ra"] = config.get("ponderacion_ra", "")
     context["calificacion_minima"] = config.get("calificacion_minima", "5")
-    context["texto_criterios_calificacion"] = config.get("texto_criterios_calificacion") or DEFAULT_TEXTO_CRITERIOS_CALIFICACION
+    context["texto_criterios_calificacion"] = _enlazar("los criterios siguientes.", config.get("texto_criterios_calificacion")) or DEFAULT_TEXTO_CRITERIOS_CALIFICACION
 
     # --- Recuperacion ---
     context["momentos_recuperacion"] = config.get("momentos_recuperacion", "")
@@ -467,7 +477,7 @@ def _build_context(data: dict) -> dict:
     # --- Inclusion ---
     inc_list = data.get("medidas_inclusion", [])
     if isinstance(inc_list, list):
-        context["medidas_inclusion"] = ". ".join(inc_list)
+        context["medidas_inclusion"] = ". ".join(INCLUSION_LABELS.get(i, i) for i in inc_list)
     else:
         context["medidas_inclusion"] = str(inc_list)
     context["texto_inclusion_libre"] = data.get("texto_inclusion_libre", "")
