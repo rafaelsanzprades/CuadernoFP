@@ -23,9 +23,10 @@ const withPWA = withPWAInit({
         options: { cacheName: `pyodide-${pyodideVersion}`, expiration: { maxEntries: 40 } },
       },
       {
-        // Los generadores sí cambian con la app: se sirve lo guardado y se actualiza en segundo plano
+        // Los generadores cambian con la app: primero los de la red y, sin conexión, los guardados. Con StaleWhileRevalidate,
+        // tras publicar hacían falta dos recargas para que los documentos salieran con la versión nueva.
         urlPattern: ({ url }) => url.pathname.startsWith("/generadores/") || url.pathname === "/generadores-worker.js",
-        handler: "StaleWhileRevalidate",
+        handler: "NetworkFirst",
         options: { cacheName: "generadores-locales", expiration: { maxEntries: 60 } },
       },
     ],
