@@ -1,3 +1,5 @@
+import { conEdadesAlDia } from '@/utils/edadAlumnado';
+import { getSimulatedToday } from '@/utils/planningGenerator';
 import { create } from 'zustand';
 import { persist, StateStorage, createJSONStorage } from 'zustand/middleware';
 import { temporal } from 'zundo';
@@ -79,6 +81,15 @@ export const useAppStore = create<AppState>()(
     }
   )
 );
+
+// La edad se recalcula al abrir un curso, al recuperarlo tras recargar y al
+// escribir la fecha de nacimiento (en DEMO, con la fecha simulada).
+useAppStore.subscribe((state, prev) => {
+  const { cursoData, dataSource } = state;
+  if (!cursoData || cursoData === prev.cursoData) return;
+  const alDia = conEdadesAlDia(cursoData, dataSource === 'demo' ? getSimulatedToday(cursoData) : new Date());
+  if (alDia !== cursoData) useAppStore.setState({ cursoData: alDia });
+});
 
 import { useStore } from 'zustand';
 

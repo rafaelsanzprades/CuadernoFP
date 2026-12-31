@@ -249,7 +249,7 @@ export default function MagiaPage() {
     // Hoja 2: Notas por trimestre (+ Final, Extraordinaria, Sigad)
     const rowsTri = activeAl.map((al: any) => {
       const evRow = df_eval.find((e: any) => e.ID === al.ID) || {};
-      const notaFinal = evRow.Nota_Final_FO ?? null;
+      const notaFinal = Number(evRow.Nota_Final_FO) || null; // 0 = sin nota
       const estadoDelActa = estadoActa(evRow);
       const sigadOverride = evRow.Sigad_Override;
       const sigad = sigadOverride != null ? getSigadInfo(Number(sigadOverride)) : getSigadInfo(notaFinal);

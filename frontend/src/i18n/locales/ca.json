@@ -973,6 +973,7 @@
   "tooltips": {
     "alumnado": {
       "eliminarAlumnado": "Eliminar alumnat",
+      "edadCalculada": "Es calcula amb la data de naixement",
       "fechasCalculadasNacimiento": "Dates calculades a partir de naixement, rellevants per a FEOE i majoria d'edat",
       "importarCsv": "Importar CSV (Nom, Cognoms...)",
       "grupoEvaluacionGev": "Grup d'avaluació (GEv)"

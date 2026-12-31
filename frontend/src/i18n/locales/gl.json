@@ -971,6 +971,7 @@
   "tooltips": {
     "alumnado": {
       "eliminarAlumnado": "Eliminar alumnado",
+      "edadCalculada": "Calcúlase coa data de nacemento",
       "fechasCalculadasNacimiento": "Datas calculadas a partir de nacemento, relevantes para FEOE e maioría de idade",
       "importarCsv": "Importar CSV (Nome, Apelidos...)",
       "grupoEvaluacionGev": "Grupo de avaliación (GEv)"

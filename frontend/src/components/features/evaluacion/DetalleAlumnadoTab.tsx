@@ -312,6 +312,10 @@ export function DetalleAlumnadoTab() {
     };
   });
 
+  // Un 0 guardado en Nota_Final_FO significa «sin nota», salvo que haya calificaciones que den un 0 de verdad.
+  const notaParaSigad = (al: any, evRow: any): number | null =>
+    Number(evRow.Nota_Final_FO) || calcularNotasJEG(al.ID, filtrarPorGev(df_calificaciones, df_instr, al.gev), df_indicadores, df_instr, df_ce, df_ra, config_redondeo).nota_final;
+
   // Contenido de la sección "Notas" de UN alumno/a (el selector de alumnado
   // lo aporta PanelPorAlumno).
   const renderNotas = (al: any) => {
@@ -324,7 +328,7 @@ export function DetalleAlumnadoTab() {
           // para el entero Sigad directamente (5→SU, 6→BI, 7-8→NT, 9-10→SB, <5→IN),
           // así que reutilizamos la función también para el override manual.
           const sigadOverride = evRow.Sigad_Override;
-          const sigad = sigadOverride != null ? getSigadInfo(Number(sigadOverride)) : getSigadInfo(nota_prev);
+          const sigad = sigadOverride != null ? getSigadInfo(Number(sigadOverride)) : getSigadInfo(notaParaSigad(al, evRow));
           const estadoDelActa = estadoActa(evRow);
           const activeStudentTab = activeTabByStudent[al_id] || trimestreActual;
 
@@ -584,7 +588,7 @@ export function DetalleAlumnadoTab() {
                               <input
                                 type="number"
                                 min="1" max="10" step="1"
-                                value={sigadOverride ?? getSigadInfo(nota_prev).n}
+                                value={sigadOverride ?? (sigad.sinEvaluar ? "" : sigad.n)}
                                 onChange={(e) => {
                                   const raw = e.target.value;
                                   if (raw === "") { handleOverrideSigad(al_id, null); return; }
@@ -613,9 +617,9 @@ export function DetalleAlumnadoTab() {
                             </div>
                           ) : (
                           <div className="rounded-xl flex flex-col items-center justify-center p-5 border-2 text-center" style={{ borderColor: sigad.col, backgroundColor: `${sigad.col}11` }}>
-                            <div className="text-heading font-black mb-2" style={{ color: sigad.col, lineHeight: 1 }}>{sigad.n}</div>
-                            <div className="text-subheading font-bold" style={{ color: sigad.col }}>{sigad.cod}</div>
-                            <div className="text-caption text-muted mt-1 tracking-wider font-semibold">{sigad.txt}</div>
+                            <div className="text-heading font-black mb-2" style={{ color: sigad.col, lineHeight: 1 }}>{sigad.sinEvaluar ? "–" : sigad.n}</div>
+                            <div className="text-subheading font-bold" style={{ color: sigad.col }}>{sigad.sinEvaluar ? "" : sigad.cod}</div>
+                            <div className="text-caption text-muted mt-1 tracking-wider font-semibold">{sigad.sinEvaluar ? t('campos.evaluacion.sinEvaluarBadge', {defaultValue: 'Sin evaluar'}) : sigad.txt}</div>
                           </div>
                           )}
                         </div>
@@ -718,7 +722,8 @@ export function DetalleAlumnadoTab() {
 
   const badgeSigad = (al: any) => {
     const evRow = df_eval.find((e: any) => e.ID === al.ID) || {};
-    const sigad = evRow.Sigad_Override != null ? getSigadInfo(Number(evRow.Sigad_Override)) : getSigadInfo(Number(evRow.Nota_Final_FO) || 0);
+    const sigad = evRow.Sigad_Override != null ? getSigadInfo(Number(evRow.Sigad_Override)) : getSigadInfo(notaParaSigad(al, evRow));
+    if (sigad.sinEvaluar) return <span className="text-body font-semibold text-muted">{t('campos.evaluacion.sinEvaluarBadge', {defaultValue: 'Sin evaluar'})}</span>;
     return (
       <span className="font-bold text-subheading" style={{ color: sigad.col }}>
         {sigad.n} · {sigad.cod} <span className="text-body font-normal text-muted">({sigad.txt})</span>

@@ -971,6 +971,7 @@
   "tooltips": {
     "alumnado": {
       "eliminarAlumnado": "Remove students",
+      "edadCalculada": "Calculated from the date of birth",
       "fechasCalculadasNacimiento": "Dates calculated from date of birth, relevant for FEOE and legal age",
       "importarCsv": "Import CSV (First name, Last name...)",
       "grupoEvaluacionGev": "Assessment group (GEv)"

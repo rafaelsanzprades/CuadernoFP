@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/Button";
 import toast from "react-hot-toast";
 import { ESTADOS_ALUMNO, type Alumnado } from "@/types";
 import { ESTADO_ALUMNO_COLOR, parseAlumnadoCSV } from "@/utils/alumnado";
+import { edadDesdeNacimiento } from "@/utils/edadAlumnado";
 import { eliminarAlumnado, idProvisional, ordenarYRenumerarAlumnado } from "@/utils/renumerarAlumnado";
 
 import { PlanoClaseTab } from "@/components/features/alumnado/PlanoClaseTab";
@@ -159,8 +160,8 @@ export default function AlumnadoPage() {
 
   const handleAddAlumnado = () => {
     const newAl = [...df_al];
-    // Fila en blanco al final con ID provisional; al escribir los apellidos
-    // (onBlur) se coloca en su sitio alfabético y se renumera todo.
+    // Fila en blanco al final con ID provisional; al salir de la lista se
+    // coloca en su sitio alfabético y se renumera todo.
     const newId = idProvisional(newAl);
     newAl.push({
       ID: newId,
@@ -223,9 +224,13 @@ export default function AlumnadoPage() {
     setCursoData(eliminarAlumnado(cursoData, df_al[idx].ID!));
   };
 
-  // Al terminar de escribir apellidos/nombre: el alumno/a se recoloca en su
-  // posición alfabética y los ID de todos se desplazan (ver renumerarAlumnado.ts).
-  const handleReordenar = () => {
+  // Al salir de la lista, el alumnado se recoloca en orden alfabético y los ID
+  // de todos se desplazan (ver renumerarAlumnado.ts). Nunca mientras se escribe:
+  // el cursor quedaría en la misma posición, que ya sería la fila de otra
+  // persona. Al cambiar de ventana el campo sigue activo, así que tampoco.
+  const handleSalirDeLista = (e: React.FocusEvent<HTMLDivElement>) => {
+    const lista = e.currentTarget;
+    if (lista.contains(e.relatedTarget as Node | null) || lista.contains(document.activeElement)) return;
     const actual = useAppStore.getState().cursoData;
     if (actual) setCursoData(ordenarYRenumerarAlumnado(actual));
   };
@@ -334,9 +339,10 @@ export default function AlumnadoPage() {
                   <p>{t('campos.alumnado.sinAlumnadoRegistradoAun', {defaultValue: 'No hay alumnado registrado aún.'})}</p>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <div className="space-y-3" onBlur={handleSalirDeLista}>
                   {df_al.map((al: any, idx: number) => {
                     const isMenor = al.Edad > 0 && al.Edad < 18;
+                    const edadCalculada = edadDesdeNacimiento(al.Nacimiento, new Date()) !== null;
                     // nombre accesible de cada campo: qué es y de qué alumno (la fila no lleva etiquetas visibles)
                     const etq = (txt: string) => `${txt.replace(/\.\.\.$/, '')} · ${al.ID}`;
                     const fieldClass = "bg-transparent border-b border-transparent hover:border-[var(--glass-border)] focus:border-accent focus:outline-none transition-colors placeholder:text-muted/40";
@@ -349,6 +355,8 @@ export default function AlumnadoPage() {
                         className={`group relative rounded-xl border p-4 transition-colors bg-[var(--glass-bg)] hover:bg-foreground/5 ${isMenor ? "border-danger/30" : "border-[var(--glass-border)]"}`}
                       >
                         <button
+                          // sin robar el foco: si la lista se reordenara entre pulsar y soltar, se borraría a otra persona
+                          onMouseDown={(e) => e.preventDefault()}
                           onClick={() => handleRemoveAlumnado(idx)}
                           className="absolute top-3 right-3 text-danger/50 hover:text-danger opacity-0 group-hover:opacity-100 transition-all hover:scale-110"
                           title={t('tooltips.alumnado.eliminarAlumnado', {defaultValue: 'Eliminar alumnado'})}
@@ -367,7 +375,6 @@ export default function AlumnadoPage() {
                                 type="text"
                                 value={al.Apellidos || ""}
                                 onChange={(e) => handleUpdateAlumnado(idx, "Apellidos", e.target.value)}
-                                onBlur={handleReordenar}
                                 className={`${fieldClass} flex-1 min-w-0 rounded px-1 py-0.5 font-semibold text-foreground`}
                                 placeholder={t('placeholders.alumnado.apellidos', {defaultValue: 'Apellidos...'})}
                                 aria-label={etq(t('placeholders.alumnado.apellidos', {defaultValue: 'Apellidos...'}))}
@@ -376,7 +383,6 @@ export default function AlumnadoPage() {
                                 type="text"
                                 value={al.Nombre || ""}
                                 onChange={(e) => handleUpdateAlumnado(idx, "Nombre", e.target.value)}
-                                onBlur={handleReordenar}
                                 className={`${fieldClass} flex-1 min-w-0 rounded px-1 py-0.5 text-foreground`}
                                 placeholder={t('placeholders.alumnado.nombre', {defaultValue: 'Nombre...'})}
                                 aria-label={etq(t('placeholders.alumnado.nombre', {defaultValue: 'Nombre...'}))}
@@ -414,6 +420,8 @@ export default function AlumnadoPage() {
                                   type="number"
                                   value={al.Edad ?? ""}
                                   onChange={(e) => handleUpdateAlumnado(idx, "Edad", e.target.value === "" ? null : Number(e.target.value))}
+                                  readOnly={edadCalculada}
+                                  title={edadCalculada ? t('tooltips.alumnado.edadCalculada', {defaultValue: 'Se calcula con la fecha de nacimiento'}) : undefined}
                                   className={`${fieldClass} w-14`}
                                   placeholder={t('placeholders.alumnado.edad', {defaultValue: 'edad'})}
                                   aria-label={etq(t('placeholders.alumnado.edad', {defaultValue: 'edad'}))}

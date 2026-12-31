@@ -971,6 +971,7 @@
   "tooltips": {
     "alumnado": {
       "eliminarAlumnado": "Ikasleak ezabatu",
+      "edadCalculada": "Jaiotze-dataren arabera kalkulatzen da",
       "fechasCalculadasNacimiento": "Jaiotze-datatik kalkulatutako datak, FEOE eta adin nagusitasunerako garrantzitsuak",
       "importarCsv": "CSV inportatu (Izena, Abizenak...)",
       "grupoEvaluacionGev": "Ebaluazio-taldea (GEv)"
