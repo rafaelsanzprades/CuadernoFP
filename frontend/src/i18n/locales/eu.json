@@ -524,6 +524,21 @@
     "cierre": "Espedientea ikasleka (buletina, ebidentzien txostena eta laneratzea), IUen eta IEen aurrerapena, eta moduluaren hobekuntza (EQAVET eta PDCA)."
   },
   "toasts": {
+    "proyecto": {
+      "confirmarSinGuardar": "Irekita duzuna ez dago inongo fitxategitan gordeta eta galdu egingo da. Jarraitu?",
+      "guardadoDrive": "Proiektua Driven gorde da.",
+      "guardado": "Proiektua zure karpetan gorde da.",
+      "descargado": "Zure nabigatzaileak ez du karpeta batean idazten uzten: fitxategiak deskargatu dira. Chrome edo Edge-rekin automatikoki gordetzen dira.",
+      "demo": "Adibideko datuak dira: ez dira gordetzen. Sortu proiektu berri bat edo ireki zurea.",
+      "vacio": "Oraindik ez dago ezer gordetzeko.",
+      "permiso": "Nabigatzaileak ez du karpetan idazteko baimenik eman. Sakatu berriro eta aukeratu «Baimendu».",
+      "error": "Ezin izan da gorde. Baliteke fitxategia beste programa batean irekita egotea edo karpeta jada ez existitzea.",
+      "conflictoResuelto": "Eginda. Bertsio horrekin jarraituko duzu.",
+      "continuar": "Prest: cfp-k berriro gordetzen du zure fitxategietan.",
+      "carpetaVacia": "Karpeta horretan ez dago cfp-ko fitxategirik.",
+      "abierto": "Irekita: {{nombre}}",
+      "errorAbrir": "Ezin izan da ireki. Baliteke bere fitxategiren bat falta izatea."
+    },
     "calendario": {
       "importado": "Egutegia inportatu da: {{n}} egun gehitu dira."
     },
@@ -680,6 +695,14 @@
     }
   },
   "botones": {
+    "proyecto": {
+      "continuar": "Jarraitu",
+      "abrir": "Ireki",
+      "nuevo": "Berria",
+      "otraCarpeta": "Beste karpeta bat",
+      "usarEquipo": "Karpetakoa",
+      "usarNavegador": "Pantailan dudana (bestearen kopia bat gordetzen da)"
+    },
     "alumnado": {
       "anadirAlumnado": "Ikasleak gehitu",
       "anadirRegistro": "Erregistroa gehitu",
@@ -1576,6 +1599,30 @@
     }
   },
   "campos": {
+    "proyecto": {
+      "titulo": "Zure proiektua",
+      "avanzado": "Aurreratua: taldeak, programazioak eta ikastaroak bereiz",
+      "avanzadoDesc": "Programazio bat hainbat taldetan erabiltzeko, ikasleen daturik gabe partekatzeko edo adibideak irekitzeko.",
+      "continuarDesc": "Zure lana hemen dago. Klik bat falta da cfp-k zure fitxategietan berriro gordetzeko: nabigatzaileak bisita bakoitzean eskatzen du.",
+      "sinNombre": "Izenik gabeko proiektua",
+      "ejemplo": "Adibideko proiektua",
+      "ninguno": "Ez dago proiekturik irekita",
+      "ayuda": "Proiektu batek zure programazioa eta ikastaroa biltzen ditu. Batera ireki eta gordetzen dira, eta gero automatikoki gordetzen dira.",
+      "sinArchivo": "oraindik fitxategirik gabe",
+      "enCarpeta": "Zure karpetan",
+      "abierto": "Irekita",
+      "faltaArchivo": "Fitxategi bat falta da",
+      "soloProgramacion": "Programazioa bakarrik",
+      "soloCurso": "Ikastaroa bakarrik",
+      "estadoReconectar": "Sakatu «Jarraitu»",
+      "estadoSinArchivo": "Zure ekipoan gorde gabe",
+      "estadoError": "Ezin izan da gorde",
+      "estadoGuardado": "{{hora}}(e)tan gordeta",
+      "estadoDrive": "Driven gordetzen da",
+      "estadoEquipo": "Zure karpetan gordetzen da",
+      "conflictoTitulo": "Bi bertsio desberdin daude",
+      "conflictoDesc": "Zure karpetako fitxategia aldatu egin da cfp-k azken aldiz gorde zuenetik, adibidez beste ordenagailu batetik. Zeinekin jarraituko duzu?"
+    },
     "cifrado": {
       "desc": "Aukerakoa da. Gako bat jartzen baduzu, gordetzen duzuna (zure ekipoan eta Google Drive-n) zure nabigatzailean zifratzen da hortik atera aurretik, eta gako horrekin bakarrik irekitzen da. Jartzen ez baduzu, zifratu gabe gordetzen da.",
       "estadoActivo": "Zifratzea aktibatuta",

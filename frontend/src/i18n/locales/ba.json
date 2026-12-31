@@ -524,6 +524,21 @@
     "cierre": "Expedient per alumnat (butlletí, informe d'evidències i inserció laboral), avanç d'UD i progrés dels RA, i millora del mòdul (EQAVET i PDCA)."
   },
   "toasts": {
+    "proyecto": {
+      "confirmarSinGuardar": "El que tens obert no està desat en cap arxiu i es perdrà. Vols continuar?",
+      "guardadoDrive": "Projecte desat a Drive.",
+      "guardado": "Projecte desat a la teva carpeta.",
+      "descargado": "El teu navegador no deixa escriure en una carpeta: els arxius s'han baixat. Amb Chrome o Edge es desen sols.",
+      "demo": "Són dades d'exemple: no es desen. Crea un projecte nou o obre el teu.",
+      "vacio": "Encara no hi ha res per desar.",
+      "permiso": "El navegador no ha donat permís per escriure a la carpeta. Torna a prémer i tria «Permetre».",
+      "error": "No s'ha pogut desar. Pot ser que l'arxiu estigui obert en un altre programa o que la carpeta ja no existeixi.",
+      "conflictoResuelto": "Fet. Continues amb aquesta versió.",
+      "continuar": "Fet: cfp torna a desar als teus arxius.",
+      "carpetaVacia": "En aquesta carpeta no hi ha arxius de cfp.",
+      "abierto": "Obert: {{nombre}}",
+      "errorAbrir": "No s'ha pogut obrir. Pot ser que falti algun dels seus arxius."
+    },
     "calendario": {
       "importado": "Calendari importat: {{n}} dies afegits."
     },
@@ -680,6 +695,14 @@
     }
   },
   "botones": {
+    "proyecto": {
+      "continuar": "Continuar",
+      "abrir": "Obrir",
+      "nuevo": "Nou",
+      "otraCarpeta": "Una altra carpeta",
+      "usarEquipo": "La de la carpeta",
+      "usarNavegador": "La que tinc en pantalla (es desa una còpia de l'altra)"
+    },
     "alumnado": {
       "anadirAlumnado": "Afegir alumnat",
       "anadirRegistro": "Afegir registre",
@@ -1576,6 +1599,30 @@
     }
   },
   "campos": {
+    "proyecto": {
+      "titulo": "El teu projecte",
+      "avanzado": "Avançat: grups, programacions i cursos per separat",
+      "avanzadoDesc": "Per fer servir una programació en diversos grups, compartir-la sense l'alumnat o obrir els exemples.",
+      "continuarDesc": "La teva feina continua aquí. Falta un clic perquè cfp torni a desar als teus arxius: el navegador ho demana a cada visita.",
+      "sinNombre": "Projecte sense nom",
+      "ejemplo": "Projecte d'exemple",
+      "ninguno": "Cap projecte obert",
+      "ayuda": "Un projecte reuneix la teva programació i el teu curs. S'obren i es desen junts, i després es desen sols.",
+      "sinArchivo": "encara sense arxiu",
+      "enCarpeta": "A la teva carpeta",
+      "abierto": "Obert",
+      "faltaArchivo": "Falta un arxiu",
+      "soloProgramacion": "Només programació",
+      "soloCurso": "Només curs",
+      "estadoReconectar": "Prem «Continuar»",
+      "estadoSinArchivo": "Sense desar al teu equip",
+      "estadoError": "No s'ha pogut desar",
+      "estadoGuardado": "Desat a les {{hora}}",
+      "estadoDrive": "Es desa a Drive",
+      "estadoEquipo": "Es desa a la teva carpeta",
+      "conflictoTitulo": "Hi ha dues versions diferents",
+      "conflictoDesc": "L'arxiu de la teva carpeta ha canviat des de l'última vegada que cfp el va desar, per exemple des d'un altre ordinador. Amb quin continues?"
+    },
     "cifrado": {
       "desc": "És opcional. Si poses una clau, el que desis (al teu equip i a Google Drive) es xifra al teu navegador abans de sortir-ne i només s'obre amb aquesta clau. Si no la poses, es desa sense xifrar.",
       "estadoActivo": "Xifratge activat",

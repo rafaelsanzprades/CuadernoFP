@@ -1,7 +1,7 @@
 import { volcarTextosPendientes } from '@/utils/textosPendientes';
 import { StateCreator } from 'zustand';
 import { AppState, ModuleData, CursoData } from '@/types';
-import { writeFile } from '@/services/fileBackend';
+import { refValida, writeFile } from '@/services/fileBackend';
 import { prepareProgramacionForExport, prepareCursoForExport } from '@/services/fileExport';
 import { serializarParaGuardar } from '@/services/cifradoEspacio';
 import { subeADrive } from '@/services/subeADrive';
@@ -95,7 +95,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareProgramacionForExport(moduleData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (pdFileSource.type === 'local' && !!pdFileSource.fileRef) || subeADrive(get());
+    const hayDestino = (pdFileSource.type === 'local' && refValida(pdFileSource.fileRef)) || subeADrive(get());
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -106,7 +106,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     let localSaved = false;
 
     // Save to Local File System if connected
-    if (pdFileSource.type === 'local' && pdFileSource.fileRef) {
+    if (pdFileSource.type === 'local' && pdFileSource.fileRef && refValida(pdFileSource.fileRef)) {
       try {
         await writeFile(pdFileSource.fileRef, jsonStr);
         localSaved = true;
@@ -128,6 +128,10 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
       }
     }
 
+    // Sin archivo ni nube no se ha guardado nada fuera del navegador: no se dice «Guardado»
+    if (!hayDestino) { setSyncStatus('idle'); return true; }
+    set({ guardadoEn: Date.now() });
+    if (localSaved) import('@/services/proyecto').then((p) => p.recordarArchivos()).catch(() => {});
     setSyncStatus('saved');
     setTimeout(() => {
       if (get().syncStatus === 'saved') setSyncStatus('idle');
@@ -148,7 +152,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     const exportData = prepareCursoForExport(cursoData);
     // Solo se serializa (y, si hace falta, se pide la clave) si hay dónde escribir: sin fichero ni nube
     // (p. ej. el modo Demo) no se guarda nada y no tiene sentido pedir la clave.
-    const hayDestino = (cursoFileSource.type === 'local' && !!cursoFileSource.fileRef) || subeADrive(get());
+    const hayDestino = (cursoFileSource.type === 'local' && refValida(cursoFileSource.fileRef)) || subeADrive(get());
     // Cifrado activo y clave sin escribir (aplicación recién abierta): se pide la clave; nunca se guarda en claro por descuido
     const jsonStr = hayDestino ? await serializarParaGuardar(exportData, { getState: get, setState: set }) : '';
     if (jsonStr === null) {
@@ -159,7 +163,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
     let localSaved = false;
 
     // Save to Local File System if connected
-    if (cursoFileSource.type === 'local' && cursoFileSource.fileRef) {
+    if (cursoFileSource.type === 'local' && cursoFileSource.fileRef && refValida(cursoFileSource.fileRef)) {
       try {
         await writeFile(cursoFileSource.fileRef, jsonStr);
         localSaved = true;
@@ -181,6 +185,10 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
       }
     }
 
+    // Sin archivo ni nube no se ha guardado nada fuera del navegador: no se dice «Guardado»
+    if (!hayDestino) { setSyncStatus('idle'); return true; }
+    set({ guardadoEn: Date.now() });
+    if (localSaved) import('@/services/proyecto').then((p) => p.recordarArchivos()).catch(() => {});
     setSyncStatus('saved');
     setTimeout(() => {
       if (get().syncStatus === 'saved') setSyncStatus('idle');

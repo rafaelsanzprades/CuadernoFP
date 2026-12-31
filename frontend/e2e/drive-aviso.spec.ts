@@ -86,7 +86,7 @@ test('tras recargar, avisa de que la conexión ha caducado y no dice «Guardado�
   await expect(page.getByRole('link', { name: 'Sin subir a Drive' })).toBeVisible();
   await page.keyboard.press('Control+s');
   await expect(page.getByText(caducado)).toHaveCount(1);
-  await expect(page.getByText('Guardado con éxito')).toHaveCount(0);
+  await expect(page.getByText(/Proyecto guardado/)).toHaveCount(0);
   expect(g.subidas).toEqual([]);
 });
 
@@ -98,7 +98,7 @@ test('al volver a conectar sube lo que estaba abierto y quita el aviso', async (
   await expect.poll(() => g.subidas.length).toBeGreaterThan(0);
   await expect(page.getByRole('link', { name: 'Sin subir a Drive' })).toHaveCount(0);
   await page.keyboard.press('Control+s');
-  await expect(page.getByText('Guardado con éxito')).toBeVisible();
+  await expect(page.getByText(/Proyecto guardado/)).toBeVisible();
 });
 
 test('si Drive falla, avisa; si vuelve a funcionar, el aviso se va', async ({ page }) => {
@@ -151,32 +151,33 @@ test('en la app de escritorio no se conectan cuentas: se explica la carpeta de l
 });
 
 /** Conecta, espera a que suban los dos documentos abiertos y devuelve sus nombres en Drive. */
-async function nombresSubidos(page: Page, g: Google) {
+async function nombresSubidos(page: Page, g: Google, aviso = /Proyecto guardado/) {
   g.nombres.length = 0;
   await page.getByRole('button', { name: 'Volver a conectar' }).click();
   await expect.poll(() => new Set(g.nombres).size).toBe(2);
   await page.keyboard.press('Control+s');
-  await expect(page.getByText('Guardado con éxito').first()).toBeVisible();
+  await expect(page.getByText(aviso).first()).toBeVisible();
   return [...new Set(g.nombres)].sort();
 }
 
 test('dos documentos sin nombre no se sustituyen en Drive, y cada uno conserva el suyo', async ({ page }) => {
   const g = await prepararGoogle(page);
+  const enBlanco = /Todavía no hay nada que guardar/;
   const vacio = { moduleData: null, cursoData: null, activeModuleId: '', activeCursoId: '' };
   await abrirConDriveConectado(page, '/archivos?tab=nube', vacio);
-  const primero = await nombresSubidos(page, g);
+  const primero = await nombresSubidos(page, g, enBlanco);
   expect(primero[0]).toMatch(/^sin-nombre-curso-\d{8}-[a-z]{7}\.fpc$/);
   expect(primero[1]).toMatch(/^sin-nombre-pd-\d{8}-[a-z]{7}\.fpp$/);
 
   // Tras recargar sigue siendo el mismo documento: mismo nombre
   await page.reload();
-  expect(await nombresSubidos(page, g)).toEqual(primero);
+  expect(await nombresSubidos(page, g, enBlanco)).toEqual(primero);
 
   // Otro documento en blanco: otro nombre
   await page.goto('/manifest.json');
   expect(await editarAlmacen(page, vacio)).toBe(true);
   await page.goto('/archivos?tab=nube');
-  const segundo = await nombresSubidos(page, g);
+  const segundo = await nombresSubidos(page, g, enBlanco);
   expect(segundo.filter((n) => primero.includes(n))).toEqual([]);
 });
 
@@ -193,7 +194,7 @@ test('un documento con fichero propio sube con el nombre de ese fichero; los de 
   g.nombres.length = 0;
   await expect(page.getByText('Conexión caducada')).toBeVisible();
   await page.keyboard.press('Control+s');
-  await expect(page.getByText('Guardado con éxito')).toBeVisible();
+  await expect(page.getByText(/Son datos de ejemplo: no se guardan/)).toBeVisible();
   await expect(page.getByText(caducado)).toHaveCount(0);
   expect(g.nombres).toEqual([]);
 });
@@ -251,7 +252,7 @@ for (const eleccion of ['Abrir la de Drive', 'Subir la que tengo abierta']) {
     await expect(page.getByText('En Drive hay otra versión de «P.fpp»')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Sin subir a Drive' })).toHaveCount(0);
     await page.keyboard.press('Control+s');
-    await expect(page.getByText('Guardado con éxito').first()).toBeVisible();
+    await expect(page.getByText(/Proyecto guardado/).first()).toBeVisible();
     expect(enDrive().includes('DEL OTRO EQUIPO')).toBe(eleccion === 'Abrir la de Drive');
   });
 }

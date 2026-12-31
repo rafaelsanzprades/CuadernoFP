@@ -1,4 +1,5 @@
 "use client";
+import { ProyectoPanel } from "@/components/features/archivos/ProyectoPanel";
 import { AlertTriangle, BookOpen, CheckCircle, Cloud, Copy, Database, FolderOpen, HardDrive, ListChecks, Plus, Save, ShieldAlert, Users, Zap, Share2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import Sidebar from "@/components/layout/Sidebar";
@@ -329,7 +330,7 @@ export default function ArchivosPage() {
     ],
     datos: [
       { id: "datos-modo-datos", label: t('campos.archivos.modoDatosTitulo', {defaultValue: 'Modo de datos'}) },
-      { id: "datos-archivos", label: t('campos.archivos.archivosTitulo', {defaultValue: 'Archivos'}) },
+      { id: "datos-archivos", label: t('campos.proyecto.titulo', {defaultValue: 'Tu proyecto'}) },
     ],
   };
 
@@ -431,12 +432,19 @@ export default function ArchivosPage() {
                 </div>
 
                 <SectionHeading id="datos-archivos" icon={FolderOpen} scrollMt="260px">
-                  {t('campos.archivos.archivosTitulo', {defaultValue: 'Archivos'})}
+                  {t('campos.proyecto.titulo', {defaultValue: 'Tu proyecto'})}
                 </SectionHeading>
+                <ProyectoPanel />
+
+                <details className="group/avanzado">
+                  <summary className="cursor-pointer text-body font-bold py-2 text-muted hover:text-foreground">
+                    {t('campos.proyecto.avanzado', {defaultValue: 'Avanzado: grupos, programaciones y cursos por separado'})}
+                  </summary>
+                  <p className="text-body text-muted mb-4">{t('campos.proyecto.avanzadoDesc', {defaultValue: 'Para usar una programación en varios grupos, compartirla sin el alumnado o abrir los ejemplos.'})}</p>
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                   {/* ── Columna GRUPO ── */}
-                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-[var(--glass-border)]'}`}>
+                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col min-h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-[var(--glass-border)]'}`}>
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
                       <FolderOpen className={`w-24 h-24 ${isDemoLoaded ? 'text-warning' : 'text-accent'}`} />
                     </div>
@@ -531,7 +539,7 @@ export default function ArchivosPage() {
                   </Card>
 
                   {/* ── Columna PROGRAMACIÓN ── */}
-                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-info/20'}`}>
+                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col min-h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-info/20'}`}>
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
                       <BookOpen className={`w-24 h-24 ${isDemoLoaded ? 'text-warning' : 'text-info'}`} />
                     </div>
@@ -644,7 +652,7 @@ export default function ArchivosPage() {
                   </Card>
 
                   {/* ── Columna CURSO ── */}
-                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-success/20'}`}>
+                  <Card className={`p-6 border rounded-2xl shadow-lg flex flex-col min-h-[452px] relative overflow-hidden group ${isDemoLoaded ? 'bg-foreground/5 border-warning/20' : 'bg-foreground/5 border-success/20'}`}>
                     <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
                       <Users className={`w-24 h-24 ${isDemoLoaded ? 'text-warning' : 'text-success'}`} />
                     </div>
@@ -742,6 +750,7 @@ export default function ArchivosPage() {
                   </Card>
 
                 </div>
+                </details>
 
               </div>
             )}

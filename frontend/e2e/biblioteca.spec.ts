@@ -6,6 +6,7 @@ test.describe('Biblioteca de programaciones', () => {
     await abrirConDemo(page, '/archivos?tab=datos');
     // la demo oculta la botonera de archivos: se pasa a datos reales y se acepta la confirmación de sustituir la programación abierta
     await page.getByRole('button', { name: /Reales|reales/ }).first().click();
+    await page.getByText(/^Avanzado:/).click();
     await page.getByRole('button', { name: 'Importar de la biblioteca' }).click();
     await expect(page.getByText('Rafael Sanz Prades').first()).toBeVisible();
     page.on('dialog', d => { d.accept(); });

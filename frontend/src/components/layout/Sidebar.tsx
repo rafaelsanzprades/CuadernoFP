@@ -1,4 +1,6 @@
 "use client";
+import { EstadoProyecto } from "@/components/features/archivos/EstadoProyecto";
+import { estadoGuardado } from "@/services/proyecto";
 import { EnlaceManual } from "@/components/layout/EnlaceManual";
 import { ChevronLeft, ChevronRight, CalendarDays, FolderOpen, Hourglass, Save, AlertTriangle, HelpCircle, Cloud, CloudOff, Send, Undo2, Redo2 } from "lucide-react";
 import Link from 'next/link';
@@ -386,14 +388,10 @@ export default function Sidebar() {
             movió a la esquina superior derecha de la página (Header.tsx,
             petición de Rafael, 2026-09-29): molestaba menos ahí que aquí
             abajo, entre la navegación y el footer. */}
-        {isSidebarOpen && dataSource === 'local' && (
+        {isSidebarOpen && dataSource === 'local' && estadoGuardado(storeState) !== 'nada' && (
           <div className="flex flex-col gap-1.5 mt-2 pt-3 border-t border-[var(--glass-border)] shrink-0">
             <div className="flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-foreground/5 text-caption font-medium text-muted/80 whitespace-nowrap border border-[var(--glass-border)] shadow-sm">
-              {syncStatus === 'saving' && <><Hourglass className="w-3.5 h-3.5 text-warning animate-spin" /><span className="text-warning">{t('header.guardando', { defaultValue: 'Guardando...' })}</span></>}
-              {syncStatus === 'saved' && <><Save className="w-3.5 h-3.5 text-success" /><span className="text-success">{t('header.guardado', { defaultValue: 'Guardado' })}</span></>}
-              {(syncStatus === 'error' || syncStatus === 'idle') && driveAviso && <><CloudOff className="w-3.5 h-3.5 text-danger" /><Link href="/archivos?tab=nube" className="text-danger underline">{t('header.sinSubirDrive', { defaultValue: 'Sin subir a Drive' })}</Link></>}
-              {syncStatus === 'error' && !driveAviso && <><AlertTriangle className="w-3.5 h-3.5 text-danger" /><span className="text-danger">{t('header.error', { defaultValue: 'Error' })}</span></>}
-              {syncStatus === 'idle' && !driveAviso && <><Cloud className="w-3.5 h-3.5 text-muted/50" /><span>{t('header.sincronizado', { defaultValue: 'Sincronizado' })}</span></>}
+              <EstadoProyecto enlazar />
             </div>
           </div>
         )}

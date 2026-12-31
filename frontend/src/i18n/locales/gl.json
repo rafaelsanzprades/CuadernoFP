@@ -524,6 +524,21 @@
     "cierre": "Expediente por alumnado (boletín, informe de evidencias e inserción laboral), avance de UD e progreso dos RA, e mellora do módulo (EQAVET e PDCA)."
   },
   "toasts": {
+    "proyecto": {
+      "confirmarSinGuardar": "O que tes aberto non está gardado en ningún ficheiro e perderase. Seguir?",
+      "guardadoDrive": "Proxecto gardado en Drive.",
+      "guardado": "Proxecto gardado no teu cartafol.",
+      "descargado": "O teu navegador non deixa escribir nun cartafol: os ficheiros descargáronse. Con Chrome ou Edge gárdanse sós.",
+      "demo": "Son datos de exemplo: non se gardan. Crea un proxecto novo ou abre o teu.",
+      "vacio": "Aínda non hai nada que gardar.",
+      "permiso": "O navegador non deu permiso para escribir no cartafol. Volve premer e elixe «Permitir».",
+      "error": "Non se puido gardar. Pode que o ficheiro estea aberto noutro programa ou que o cartafol xa non exista.",
+      "conflictoResuelto": "Feito. Segues con esa versión.",
+      "continuar": "Listo: cfp volve gardar nos teus ficheiros.",
+      "carpetaVacia": "Nese cartafol non hai ficheiros de cfp.",
+      "abierto": "Aberto: {{nombre}}",
+      "errorAbrir": "Non se puido abrir. Pode que falte algún dos seus ficheiros."
+    },
     "calendario": {
       "importado": "Calendario importado: {{n}} días engadidos."
     },
@@ -680,6 +695,14 @@
     }
   },
   "botones": {
+    "proyecto": {
+      "continuar": "Continuar",
+      "abrir": "Abrir",
+      "nuevo": "Novo",
+      "otraCarpeta": "Outro cartafol",
+      "usarEquipo": "A do cartafol",
+      "usarNavegador": "A que teño en pantalla (gárdase unha copia da outra)"
+    },
     "alumnado": {
       "anadirAlumnado": "Engadir alumnado",
       "anadirRegistro": "Engadir rexistro",
@@ -1576,6 +1599,30 @@
     }
   },
   "campos": {
+    "proyecto": {
+      "titulo": "O teu proxecto",
+      "avanzado": "Avanzado: grupos, programacións e cursos por separado",
+      "avanzadoDesc": "Para usar unha programación en varios grupos, compartila sen o alumnado ou abrir os exemplos.",
+      "continuarDesc": "O teu traballo segue aquí. Falta un clic para que cfp volva gardar nos teus ficheiros: o navegador pídeo en cada visita.",
+      "sinNombre": "Proxecto sen nome",
+      "ejemplo": "Proxecto de exemplo",
+      "ninguno": "Ningún proxecto aberto",
+      "ayuda": "Un proxecto reúne a túa programación e o teu curso. Ábrense e gárdanse xuntos, e despois gárdanse sós.",
+      "sinArchivo": "aínda sen ficheiro",
+      "enCarpeta": "No teu cartafol",
+      "abierto": "Aberto",
+      "faltaArchivo": "Falta un ficheiro",
+      "soloProgramacion": "Só programación",
+      "soloCurso": "Só curso",
+      "estadoReconectar": "Preme «Continuar»",
+      "estadoSinArchivo": "Sen gardar no teu equipo",
+      "estadoError": "Non se puido gardar",
+      "estadoGuardado": "Gardado ás {{hora}}",
+      "estadoDrive": "Gárdase en Drive",
+      "estadoEquipo": "Gárdase no teu cartafol",
+      "conflictoTitulo": "Hai dúas versións distintas",
+      "conflictoDesc": "O ficheiro do teu cartafol cambiou desde a última vez que cfp o gardou, por exemplo desde outro ordenador. Con cal segues?"
+    },
     "cifrado": {
       "desc": "É opcional. Se pos unha clave, o que gardes (no teu equipo e en Google Drive) cífrase no teu navegador antes de saír del e só se abre con esa clave. Se non a pos, gárdase sen cifrar.",
       "estadoActivo": "Cifrado activado",

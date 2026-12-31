@@ -52,7 +52,7 @@ export const useAppStore = create<AppState>()(
         },
         partialize: (state) => {
           // encryptionKey NUNCA se persiste: solo vive en memoria (ver services/cifrado.ts)
-          const { workspaceHandle, encryptionKey, driveAviso, driveConflictos, ...rest } = state;
+          const { workspaceHandle, encryptionKey, driveAviso, driveConflictos, archivosPorReconectar, conflictosLocales, guardadoEn, syncStatus, ...rest } = state;
           // Bajo Tauri, moduleData/cursoData/*FileSource NUNCA se cachean en el
           // storage propio del webview -- Rafael ha sido explícito en que los
           // datos del profesor viven SIEMPRE y SOLO en los ficheros .fpg/.fpp/
@@ -66,7 +66,9 @@ export const useAppStore = create<AppState>()(
             const { moduleData, cursoData, pdFileSource, cursoFileSource, groupFileSource, activeModuleId, activeCursoId, ...uiOnly } = rest;
             return uiOnly;
           }
-          return rest;
+          // El permiso sobre el archivo no es JSON: guardado así vuelve roto. Se recuerda aparte (services/proyecto.ts)
+          const sinRef = ({ fileRef, ...o }: typeof rest.pdFileSource) => o;
+          return { ...rest, pdFileSource: sinRef(rest.pdFileSource), cursoFileSource: sinRef(rest.cursoFileSource), groupFileSource: sinRef(rest.groupFileSource) };
         },
       }
     ),

@@ -3,7 +3,7 @@ import { AppState, FileSource, DirRef } from '@/types';
 
 const defaultFileSource: FileSource = { type: 'none' };
 
-type UiSlice = Pick<AppState, 'isSidebarOpen' | 'toggleSidebar' | 'isWizardOpen' | 'setWizardOpen' | 'dataSource' | 'setDataSource' | 'isDriveConnected' | 'setDriveConnected' | 'driveUserEmail' | 'setDriveUserEmail' | 'driveAviso' | 'setDriveAviso' | 'driveConflictos' | 'driveVersiones' | 'googleClientId' | 'setGoogleClientId' | 'isLoadingData' | 'setLoadingData' | 'pdFileSource' | 'setPdFileSource' | 'cursoFileSource' | 'setCursoFileSource' | 'groupFileSource' | 'setGroupFileSource' | 'workspaceHandle' | 'setWorkspaceHandle' | 'syncStatus' | 'setSyncStatus'>;
+type UiSlice = Pick<AppState, 'isSidebarOpen' | 'toggleSidebar' | 'isWizardOpen' | 'setWizardOpen' | 'dataSource' | 'setDataSource' | 'isDriveConnected' | 'setDriveConnected' | 'driveUserEmail' | 'setDriveUserEmail' | 'driveAviso' | 'setDriveAviso' | 'driveConflictos' | 'driveVersiones' | 'googleClientId' | 'setGoogleClientId' | 'isLoadingData' | 'setLoadingData' | 'pdFileSource' | 'setPdFileSource' | 'cursoFileSource' | 'setCursoFileSource' | 'groupFileSource' | 'setGroupFileSource' | 'workspaceHandle' | 'setWorkspaceHandle' | 'syncStatus' | 'setSyncStatus' | 'archivosPorReconectar' | 'conflictosLocales' | 'guardadoEn'>;
 
 export const createUiSlice: StateCreator<AppState, [], [], UiSlice> = (set) => ({
   isSidebarOpen: true,
@@ -32,6 +32,9 @@ export const createUiSlice: StateCreator<AppState, [], [], UiSlice> = (set) => (
   setGroupFileSource: (source: FileSource) => set({ groupFileSource: source }),
   workspaceHandle: null,
   setWorkspaceHandle: (handle: DirRef | null) => set({ workspaceHandle: handle }),
+  archivosPorReconectar: false,
+  conflictosLocales: [],
+  guardadoEn: null,
   syncStatus: 'idle',
   setSyncStatus: (status) => set({ syncStatus: status }),
 });

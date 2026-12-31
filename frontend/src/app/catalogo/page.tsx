@@ -1,4 +1,5 @@
 "use client";
+import { hayTrabajoSinArchivo } from "@/services/proyecto";
 import { Award, BookOpen, ChevronDown, ChevronUp, Clock, FolderTree, GraduationCap, Layers, ListChecks, AlertTriangle, MapPin } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import Sidebar from "@/components/layout/Sidebar";
@@ -694,6 +695,7 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
   };
 
   const handleCreateNewProgramacion = async (code: string, name: string, extras: Record<string, any>) => {
+    if (hayTrabajoSinArchivo() && !window.confirm(t('toasts.proyecto.confirmarSinGuardar', {defaultValue: 'Lo que tienes abierto no está guardado en ningún archivo y se perderá. ¿Seguir?'}))) return;
     try {
       const ok = await fileManager.createNewProgramacion(code, name, extras);
       if (ok) {
@@ -900,6 +902,7 @@ function TabModulos({ globalSelection, updateGlobalSelection }: { globalSelectio
   const selectedModuloCodigo = globalSelection.moduloCodigo;
 
   const handleCreateNewProgramacion = async (code: string, name: string, extras: Record<string, any>) => {
+    if (hayTrabajoSinArchivo() && !window.confirm(t('toasts.proyecto.confirmarSinGuardar', {defaultValue: 'Lo que tienes abierto no está guardado en ningún archivo y se perderá. ¿Seguir?'}))) return;
     try {
       const ok = await fileManager.createNewProgramacion(code, name, extras);
       if (ok) {

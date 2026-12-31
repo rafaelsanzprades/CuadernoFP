@@ -5,7 +5,7 @@ import { ModuleData, CursoData, FileSource, DirRef, FileRef } from "@/types";
 import { addOrUpdateRecentModule } from "@/services/recentModules";
 import {
   pickOpenFile, pickSaveFile, pickDirectory, writeFile, readFile,
-  listDirFileNames, readFileInDir, writeFileInDir,
+  listDirFileNames, readFileInDir, refValida, writeFileInDir,
 } from "@/services/fileBackend";
 import { prepareProgramacionForExport, prepareProgramacionAsTemplate, prepareCursoForExport } from "@/services/fileExport";
 import { serializarParaGuardar, leerFichero, type AlmacenCifrado } from "@/services/cifradoEspacio";
@@ -28,6 +28,19 @@ function downloadJson(dataStr: string, filename: string) {
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
 }
+
+/** Todos los de esa extensión, se llamen como se llamen; de los .json, solo los que llevan el prefijo de cfp. */
+async function listarTipo(dir: DirRef, prefijo: string, ext: string): Promise<string[]> {
+  const [propios, json] = await Promise.all([listDirFileNames(dir, { extensions: [ext] }), listDirFileNames(dir, { prefix: prefijo, extensions: ['json'] })]);
+  return [...propios, ...json].sort();
+}
+
+const cursoEnBlanco = (): CursoData => ({
+  df_al: [], df_sgmt: [], df_feoe: [], df_eval: [],
+  daily_ledger: {}, attendance_ledger: {}, profesional_ledger: {},
+  horario: {}, info_fechas: {}, calendar_notes: {}, planning_ledger: {}, plano_clase: {},
+  __version__: 1,
+});
 
 const almacenCifrado: AlmacenCifrado = {
   getState: () => useAppStore.getState(),
@@ -246,7 +259,9 @@ export const fileManager = {
       };
 
       const id = `${moduleCode}-pd`;
-      const fileName = `P - ${moduleCode} - ${moduleName.replace(/[\\/:*?"<>|]/g, '')}.json`;
+      const { cursoAcademico } = await import('@/services/proyecto');
+      const cursoFile = `C - ${cursoAcademico()} - ${moduleCode}.fpc`;
+      const fileName = `P - ${moduleCode} - ${moduleName.replace(/[\\/:*?"<>|]/g, '')}.fpp`;
 
       // Un unico setState atomico (dataSource + activeModuleId + moduleData
       // juntos) -- ver nota en loadDemoData(): si se hiciera setDataSource("local")
@@ -256,19 +271,21 @@ export const fileManager = {
         dataSource: "local",
         activeModuleId: id,
         moduleData: newModuleData,
+        pdFileSource: { type: 'new', fileName },
+        // Proyecto nuevo: su curso empieza en blanco. Antes se quedaba el que hubiera abierto, también el de ejemplo con su alumnado
+        activeCursoId: cursoFile,
+        cursoData: cursoEnBlanco(),
+        cursoFileSource: { type: 'new', fileName: cursoFile },
+        groupFileSource: { type: 'none' },
+        archivosPorReconectar: false,
+        conflictosLocales: [],
+        guardadoEn: null,
       });
 
-      const dir = useAppStore.getState().workspaceHandle;
-      if (dir) {
-        try {
-          const fileRef = await writeFileInDir(dir, fileName, JSON.stringify(newModuleData, null, 2));
-          useAppStore.getState().setPdFileSource({ type: 'local', fileName, fileRef });
-        } catch (e) {
-          console.error("Failed to write new PD to workspace", e);
-          useAppStore.getState().setPdFileSource({ type: 'new', fileName });
-        }
-      } else {
-        useAppStore.getState().setPdFileSource({ type: 'new', fileName });
+      // Con la carpeta ya elegida, los archivos se crean al momento
+      if (useAppStore.getState().workspaceHandle) {
+        const { guardarProyecto } = await import('@/services/proyecto');
+        await guardarProyecto();
       }
 
       return true;
@@ -313,21 +330,7 @@ export const fileManager = {
 
   /** Create a new empty curso */
   async createNewCurso(cursoName: string, year: string): Promise<boolean> {
-    const newCursoData: CursoData = {
-      df_al: [],
-      df_sgmt: [],
-      df_feoe: [],
-      df_eval: [],
-      daily_ledger: {},
-      attendance_ledger: {},
-      profesional_ledger: {},
-      horario: {},
-      info_fechas: {},
-      calendar_notes: {},
-      planning_ledger: {},
-      plano_clase: {},
-      __version__: 1,
-    };
+    const newCursoData = cursoEnBlanco();
 
     const fileName = `C - ${year} - ${cursoName.replace(/[\\/:*?"<>|]/g, '')}.fpc`;
     const id = fileName;
@@ -501,7 +504,7 @@ export const fileManager = {
 
   async scanGroupsInWorkspace(dir: DirRef): Promise<string[]> {
     try {
-      return await listDirFileNames(dir, { prefix: 'G - ', extensions: ['fpg', 'json'] });
+      return await listarTipo(dir, 'G - ', 'fpg');
     } catch (e) {
       console.error("Error scanning groups", e);
       return [];
@@ -511,9 +514,9 @@ export const fileManager = {
   async scanWorkspaceFiles(dir: DirRef): Promise<{grupos: string[], programaciones: string[], cursos: string[]}> {
     try {
       const [grupos, programaciones, cursos] = await Promise.all([
-        listDirFileNames(dir, { prefix: 'G - ', extensions: ['fpg', 'json'] }),
-        listDirFileNames(dir, { prefix: 'P - ', extensions: ['fpp', 'json'] }),
-        listDirFileNames(dir, { prefix: 'C - ', extensions: ['fpc', 'json'] }),
+        listarTipo(dir, 'G - ', 'fpg'),
+        listarTipo(dir, 'P - ', 'fpp'),
+        listarTipo(dir, 'C - ', 'fpc'),
       ]);
       return { grupos, programaciones, cursos };
     } catch (e) {
@@ -529,9 +532,12 @@ export const fileManager = {
 
       // Formato real del .fpg: { tipo: "GRUPO", archivos: { programacion, curso } } (ver createGroup y los .fpg de demo)
       const archivosGrupo = groupData.archivos;
-      if (groupData.tipo !== 'GRUPO' || !archivosGrupo?.programacion || !archivosGrupo?.curso) {
+      if (groupData.tipo !== 'GRUPO' || !(archivosGrupo?.programacion || archivosGrupo?.curso)) {
         throw new Error("Invalid group file format");
       }
+      // Un grupo hecho sin curso o sin programación también se abre, con lo que tenga
+      if (!archivosGrupo.curso) return await this.loadProgramacionFromWorkspace(dir, archivosGrupo.programacion);
+      if (!archivosGrupo.programacion) throw new Error('El grupo no tiene programación');
 
       // Read Programacion
       const pdFileName = archivosGrupo.programacion.endsWith('.fpp') || archivosGrupo.programacion.endsWith('.json') ? archivosGrupo.programacion : `${archivosGrupo.programacion}.fpp`;
@@ -610,7 +616,7 @@ export const fileManager = {
     let localSaved = false;
 
     // 1. Overwrite original file
-    if (pdFileSource.type === 'local' && pdFileSource.fileRef) {
+    if (pdFileSource.type === 'local' && pdFileSource.fileRef && refValida(pdFileSource.fileRef)) {
       try {
         await writeFile(pdFileSource.fileRef, jsonStr);
         localSaved = true;
@@ -648,7 +654,7 @@ export const fileManager = {
     let localSaved = false;
 
     // 1. Overwrite original file
-    if (cursoFileSource.type === 'local' && cursoFileSource.fileRef) {
+    if (cursoFileSource.type === 'local' && cursoFileSource.fileRef && refValida(cursoFileSource.fileRef)) {
       try {
         await writeFile(cursoFileSource.fileRef, jsonStr);
         localSaved = true;
@@ -758,7 +764,8 @@ export const fileManager = {
       parsed = Array.isArray(parsed) ? parsed[0] : parsed;
       if (!parsed || !parsed.df_ud) return false;
 
-      const id = filename.replace('.fpp', '').replace('.json', '') || "imported-pd";
+      // El identificador empieza por el código del módulo: con él se busca en el catálogo. Sacado del nombre del archivo, «P - 0237 - …» daba «P»
+      const id = parsed.info_modulo?.codigo ? `${parsed.info_modulo.codigo}-pd` : filename.replace('.fpp', '').replace('.json', '') || "imported-pd";
 
       // Fetch curriculum to reconstruct descriptions
       const moduleCode = parsed.info_modulo?.codigo || id.split('-')[0];

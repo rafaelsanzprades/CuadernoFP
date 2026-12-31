@@ -139,6 +139,29 @@ export async function ensureReadWritePermission(ref: FileRef | DirRef): Promise<
   return (await ref.handle.requestPermission(opts)) === "granted";
 }
 
+/** La ref sirve para escribir. Al recargar, un permiso del navegador guardado como JSON queda en un objeto vacío. */
+export function refValida(ref?: FileRef | DirRef | null): boolean {
+  if (!ref) return false;
+  if (ref.kind === "path") return !!ref.path;
+  return typeof (ref.handle as any)?.queryPermission === "function";
+}
+
+/** ¿Se puede leer y escribir ya, sin preguntar? */
+export async function tienePermiso(ref: FileRef | DirRef): Promise<boolean> {
+  if (ref.kind === "path") return true;
+  return (await ref.handle.queryPermission({ mode: "readwrite" })) === "granted";
+}
+
+/** Cuándo se escribió el archivo por última vez (0 en el escritorio: allí no hace falta reconectar). */
+export async function fechaModificacion(ref: FileRef): Promise<number> {
+  if (ref.kind === "path") return 0;
+  return (await ref.handle.getFile()).lastModified;
+}
+
+export function supportsFileSystemAccess(): boolean {
+  return isTauri() || (typeof window !== "undefined" && "showDirectoryPicker" in window);
+}
+
 /** Abre el selector de carpeta nativo. null si el usuario cancela. */
 export async function pickDirectory(): Promise<DirRef | null> {
   if (isTauri()) {

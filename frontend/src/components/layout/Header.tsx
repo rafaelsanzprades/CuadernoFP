@@ -11,8 +11,15 @@ import { getAcronym } from "@/utils/catalogFormat";
 import { showRichToast } from "@/utils/toast";
 import { useTranslation } from "react-i18next";
 import { driveService } from "@/services/driveService";
+import { estadoGuardado, guardarProyecto, reconectarAlAbrir } from "@/services/proyecto";
+import { avisarGuardado } from "@/components/features/archivos/avisosProyecto";
+import { ConflictoArchivos } from "@/components/features/archivos/ConflictoArchivos";
 import { isTauri } from "@tauri-apps/api/core";
 
+
+/** Guardar sube el número de versión: ese cambio no se anuncia como «Guardando…». */
+const soloCambiaVersion = (a: any, b: any) => a === b || (!!a && !!b &&
+  [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => k === '__version__' || a[k] === b[k]));
 
 export default function Header({ title, breadcrumbSuffix }: { title?: React.ReactNode; breadcrumbSuffix?: React.ReactNode }) {
   const { activeModuleId, activeCursoId, moduleData, cursoData, pdFileSource, cursoFileSource, saveModuleData, saveCursoData, toggleSidebar, isDriveConnected, setDriveAviso } = useAppStore();
@@ -71,6 +78,13 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
     if (isDriveConnected && !isTauri() && !driveService.tieneSesion()) setDriveAviso('sesion');
   }, [isDriveConnected, setDriveAviso]);
 
+  // Al volver a cfp: recuperar los archivos con los que se estaba trabajando (o avisar de que hace falta un clic)
+  useEffect(() => {
+    const ir = () => { reconectarAlAbrir().catch((e) => console.error(e)); };
+    if (useAppStore.persist.hasHydrated()) ir();
+    return useAppStore.persist.onFinishHydration(ir);
+  }, []);
+
   // Autosave Effect for moduleData
   useEffect(() => {
     if (initialLoadRef.current) {
@@ -83,6 +97,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
     
     // Skip save if the data reference hasn't changed (e.g. during Fast Refresh)
     if (moduleData === lastSavedModuleDataRef.current) return;
+    const cambio = !soloCambiaVersion(moduleData, lastSavedModuleDataRef.current);
 
     if (saveTimeoutRef.current) {
       clearTimeout(saveTimeoutRef.current);
@@ -90,6 +105,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
     lastSavedModuleDataRef.current = moduleData;
 
+    if (cambio && ['equipo', 'drive'].includes(estadoGuardado(useAppStore.getState()))) useAppStore.getState().setSyncStatus('unsaved');
     saveTimeoutRef.current = setTimeout(async () => {
       await saveModuleData();
       // Update ref to the newly saved data so it doesn't trigger another save loop
@@ -109,6 +125,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
     }
 
     if (cursoData === lastSavedCursoDataRef.current) return;
+    const cambio = !soloCambiaVersion(cursoData, lastSavedCursoDataRef.current);
 
     if (cursoSaveTimeoutRef.current) {
       clearTimeout(cursoSaveTimeoutRef.current);
@@ -116,6 +133,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
     lastSavedCursoDataRef.current = cursoData;
 
+    if (cambio && ['equipo', 'drive'].includes(estadoGuardado(useAppStore.getState()))) useAppStore.getState().setSyncStatus('unsaved');
     cursoSaveTimeoutRef.current = setTimeout(async () => {
       await saveCursoData();
       // Update ref to the newly saved data so it doesn't trigger another save loop
@@ -129,28 +147,9 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
   const handleSave = useCallback(async () => {
     setIsSaving(true);
-    let ok: boolean | "conflict" = false;
-    let cursoOk: boolean | "conflict" = false;
-    
-    if (moduleData && activeModuleId) {
-      ok = await saveModuleData();
-    }
-    if (cursoData && activeCursoId) {
-      cursoOk = await saveCursoData();
-      // Si uno de los dos falla no se dice «Guardado con éxito»
-      const hayProgramacion = !!moduleData && !!activeModuleId;
-      ok = (ok === "conflict" || cursoOk === "conflict") ? "conflict" : (cursoOk === true && (!hayProgramacion || ok === true));
-    }
-    
-    if (ok === "conflict") {
-      showRichToast.error(t('toasts.header.conflictoVersionesTitulo', {defaultValue: 'Conflicto de versiones'}), t('toasts.header.conflictoVersionesDesc', {defaultValue: 'Los datos están obsoletos. Por favor, recarga la página.'}));
-    } else if (ok === true) {
-      showRichToast.success(t('toasts.header.guardadoConExitoTitulo', {defaultValue: 'Guardado con éxito'}), t('toasts.header.datosActualizadosDesc', {defaultValue: 'Datos actualizados.'}));
-    } else {
-      showRichToast.error(t('toasts.comun.errorGuardar', {defaultValue: 'Error al guardar'}), t('toasts.header.revisaConexionDatosDesc', {defaultValue: 'Revisa la conexión o los datos.'}));
-    }
+    avisarGuardado(await guardarProyecto(), t);
     setIsSaving(false);
-  }, [moduleData, activeModuleId, cursoData, activeCursoId, saveModuleData, saveCursoData]);
+  }, [t]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -249,6 +248,7 @@ export default function Header({ title, breadcrumbSuffix }: { title?: React.Reac
 
   return (
     <>
+      <ConflictoArchivos />
       {/* Barra solo-móvil: el resto de la fila (Telegram, deshacer/rehacer,
           configuración) vive ahora en la zona fija del Sidebar -- en
           escritorio no queda ninguna barra aquí, para dar más espacio a la

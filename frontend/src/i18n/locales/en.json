@@ -524,6 +524,21 @@
     "cierre": "Record per student (report card, evidence report and job placement), unit and RA progress, and module improvement (EQAVET and PDCA)."
   },
   "toasts": {
+    "proyecto": {
+      "confirmarSinGuardar": "What you have open is not saved in any file and will be lost. Continue?",
+      "guardadoDrive": "Project saved to Drive.",
+      "guardado": "Project saved in your folder.",
+      "descargado": "Your browser cannot write to a folder: the files have been downloaded. With Chrome or Edge they save automatically.",
+      "demo": "These are example data: they are not saved. Create a new project or open yours.",
+      "vacio": "There is nothing to save yet.",
+      "permiso": "The browser did not grant permission to write to the folder. Press again and choose “Allow”.",
+      "error": "Could not save. The file may be open in another program or the folder may no longer exist.",
+      "conflictoResuelto": "Done. You continue with that version.",
+      "continuar": "Done: cfp is saving to your files again.",
+      "carpetaVacia": "There are no cfp files in that folder.",
+      "abierto": "Opened: {{nombre}}",
+      "errorAbrir": "Could not open it. One of its files may be missing."
+    },
     "calendario": {
       "importado": "Calendar imported: {{n}} days added."
     },
@@ -680,6 +695,14 @@
     }
   },
   "botones": {
+    "proyecto": {
+      "continuar": "Continue",
+      "abrir": "Open",
+      "nuevo": "New",
+      "otraCarpeta": "Another folder",
+      "usarEquipo": "The one in the folder",
+      "usarNavegador": "The one on screen (a copy of the other is saved)"
+    },
     "alumnado": {
       "anadirAlumnado": "Add students",
       "anadirRegistro": "Add record",
@@ -1576,6 +1599,30 @@
     }
   },
   "campos": {
+    "proyecto": {
+      "titulo": "Your project",
+      "avanzado": "Advanced: groups, curriculum plans and courses separately",
+      "avanzadoDesc": "To use one plan in several groups, share it without student data or open the examples.",
+      "continuarDesc": "Your work is still here. One click is needed for cfp to save to your files again: the browser asks on every visit.",
+      "sinNombre": "Untitled project",
+      "ejemplo": "Example project",
+      "ninguno": "No project open",
+      "ayuda": "A project brings together your plan and your course. They open and save together, and then save automatically.",
+      "sinArchivo": "no file yet",
+      "enCarpeta": "In your folder",
+      "abierto": "Open",
+      "faltaArchivo": "A file is missing",
+      "soloProgramacion": "Plan only",
+      "soloCurso": "Course only",
+      "estadoReconectar": "Press “Continue”",
+      "estadoSinArchivo": "Not saved on your computer",
+      "estadoError": "Could not save",
+      "estadoGuardado": "Saved at {{hora}}",
+      "estadoDrive": "Saves to Drive",
+      "estadoEquipo": "Saves to your folder",
+      "conflictoTitulo": "There are two different versions",
+      "conflictoDesc": "The file in your folder has changed since cfp last saved it, for example from another computer. Which one do you want to continue with?"
+    },
     "cifrado": {
       "desc": "It is optional. If you set a key, whatever you save (on your computer and on Google Drive) is encrypted in your browser before it leaves it and can only be opened with that key. If you don't set one, it is saved unencrypted.",
       "estadoActivo": "Encryption on",

@@ -444,6 +444,13 @@ export interface AppState {
   workspaceHandle: DirRef | null;
   setWorkspaceHandle: (handle: DirRef | null) => void;
 
+  /** Había archivos abiertos y el navegador pide un clic para volver a escribir en ellos (services/proyecto.ts). No se guarda. */
+  archivosPorReconectar: boolean;
+  /** Documentos cuyo archivo ha cambiado por fuera desde el último guardado. No se guarda. */
+  conflictosLocales: ('programacion' | 'curso')[];
+  /** Hora del último guardado en un archivo o en Drive. No se guarda. */
+  guardadoEn: number | null;
+
   syncStatus: 'idle' | 'unsaved' | 'saving' | 'saved' | 'error';
   setSyncStatus: (status: 'idle' | 'unsaved' | 'saving' | 'saved' | 'error') => void;
 
