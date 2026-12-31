@@ -337,6 +337,127 @@ def regimen_dual_texto(dual_regimen, tipo_dual=""):
     return ""
 
 
+def criterios_compactos(texto):
+    """«CE1a, CE1b, CE3f» -> «CE1 (a, b); CE3 (f)». Lo que no tenga esa forma se deja como está."""
+    por_ra, resto = {}, []
+    for x in re.split(r"[,;]\s*", str(texto or "")):
+        m = re.fullmatch(r"\s*(?:CE)?\s*(\d+)\.?\s*([a-zñ]\*?)\.?\s*", x, re.IGNORECASE)
+        if m:
+            letras = por_ra.setdefault(int(m[1]), [])
+            if m[2].lower() not in letras:
+                letras.append(m[2].lower())
+        elif x.strip():
+            resto.append(x.strip())
+    return "; ".join([f"CE{n} ({', '.join(sorted(v))})" for n, v in sorted(por_ra.items())] + resto)
+
+
+def _numero(n):
+    """18.0 -> «18»; 2.5 -> «2,5»; vacío si no hay."""
+    try:
+        return f"{float(n):.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    except (TypeError, ValueError):
+        return ""
+
+
+def _abrir_anexo(doc, titulo):
+    """Título de anexo en página nueva y vertical. Devuelve el ancho útil en cm."""
+    ultima = doc.sections[-1]
+    if ultima.orientation == WD_ORIENT.LANDSCAPE or ultima.page_width > ultima.page_height:
+        s = doc.add_section(WD_SECTION.NEW_PAGE)  # la previsión mensual de PD= va apaisada
+        s.orientation = WD_ORIENT.PORTRAIT
+        s.page_width, s.page_height = s.page_height, s.page_width
+        s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(1.5)
+        doc.add_heading(titulo, level=1)
+    else:
+        doc.add_heading(titulo, level=1).paragraph_format.page_break_before = True
+    s = doc.sections[-1]
+    return (s.page_width - s.left_margin - s.right_margin) / 360000
+
+
+def _celda(cell, texto, negrita=False, centro=False):
+    cell.text = str(texto or "")
+    for p in cell.paragraphs:
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER if centro else WD_ALIGN_PARAGRAPH.LEFT
+        for r in p.runs:
+            r.bold = negrita
+            r.font.name = "Arial"
+            r.font.size = Pt(8)
+            r.font.color.rgb = RGBColor(0, 0, 0)
+
+
+def _repetir_cabecera(tabla):
+    rep = OxmlElement("w:tblHeader")
+    rep.set(qn("w:val"), "true")
+    tabla.rows[0]._tr.get_or_add_trPr().append(rep)
+    for fila in tabla.rows[1:]:
+        fila._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+
+
+def tabla_de_texto(doc, filas):
+    """Tabla con la primera fila de cabecera y columnas iguales. `filas`: listas de textos del mismo largo."""
+    s = doc.sections[-1]
+    ancho = (s.page_width - s.left_margin - s.right_margin) / 360000
+    tabla = doc.add_table(rows=len(filas), cols=len(filas[0]))
+    aplicar_bordes_rejilla(tabla)
+    tabla.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tabla.autofit = False
+    for i, fila in enumerate(filas):
+        for j, x in enumerate(fila):
+            _celda(tabla.rows[i].cells[j], x.strip(), negrita=i == 0)
+            tabla.rows[i].cells[j].width = Cm(ancho / len(fila))
+    _repetir_cabecera(tabla)
+    return tabla
+
+
+def insertar_desarrollo_unidades(doc, unidades, df_sesiones, ccaa=""):
+    """
+    Anexo con el desarrollo de cada unidad: sus objetivos, agrupamientos y formación transversal (rueda de la unidad en
+    Currículo › Secuenciación) y la tabla de sesiones con el tipo, el peso de cada instrumento, sus criterios y las horas.
+    `unidades`: [{num, id, titulo, horas, evaluacion, ra, ud}]. Sin sesiones ni textos, no añade nada.
+    """
+    por_ud = {}
+    for s in sorted(df_sesiones or [], key=lambda x: (str(x.get("id_ud", "")), x.get("Num_Orden") or 0)):
+        por_ud.setdefault(str(s.get("id_ud", "")), []).append(s)
+    campos = (("Intencion_Educativa", "Intención educativa"), ("Agrupamientos", "Agrupamientos"), ("Transversalidad", "Formación transversal"))
+    if not any(por_ud.get(u["id"]) or any(str(u["ud"].get(k) or "").strip() for k, _ in campos) for u in unidades):
+        return
+    ancho = _abrir_anexo(doc, con_nombre_unidad("Anexo. Desarrollo de las unidades didácticas", ccaa))
+    for u in unidades:
+        doc.add_heading(f"UD {u['num']}. {u['titulo']}", level=2)
+        datos = [x for x in (f"{u['horas']} horas" if u["horas"] else "", u["evaluacion"], f"Peso en la nota: {u['ra']}" if u["ra"] else "") if x]
+        if datos:
+            doc.add_paragraph(". ".join(datos) + ".")
+        for clave, rotulo in campos:
+            texto = str(u["ud"].get(clave) or "").strip()
+            if texto:
+                con_rotulo = texto if re.match(r"(objetivos|intenci[oó]n)[^.:]{0,30}:", texto, re.IGNORECASE) else f"{rotulo}: {texto}"
+                doc.add_paragraph(con_rotulo)
+        sesiones = por_ud.get(u["id"]) or []
+        if not sesiones:
+            continue
+        cab = ["Nº", "Tipo", "Contenidos", "IE (%)", "Criterios de evaluación", "H."]
+        anchos = [0.9, 1.8, 0, 1.3, 4.2, 1.0]
+        anchos[2] = ancho - sum(anchos)
+        tabla = doc.add_table(rows=1 + len(sesiones) + 1, cols=len(cab))
+        aplicar_bordes_rejilla(tabla)
+        tabla.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tabla.autofit = False
+        for i, x in enumerate(cab):
+            _celda(tabla.rows[0].cells[i], x, negrita=True, centro=i not in (2, 4))
+        for fila, s in zip(tabla.rows[1:], sesiones):
+            for i, x in enumerate((_numero(s.get("Num_Orden")), s.get("Tipo_Actividad"), s.get("Contenidos"), _numero(s.get("IE")),
+                                   criterios_compactos(s.get("RA_CE")), _numero(s.get("Horas")))):
+                _celda(fila.cells[i], x, centro=i not in (2, 4))
+        suma = lambda k: _numero(sum(float(s.get(k) or 0) for s in sesiones))  # noqa: E731
+        for i, x in enumerate(("", "", "Total", suma("IE") if any(s.get("IE") for s in sesiones) else "", "", suma("Horas"))):
+            _celda(tabla.rows[-1].cells[i], x, negrita=True, centro=i not in (2, 4))
+        _repetir_cabecera(tabla)
+        for fila in tabla.rows:
+            for i, w in enumerate(anchos):
+                fila.cells[i].width = Cm(w)
+        doc.add_paragraph()
+
+
 def _puntos(n):
     try:
         t = f"{float(n):.2f}".rstrip("0").rstrip(".").replace(".", ",")

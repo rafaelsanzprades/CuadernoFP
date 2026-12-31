@@ -13,7 +13,8 @@ import os
 import re
 from docxtpl import DocxTemplate
 from helpers_pd_tablas import (
-    adaptar_plantilla_unidades, insertar_anexo_rubricas,
+    adaptar_plantilla_unidades, con_nombre_unidad, criterios_compactos, insertar_anexo_rubricas, insertar_desarrollo_unidades,
+    insertar_tabla_instrumentos, tabla_de_texto,
     nombre_ccaa, contenidos_por_ud, lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 from helpers_catalogo import (
@@ -52,6 +53,12 @@ def _ra_id_full(ra: dict) -> str:
     id_str = str(ra.get('id_ra', '')).strip().rstrip('.')
     prefix = "" if id_str.upper().startswith("RA") else "RA"
     return f"{prefix}{id_str}"
+
+
+def _letra_ce(id_ce) -> str:
+    """«CE1a.», «CE1.a» o «1a» -> «a)»; «CE1.3» -> «3». cfp los guarda con el punto al final y salían en blanco."""
+    m = re.search(r"\d\.?([a-zñ]\*?|(?<=\.)\d+)\.?$", str(id_ce or "").strip(), re.IGNORECASE)
+    return "" if not m else m[1] + (")" if not m[1].isdigit() else "")
 
 
 def _enlazar(nexo: str, texto: str) -> str:
@@ -178,7 +185,7 @@ def _build_context(data: dict) -> dict:
     # --- Espacios y equipamiento (contextualizacion) ---
     espacios_list = data.get("recursos_espacios", [])
     if isinstance(espacios_list, list):
-        context["espacios_recursos"] = ", ".join(resolve_recursos(espacios_list))
+        context["espacios_recursos"] = ", ".join(resolve_recursos([r for r in espacios_list if r in GRUPOS_RECURSOS["Espacios:"]] or espacios_list))
     else:
         context["espacios_recursos"] = str(espacios_list)
 
@@ -285,6 +292,11 @@ def _build_context(data: dict) -> dict:
     ev_map = {str(row.get("id_ud", "")): row.get("ev") for row in df_sgmt}
     # df_ud guarda el porcentaje de cada RA en la clave con el id del RA ("RA1"), igual que lee PD=.
     ra_pairs = [(_ra_id_full(ra), _ra_id_full(ra)) for ra in df_ra]
+    # Objetivos generales a los que contribuye cada RA (Currículo › Contribución OG <- RA)
+    og_por_ra: dict = {}
+    for idx, ras in ((data.get("info_modulo") or {}).get("ra_og_mapping") or {}).items():
+        for ra_id in ras or []:
+            og_por_ra.setdefault(str(ra_id).strip().rstrip("."), []).append(chr(97 + int(idx)) if str(idx).isdigit() else str(idx))
     context["tabla_organizacion_ud"] = {
         "filas": [
             {
@@ -292,6 +304,13 @@ def _build_context(data: dict) -> dict:
                 "titulo": resolve_ud_desc(ud, ud_desc_map),
                 "ra_cubiertos": ", ".join(rid for rid, pct_key in ra_pairs if ud.get(pct_key, 0)),
                 "horas": str(ud.get('horas_ud', '')),
+                "ce": criterios_compactos(", ".join(str(s.get("RA_CE") or "") for s in data.get("df_sesiones") or []
+                                                    if str(s.get("id_ud", "")) == str(ud.get("id_ud", "")) and s.get("RA_CE"))),
+                "bloque": str(ud.get("bloque_contenido") or ""),
+                "og": ", ".join(f"{o})" for o in sorted({o for rid, k in ra_pairs if ud.get(k, 0) for o in og_por_ra.get(rid, [])})),
+                "pesos": ", ".join(f"{rid} {str(ud.get(k)).replace('.', ',')} %" for rid, k in ra_pairs if ud.get(k, 0)),
+                "id": str(ud.get("id_ud", "")),
+                "ud": ud,
                 "temporizacion": (
                     f"{ev_map.get(str(ud.get('id_ud', '')))}ª evaluación"
                     if ev_map.get(str(ud.get('id_ud', ''))) else ""
@@ -331,7 +350,7 @@ def _build_context(data: dict) -> dict:
             "peso_ra": ra.get("peso_ra"),
             "ces": [
                 {
-                    "letra": str(ce.get("id_ce", "")).split(".")[-1] if "." in str(ce.get("id_ce", "")) else "",
+                    "letra": _letra_ce(ce.get("id_ce")),
                     "pct": f"{int(ce.get('peso_ce'))}%" if ce.get("peso_ce") else "",
                 }
                 for ce in ce_by_ra.get(str(ra.get("id_ra", "")), [])
@@ -377,10 +396,9 @@ def _build_context(data: dict) -> dict:
     else:
         context["metodologias_seleccionadas"] = str(met_list)
     context["texto_metodologia_libre"] = data.get("texto_metodologia_libre", "")
-    context["tamanno_equipo"] = str(config.get("tamano_equipo", "4"))
+    context["tamanno_equipo"] = str(config.get("tamano_equipo") or _marca("número de"))
     # Tipo de agrupamiento colaborativo
-    context["tipo_colaborativo"] = config.get("tipo_colaborativo",
-        ", ".join(met_list) if isinstance(met_list, list) else "")
+    context["tipo_colaborativo"] = config.get("tipo_colaborativo") or "proyecto o reto"
 
     # --- Recursos didacticos (usados en los 3 escenarios de Plan de contingencia) ---
     context["recursos_personales"] = config.get("recursos_personales") or DEFAULT_RECURSOS_PERSONALES_CONTINGENCIA
@@ -405,8 +423,8 @@ def _build_context(data: dict) -> dict:
     context["software_nombre"] = config.get("software_nombre",
         config.get("G2_herramientas", ""))
     context["plataforma_educativa"] = config.get("plataforma_educativa", "Moodle")
-    context["ubicacion_recursos"] = config.get("ubicacion_recursos",
-        config.get("infraestructura", ""))
+    context["ubicacion_recursos"] = config.get("ubicacion_recursos") or _marca(
+        "un repositorio del departamento | el curso de la plataforma educativa | una carpeta compartida")
 
     # --- Agrupamientos ---
     context["agrupamiento_individual"] = config.get("agrupamiento_individual", "")
@@ -449,8 +467,8 @@ def _build_context(data: dict) -> dict:
     context["momentos_recuperacion"] = config.get("momentos_recuperacion", "")
     context["actividades_recuperacion"] = config.get("actividades_recuperacion", "")
     context["instrumentos_recuperacion"] = config.get("instrumentos_recuperacion", "")
-    context["ambito_recuperacion"] = config.get("ambito_recuperacion",
-        config.get("E5_recuperacion", ""))
+    context["ambito_recuperacion"] = config.get("ambito_recuperacion") or config.get("E5_recuperacion") or _marca(
+        "resultados de aprendizaje | unidades | semanas")
 
     # --- Plan de recuperacion de pendientes ---
     context["fecha_inicio_plan_recuperacion"] = config.get("fecha_inicio_plan_recuperacion", "")
@@ -626,6 +644,9 @@ def _rellenar_tabla_organizacion_ud(doc, tabla_data: dict):
         row_cells[0].text = fila["num"]
         row_cells[1].text = fila["titulo"]
         row_cells[2].text = fila["ra_cubiertos"]
+        row_cells[3].text = fila["ce"]
+        row_cells[4].text = fila["bloque"]
+        row_cells[6].text = fila["og"]
         row_cells[7].text = fila["horas"]
         row_cells[8].text = fila["temporizacion"]
         for cell in row_cells:
@@ -746,6 +767,68 @@ MODELO_RECUPERACION_LABELS = {
 }
 
 
+# Grupos de «Infraestructura y recursos educativos» de la plantilla, con los recursos de Metodologías › Recursos y espacios
+GRUPOS_RECURSOS = {
+    "Espacios:": ("REC-AULA", "REC-TALLER", "REC-LAB", "REC-INFO", "REC-ALMACEN", "REC-EXTERIOR", "REC-MOBILIARIO"),
+    "Equipamiento técnico y específico:": ("REC-HERR-MANUALES", "REC-HERR-ELECTRICAS", "REC-INSTR-MEDIDA", "REC-MAQUINARIA", "REC-CONSUMIBLES",
+                                           "REC-MAQUETAS", "REC-EPI", "REC-EPC", "REC-SENALIZACION", "REC-BOTIQUIN"),
+    "Recursos tecnológicos:": ("REC-PIZARRA", "REC-PDI", "REC-ORDENADORES", "REC-TABLETS"),
+    "Software, herramientas digitales y plataformas virtuales:": ("REC-SOFT-OFIMATICA", "REC-SOFT-ESPECIFICO", "REC-EVA", "REC-CLASSROOM", "REC-TEAMS",
+                                                                 "REC-FORMS", "REC-CAD", "REC-SIMULADOR", "REC-GESTION-TALLER", "REC-REPOSITORIO",
+                                                                 "REC-EMAIL", "REC-APP-COMUNICACION"),
+    "Material didáctico y documental:": ("REC-MANUALES", "REC-NORMATIVA", "REC-FICHAS-TECNICAS", "REC-APUNTES", "REC-VIDEOTECA"),
+    "Espacios complementarios:": (),
+}
+
+
+def _agrupar_recursos(doc, data: dict):
+    """Con recursos marcados, cada uno va en su grupo; un grupo sin nada marcado se quita, en vez de poner un texto genérico."""
+    marcados = data.get("recursos_espacios") or []
+    config = data.get("config_contexto") or {}
+    if not marcados:
+        return
+    conocidos = {r for g in GRUPOS_RECURSOS.values() for r in g}
+    propios = {"Equipamiento técnico y específico:": "equipamiento_tecnico", "Recursos tecnológicos:": "recursos_tecnologicos",
+               "Software, herramientas digitales y plataformas virtuales:": "software_herramientas",
+               "Material didáctico y documental:": "material_didactico", "Espacios complementarios:": "espacios_complementarios"}
+    cab = next((e for e in doc.element.body.iterchildren() if _titulo(e, doc) == "Infraestructura y recursos educativos"), None)
+    if cab is None:
+        return
+    from docx.text.paragraph import Paragraph
+    cuerpo = [e for e in _cuerpo(cab, doc) if e.tag.endswith("}p")]
+    libres = [r for r in marcados if r not in conocidos]
+    for i, e in enumerate(cuerpo[:-1]):
+        rotulo = Paragraph(e, doc).text.strip()
+        if rotulo not in GRUPOS_RECURSOS or config.get(propios.get(rotulo, "")):
+            continue
+        nombres = resolve_recursos([r for r in marcados if r in GRUPOS_RECURSOS[rotulo]])
+        if rotulo.startswith("Software"):
+            nombres += [r for r in libres if "software" in r.lower()]
+        elif rotulo.startswith("Equipamiento"):
+            nombres += [r for r in libres if "software" not in r.lower()]
+        if nombres:
+            Paragraph(cuerpo[i + 1], doc).text = "; ".join(nombres) + "."
+        else:
+            for x in (e, cuerpo[i + 1]):
+                x.getparent().remove(x)
+
+
+def _quitar_frases_sin_acabar(doc):
+    """Frases de la plantilla que anuncian una lista que cfp no tiene: se quitan, en lugar de dejarlas a medias."""
+    pars = list(doc.paragraphs)
+    for p, sig in zip(pars, pars[1:] + [None]):
+        x = p.text.strip()
+        if re.search(r"(con las siguientes estrategias metodológicas|se derivan las siguientes implicaciones para la programación):$", x):
+            if sig is not None and not sig.text.strip():
+                sig._p.getparent().remove(sig._p)
+                p._p.getparent().remove(p._p)
+        elif x.startswith("La calificación final") and x.endswith("aplicando los siguientes criterios de calificación:"):
+            if sig is not None and not sig.text.strip():
+                sig.text = _marca("los mismos que en la primera evaluación final, del apartado 4.7 | otros")
+        elif x.startswith("En el curso  la carga"):
+            p.text = p.text.replace("En el curso  la", "En el curso, la")
+
+
 def _textos_docente(data: dict) -> list:
     """[(título del apartado, textos, modo)]. Modo «sustituye»: el texto ocupa el apartado; «antes»: se añade al principio."""
     c = data.get("config_contexto") or {}
@@ -778,6 +861,7 @@ def _textos_docente(data: dict) -> list:
         ("Infraestructura y recursos educativos", [t("infraestructura")], "antes"),
         ("Competencias profesionales y para la empleabilidad (CPE)", [t("cpe")], "sustituye"),
         ("Objetivos generales (OG)", [t("og")], "sustituye"),
+        ("Estándares de competencias profesionales (ECP)", [t("ecp")], "sustituye"),
         ("Principios metodológicos", [t("principios_metodologicos")], "sustituye"),
         ("Estrategias metodológicas", [t("estrategias_metodologicas"), con("Metodologías activas empleadas en el módulo", metodologias),
                                        t("texto_metodologia_libre"), con("Elementos transversales", t("I1_transversales")),
@@ -823,6 +907,23 @@ def _cuerpo(cab, doc):
     return r
 
 
+def _con_tablas(lineas: list) -> list:
+    """Una tabla pegada en cfp llega como líneas con tabuladores: dos o más seguidas, con las mismas columnas, vuelven a ser tabla."""
+    r, i = [], 0
+    while i < len(lineas):
+        n = lineas[i].count("\t")
+        j = i
+        while n and j < len(lineas) and lineas[j].count("\t") == n:
+            j += 1
+        if n and j - i >= 2:
+            r.append([ln.split("\t") for ln in lineas[i:j]])
+            i = j
+        else:
+            r.append(lineas[i].replace("\t", " "))
+            i += 1
+    return r
+
+
 def _escribir_textos_docente(doc, data: dict):
     import copy
     from docx.text.paragraph import Paragraph
@@ -836,9 +937,12 @@ def _escribir_textos_docente(doc, data: dict):
         if modo == "sustituye":
             for e in _cuerpo(cab, doc):
                 e.getparent().remove(e)
-        for ln in reversed(lineas):
-            p = doc.add_paragraph(ln, style="Normal")
-            cab.addnext(p._p)
+        for bloque in reversed(_con_tablas(lineas)):
+            if isinstance(bloque, str):
+                cab.addnext(doc.add_paragraph(bloque, style="Normal")._p)
+            else:
+                cab.addnext(doc.add_paragraph("", style="Normal")._p)
+                cab.addnext(tabla_de_texto(doc, bloque)._tbl)
 
     # Unidades en paralelo o transversales: son opciones para quien no las imparte en orden
     if (data.get("config_contexto") or {}).get("organizacion_secuencial", "secuencial") == "secuencial":
@@ -883,6 +987,40 @@ def _escribir_textos_docente(doc, data: dict):
                                       "w:themeFontLang", "w:clrSchemeMapping", "w:shapeDefaults", "w:decimalSymbol", "w:listSeparator")
 
 
+def _escribir_pesos(doc, data: dict, filas: list):
+    """Al final de «Ponderación…»: el peso de cada unidad en cada RA y el de cada instrumento por evaluación. PD= ya los daba; PD+, no."""
+    cabs = [e for e in doc.element.body.iterchildren() if _titulo(e, doc)]
+    cab = next((e for e in cabs if _titulo(e, doc).startswith("Ponderación de los resultados de aprendizaje")), None)
+    if cab is None:
+        return
+    ultimo = (_cuerpo(cab, doc) or [cab])[-1]
+
+    def despues(elemento):
+        nonlocal ultimo
+        ultimo.addnext(elemento)
+        ultimo = elemento
+
+    ccaa = (data.get("info_modulo") or {}).get("ccaa")
+    if any(f["pesos"] for f in filas):
+        despues(doc.add_paragraph(con_nombre_unidad("Peso de cada unidad didáctica en los resultados de aprendizaje, sobre el total del módulo:", ccaa), style="Normal")._p)
+        for f in filas:
+            if f["pesos"]:
+                despues(doc.add_paragraph(f"– UD {f['num']}. {f['titulo']}: {f['pesos']}.", style="Normal")._p)
+    info = data.get("info_modulo") or {}
+    instrumentos = [
+        {"nombre": r.get("nombre", ""), **{k: f"{str(r.get(k) or 0).replace('.', ',')}%" for k in ("pct_1t", "pct_2t", "pct_3t")}}
+        for r in data.get("instrumentos_pct_trimestre") or [] if any(r.get(k) for k in ("pct_1t", "pct_2t", "pct_3t"))
+    ]
+    if instrumentos:
+        despues(doc.add_paragraph("Peso de cada instrumento en cada evaluación y, entre paréntesis, el de cada evaluación en la nota final:", style="Normal")._p)
+        hueco = doc.add_paragraph("", style="Normal")
+        despues(hueco._p)
+        ultimo = ultimo.getprevious()
+        tabla = insertar_tabla_instrumentos(doc, hueco, instrumentos, info.get("pond_1t") or 0, info.get("pond_2t") or 0, info.get("pond_3t") or 0)
+        ultimo = tabla._tbl
+        despues(doc.add_paragraph("", style="Normal")._p)
+
+
 def _elegir_opcion_feoe(doc, data: dict):
     """La plantilla trae dos opciones de FEOE y pide borrar la que no proceda. Se elige si el docente ya lo ha dejado claro."""
     con_ra = bool(resolve_feoe_dual(data)["ra_ids_dual"])
@@ -905,6 +1043,13 @@ def _elegir_opcion_feoe(doc, data: dict):
             e.getparent().remove(e)
         e = sig
     if not con_ra:
+        # Sin resultados de aprendizaje en la empresa, no hay evaluación compartida que explicar
+        ev = next((x for x in doc.element.body.iterchildren() if (_titulo(x, doc) or "").startswith("Evaluación de la fase de formación en empresa")), None)
+        if ev is not None:
+            for x in _cuerpo(ev, doc):
+                x.getparent().remove(x)
+            ev.addnext(doc.add_paragraph("Este módulo no desarrolla resultados de aprendizaje en la FEOE, así que no hay evaluación compartida con la empresa.",
+                                         style="Normal")._p)
         cab = next((x for x in doc.element.body.iterchildren() if _titulo(x, doc) == "Resultados de aprendizaje desarrollados en la FEOE"), None)
         if cab is not None:
             for ln in reversed([x.strip() for x in explicacion.split("\n") if x.strip()]):
@@ -937,7 +1082,14 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     _rellenar_tabla_organizacion_ud(doc, context["tabla_organizacion_ud"])
     _rellenar_tabla_relacion_curricular(doc, context["tabla_relacion_curricular"])
     _reconstruir_tabla_ponderacion_ce(doc, context["tabla_ponderacion_ce"])
+    _agrupar_recursos(doc, data)
+    _quitar_frases_sin_acabar(doc)
     _escribir_textos_docente(doc, data)
+    _escribir_pesos(doc, data, context["tabla_organizacion_ud"]["filas"])
+    insertar_desarrollo_unidades(doc, [
+        {"num": f["num"], "id": f["id"], "titulo": f["titulo"], "horas": f["horas"], "evaluacion": f["temporizacion"], "ra": f["pesos"], "ud": f["ud"]}
+        for f in context["tabla_organizacion_ud"]["filas"]
+    ], data.get("df_sesiones"), (data.get("info_modulo") or {}).get("ccaa"))
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
 
     tpl.save(out_docx)

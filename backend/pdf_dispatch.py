@@ -375,7 +375,7 @@ def generar_documento(
             "ciclo": info_mod.get("titulo_fp") or info_mod.get("ciclo", "Ciclo Formativo"),
             "modulo": modulo_nombre,
             "curso_academico": curso_academico,
-            "horas_totales": info_mod.get("horas") or info_mod.get("horas_totales", 0),
+            "horas_totales": info_mod.get("horas") or info_mod.get("horas_totales") or info_mod.get("h_boa") or 0,
             "horas_semanales": horas_semanales,
             "regimen": regimen,
             "grado": grado,

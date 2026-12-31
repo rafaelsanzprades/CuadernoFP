@@ -128,7 +128,7 @@ def test_pd_plus_cubre_los_ra_en_la_tabla_de_ud():
     curso = _cargar("202526 C 1A-GM 0237-ICTVE.fpc")
     contenido, _, _ = generar_documento("programacion_jeg", modulo, curso, file_format="docx")
     t = _texto(contenido)
-    assert "Introducción a las ICT y normativa\nRA1\n22" in t
+    assert re.search(r"Introducción a las ICT y normativa\nRA1\n[^\n]*(\n[^\n]*){0,4}\n22", t)  # entre medias, criterios y bloque, si los hay
 
 
 # ── Datos que antes no llegaban a ningún documento: se comprueban en los tres (PD-, PD=, PD+) ──

@@ -403,6 +403,13 @@ def _build_context(data: dict) -> dict:
         list_uds.append(f"UD {i}. {resolve_ud_desc(ud, ud_desc_map)}")
         if contenidos_ud.get(str(ud.get("id_ud", ""))):
             list_uds.append("Contenidos: " + " ".join(contenidos_ud[str(ud.get("id_ud", ""))]))
+        # Lo escrito en la rueda de cada unidad (Currículo › Secuenciación); el detalle por sesiones va en PD+
+        intencion = str(ud.get("Intencion_Educativa") or "").strip()
+        if intencion:
+            list_uds.append(intencion if intencion.lower().startswith(("objetivos", "intención")) else "Intención educativa: " + intencion)
+        transversal = str(ud.get("Transversalidad") or "").strip()
+        if transversal:
+            list_uds.append("Formación transversal: " + transversal)
     context["list_uds"] = list_uds
 
     # ── SECCIÓN C2: CRITERIOS DE EVALUACIÓN — RA + sus CE, número variable

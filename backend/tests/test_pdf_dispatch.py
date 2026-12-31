@@ -447,3 +447,47 @@ def test_curso_academico_sin_fechas_es_el_actual():
     hoy = datetime.date.today()
     y = hoy.year if hoy.month >= 9 else hoy.year - 1
     assert f"{y}/{y + 1}" in _texto_docx(generar_documento("programacion_jeg", _modulo_como_la_web(), {}, file_format="docx")[0])
+
+
+# ── Cotejo de PD+ con la programación 3013 publicada (2026-12-31) ──
+
+def test_pd_jeg_desarrolla_cada_unidad_con_sus_sesiones():
+    m = _modulo_como_la_web()
+    m["df_ud"][0].update({"Intencion_Educativa": "Objetivos específicos: Conocer.", "Transversalidad": "TIC: P1."})
+    m["df_ce"] = [{"id_ce": "CE1a.", "id_ra": "RA1.", "peso_ce": 60}, {"id_ce": "CE1b.", "id_ra": "RA1.", "peso_ce": 40}]
+    m["df_sesiones"] = [
+        {"id_ud": "UD01", "Num_Orden": 2, "Horas": 7.5, "Tipo_Actividad": "Práctica", "RA_CE": "CE1b, CE1a, CE2f", "IE": 70, "Contenidos": "P1. Montaje."},
+        {"id_ud": "UD01", "Num_Orden": 1, "Horas": 2.5, "Tipo_Actividad": "Teoría", "RA_CE": "", "Contenidos": "T1. Cables."},
+    ]
+    contenido = generar_documento("programacion_jeg", m, {}, file_format="docx")[0]
+    assert _tabla(contenido, ["Nº", "Tipo", "Contenidos"]) == [
+        ["Nº", "Tipo", "Contenidos", "IE (%)", "Criterios de evaluación", "H."],
+        ["1", "Teoría", "T1. Cables.", "", "", "2,5"],
+        ["2", "Práctica", "P1. Montaje.", "70", "CE1 (a, b); CE2 (f)", "7,5"],
+        ["", "", "Total", "70", "", "10"]]
+    texto = _texto_docx(contenido)
+    assert "Anexo. Desarrollo de las unidades didácticas" in texto and "Objetivos específicos: Conocer." in texto and "TIC: P1." in texto
+    assert _tabla(contenido, ["N", "Título"])[1][3] == "CE1 (a, b); CE2 (f)"
+    assert ["a)", "60%"] == _tabla(contenido, ["RA1", "RA1"])[3][:2]  # la letra del criterio salía en blanco
+    assert "UD 1. Primera: RA1 4 %." in texto
+    sin = _texto_docx(generar_documento("programacion_jeg", _modulo_como_la_web(), {}, file_format="docx")[0])
+    assert "Anexo. Desarrollo" not in sin
+
+
+def test_pd_jeg_no_inventa_ni_deja_frases_a_medias():
+    m = _con_textos_del_docente()
+    m["recursos_espacios"] = ["REC-TALLER", "REC-PIZARRA"]
+    m["info_modulo"].update({"h_boa": 300, "h_sem": 9})
+    texto = _texto_docx(generar_documento("programacion_jeg", m, {}, file_format="docx")[0])
+    for x in ("estructuradas por .", "En el curso  la", "equipos de 4 personas", "biblioteca y salón de actos del centro",
+              "estrategias metodológicas:", "valorará cada actividad vinculada a un RA", "duración curricular de 0 horas"):
+        assert x not in texto, x
+    assert "300 horas" in texto and "proyecto o reto" in texto and "no hay evaluación compartida con la empresa" in texto
+
+
+def test_pd_jeg_una_tabla_pegada_vuelve_a_ser_tabla():
+    m = _modulo_como_la_web()
+    m["textos_pd_eval_pendientes"] = "Antes.\nSituación\tQué se hace\nRepite\tPlan personalizado\nDespués."
+    contenido = generar_documento("programacion_jeg", m, {}, file_format="docx")[0]
+    assert _tabla(contenido, ["Situación", "Qué se hace"]) == [["Situación", "Qué se hace"], ["Repite", "Plan personalizado"]]
+    assert _bajo(contenido, "Plan de recuperación de módulos profesionales pendientes") == ["Antes.", "Después."]
