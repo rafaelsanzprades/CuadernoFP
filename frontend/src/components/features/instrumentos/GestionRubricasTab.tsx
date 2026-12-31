@@ -1,4 +1,6 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
+import { CampoDecimal } from "@/components/ui/CampoDecimal";
 import React, { useState, useRef } from "react";
 import { BookMarked, Plus, Trash2, Pencil, X, Download, Upload, FileSpreadsheet } from "lucide-react";
 import * as XLSX from "xlsx";
@@ -264,7 +266,7 @@ export function GestionRubricasTab() {
               placeholder={t('placeholders.instrumentos.nombreRubrica', { defaultValue: 'Nombre de la rúbrica' })}
               className="w-full bg-foreground/15 border border-[var(--glass-border)] rounded px-3 py-2 text-foreground text-body focus:border-accent focus:outline-none"
             />
-            <textarea
+            <TextoLargo
               value={draft.descripcion || ""}
               onChange={(e) => updateDraftField("descripcion", e.target.value)}
               placeholder={t('placeholders.instrumentos.descripcionRubrica', { defaultValue: 'Descripción (opcional)' })}
@@ -289,10 +291,9 @@ export function GestionRubricasTab() {
                       className="flex-1 bg-foreground/15 border border-[var(--glass-border)] rounded px-2 py-1 text-foreground text-body focus:border-accent focus:outline-none"
                     />
                     <span className="text-caption text-muted shrink-0">{t('campos.instrumentos.puntuacionMaxima', { defaultValue: 'Puntuación máxima' })}</span>
-                    <input
-                      type="number" step="0.5" min="0"
+                    <CampoDecimal
                       value={crit.puntuacion_maxima}
-                      onChange={(e) => updateCriterio(cIdx, "puntuacion_maxima", Number(e.target.value) || 0)}
+                      onChange={(n) => updateCriterio(cIdx, "puntuacion_maxima", n)}
                       className="w-20 bg-foreground/15 border border-[var(--glass-border)] rounded px-2 py-1 text-foreground text-body text-center focus:border-accent focus:outline-none"
                     />
                     <button onClick={() => removeCriterio(cIdx)} className="text-danger hover:text-danger p-1 shrink-0">
@@ -310,10 +311,9 @@ export function GestionRubricasTab() {
                           placeholder={t('placeholders.instrumentos.descripcionNivel', { defaultValue: 'Descripción del nivel' })}
                           className="flex-1 bg-foreground/10 border border-[var(--glass-border)] rounded px-2 py-1 text-foreground text-caption focus:border-accent focus:outline-none"
                         />
-                        <input
-                          type="number" step="0.5"
+                        <CampoDecimal
                           value={niv.puntos}
-                          onChange={(e) => updateNivel(cIdx, nIdx, "puntos", Number(e.target.value) || 0)}
+                          onChange={(n) => updateNivel(cIdx, nIdx, "puntos", n)}
                           placeholder={t('campos.instrumentos.puntos', { defaultValue: 'Puntos' })}
                           className="w-20 bg-foreground/10 border border-[var(--glass-border)] rounded px-2 py-1 text-foreground text-caption text-center focus:border-accent focus:outline-none"
                         />

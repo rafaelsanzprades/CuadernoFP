@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { ContextoGrupoTab, DatosGrupoAutomaticos } from "@/components/features/alumnado/ContextoGrupoTab";
 import { School, User, Users, FileText, BookOpen, Sparkles } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -141,7 +142,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.entornoGeograficoLabel', {defaultValue: 'Entorno geográfico y sociocultural'})}</label>
               <BotonTextoTipo seccion="entorno" seleccionados={rasgos_entorno} valor={config_contexto.entorno_geografico || ""} onTexto={(texto) => handleContextoChange("entorno_geografico", texto)} />
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto.entorno_geografico || ""}
               onChange={e => handleContextoChange("entorno_geografico", e.target.value)}
               placeholder={t('placeholders.contexto.entornoGeografico', {defaultValue: 'Ej: El IES Andalán se sitúa en el barrio X de Zaragoza...'})}
@@ -160,7 +161,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.entornoSocioeconomicoLabel', {defaultValue: 'Entorno socioeconómico y productivo'})}</label>
               <BotonTextoTipo seccion="socioeconomico" seleccionados={rasgos_socioeconomico} valor={config_contexto.entorno_socioeconomico || ""} onTexto={(texto) => handleContextoChange("entorno_socioeconomico", texto)} />
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto.entorno_socioeconomico || ""}
               onChange={e => handleContextoChange("entorno_socioeconomico", e.target.value)}
               placeholder={t('placeholders.contexto.entornoSocioeconomico', {defaultValue: 'Ej: El tejido empresarial de la zona destaca por...'})}
@@ -179,7 +180,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.contextoEscolarLabel', {defaultValue: 'Contexto escolar'})}</label>
               <BotonTextoTipo seccion="escolar" seleccionados={rasgos_escolar} valor={config_contexto.contexto_escolar || ""} onTexto={(texto) => handleContextoChange("contexto_escolar", texto)} />
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto.contexto_escolar || ""}
               onChange={e => handleContextoChange("contexto_escolar", e.target.value)}
               placeholder={t('placeholders.contexto.contextoEscolar', {defaultValue: 'Ej: Centro de referencia en Formación Profesional...'})}
@@ -198,7 +199,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
               <label className="text-body font-semibold text-foreground block">{t('campos.contexto.infraestructuraLabel', {defaultValue: 'Infraestructura y recursos educativos'})}</label>
               <BotonTextoTipo seccion="infraestructura" seleccionados={rasgos_infraestructura} valor={config_contexto.infraestructura || ""} onTexto={(texto) => handleContextoChange("infraestructura", texto)} />
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto.infraestructura || ""}
               onChange={e => handleContextoChange("infraestructura", e.target.value)}
               placeholder={t('placeholders.contexto.infraestructura', {defaultValue: 'Ej: Aula-taller informatizada con 30 puestos...'})}
@@ -264,7 +265,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.elencoSituaciones', {defaultValue: 'Elenco de situaciones'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto.elenco_situaciones || ""}
               onChange={e => handleContextoChange("elenco_situaciones", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
@@ -272,7 +273,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.circunstanciasOcultas', {defaultValue: 'Circunstancias ocultas'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto.circunstancias_ocultas || ""}
               onChange={e => handleContextoChange("circunstancias_ocultas", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
@@ -317,7 +318,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
         <div className="space-y-4">
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.introduccion', {defaultValue: 'Introducción'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto.texto_introduccion || ""}
               onChange={e => handleContextoChange("texto_introduccion", e.target.value)}
               placeholder={t('placeholders.contexto.textoIntroduccion', {defaultValue: 'Párrafo introductorio del documento. Si se deja vacío, se genera uno automáticamente con el nombre del módulo, ciclo, régimen y duración.'})}
@@ -326,7 +327,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.marcoNormativo', {defaultValue: 'Marco normativo'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto.marco_normativo || ""}
               onChange={e => handleContextoChange("marco_normativo", e.target.value)}
               placeholder={t('placeholders.contexto.marcoNormativo', {defaultValue: 'Normas que se citan en la introducción. Si se deja vacío: en Aragón, su marco; en el resto, las normas estatales y un hueco para las de tu comunidad.'})}
@@ -335,7 +336,7 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.udsModulo', {defaultValue: 'Unidades del módulo'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto.texto_uds_modulo || ""}
               onChange={e => handleContextoChange("texto_uds_modulo", e.target.value)}
               placeholder={t('placeholders.contexto.textoUdsModulo', {defaultValue: 'Descripción de cómo se organizan las unidades. Si se deja vacío, se genera automáticamente a partir de df_ud.'})}

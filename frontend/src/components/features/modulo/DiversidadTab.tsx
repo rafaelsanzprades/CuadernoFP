@@ -1,4 +1,6 @@
 "use client";
+import { siguienteId } from "@/utils/siguienteId";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { Users, Plus, Trash2, ShieldAlert, Puzzle } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { Button } from "@/components/ui/Button";
@@ -26,7 +28,7 @@ export function DiversidadTab() {
 
   const addDuaRow = () => {
     const newDf = [...df_dua];
-    const newId = `DUA${(newDf.length + 1).toString().padStart(2, '0')}`;
+    const newId = siguienteId("DUA", newDf, "ID");
     newDf.push({ ID: newId, Alumnado_Aula: "", Barrera: "", Medida_Metodologica: "", Medida_Acceso: "", Medida_Evaluacion: "" });
     updateDataFrame("df_dua", newDf);
   };
@@ -103,7 +105,7 @@ export function DiversidadTab() {
         <div className="space-y-4">
           <div>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.f1AtencionDiversidadDesc', {defaultValue: 'Estrategias para adaptar la enseñanza a las características del alumnado.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["F1_diversidad"] || ""}
               onChange={e => handleChange("F1_diversidad", e.target.value)}
               placeholder={t('placeholders.modulo.medidasInclusion', {defaultValue: 'Medidas de inclusión y atención a las diferencias individuales...'})}
@@ -172,7 +174,7 @@ export function DiversidadTab() {
 
           <div>
             <label className="text-body font-semibold text-foreground mb-2 block">{t('campos.modulo.anotacionesInclusionTitulo', {defaultValue: 'Anotaciones libres sobre inclusión'})}</label>
-            <textarea
+            <TextoLargo
               value={moduleData?.texto_inclusion_libre || ""}
               onChange={e => updateModuleData("texto_inclusion_libre", e.target.value)}
               placeholder={t('placeholders.modulo.medidasDiversidadExtra', {defaultValue: 'Añade aquí medidas específicas, adaptaciones de acceso al aula o justificaciones normativas extra...'})}

@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { ChevronDown, ChevronUp, HelpCircle, Users } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useAppStore } from "@/store/useAppStore";
@@ -83,7 +84,7 @@ export function useFichaProfesional(studentId: string) {
   const renderTextarea = (field: string, label: string, placeholder = "") => (
     <div className="flex flex-col gap-1.5">
       <label className="text-caption font-medium text-muted tracking-wider">{label}</label>
-      <textarea
+      <TextoLargo
         value={studentData[field] || ""}
         onChange={(e) => updateField(field, e.target.value)}
         placeholder={placeholder}

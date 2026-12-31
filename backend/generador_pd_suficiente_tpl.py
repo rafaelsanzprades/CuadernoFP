@@ -345,6 +345,10 @@ def _build_context(data: dict) -> dict:
     regimen_dual = regimen_dual_texto(data.get("dual_regimen"))
     if regimen_dual:
         texto_feoe = f"Este módulo se imparte en formación profesional dual {regimen_dual}. " + texto_feoe
+    organizacion_feoe = (data.get("textos_pd_feoe_organizacion") or "").strip()
+    if organizacion_feoe:
+        # Si no hay ningún RA en la empresa, lo que ha escrito el docente ya lo explica mejor que la frase automática
+        texto_feoe = texto_feoe + " " + organizacion_feoe if resolve_feoe_dual(data)["dualizado"] else organizacion_feoe
     context["texto_feoe"] = texto_feoe
 
     # ── SECCIÓN C: SECUENCIACIÓN — Tabla RA×UD (construida con python-docx
@@ -385,6 +389,9 @@ def _build_context(data: dict) -> dict:
     cpe_txt = (config.get("cpe") or "").strip()
     list_og_ud.append("Competencias profesionales y para la empleabilidad a las que contribuye el módulo: " + (
         cpe_txt or con_nombre_unidad("[[ Indica aquí las competencias profesionales y para la empleabilidad asociadas a las unidades didácticas. ]]", (data.get("info_modulo") or {}).get("ccaa"))))
+    og_txt = (config.get("og") or "").strip()
+    if og_txt:
+        list_og_ud.append("Objetivos generales a los que contribuye el módulo: " + og_txt)
     context["list_og_ud"] = list_og_ud
 
     # ── SECCIÓN C1: CONTENIDOS — reutiliza el mismo bucle dinámico
@@ -495,6 +502,13 @@ def _build_context(data: dict) -> dict:
     texto_metodologia_libre = data.get("texto_metodologia_libre", "")
     if texto_metodologia_libre:
         list_d.append(texto_metodologia_libre)
+    # La coordinación docente es metodología; antes salía dentro del plan de contingencia (N)
+    coordinacion = (data.get("textos_pd_metodologia_labor_coordinada") or "").strip()
+    if coordinacion:
+        list_d.append("Coordinación con otros módulos: " + coordinacion)
+    transversales = (config.get("I1_transversales") or "").strip()
+    if transversales:
+        list_d.append("Elementos transversales: " + transversales)
     context["list_d"] = list_d
 
     # ── SECCIÓN E: EVALUACIÓN INICIAL ───────────────────────────────────
@@ -533,15 +547,21 @@ def _build_context(data: dict) -> dict:
         if alumno or barrera or medida:
             partes = [p for p in [alumno, barrera, medida] if p]
             list_e1.append("DUA — " + " · ".join(partes) + ".")
+    for clave in ("elenco_situaciones", "circunstancias_ocultas"):  # Contexto > Alumnado
+        if (config.get(clave) or "").strip():
+            list_e1.append(config[clave].strip())
     context["list_e1"] = list_e1
 
     # ── SECCIÓN F: PROCEDIMIENTOS E INSTRUMENTOS DE EVALUACIÓN ──────────
     texto_eval_info = data.get("textos_pd_eval_informacion", "")
-    texto_f = texto_eval_info or (
+    texto_f = ("Información al alumnado y a las familias: " + texto_eval_info if texto_eval_info else "") or (
         "Los procedimientos e instrumentos de evaluación se ajustan a los objetivos y "
         "competencias del módulo, garantizando una evaluación formativa y final que facilite "
         "el seguimiento y la mejora del proceso educativo."
     )
+    publicidad = (data.get("textos_pd_publicidad") or "").strip()
+    if publicidad:
+        texto_f += "\nPublicidad de la programación: " + publicidad
     lineas_act = lineas_actividades_evaluacion(data.get("df_act"))
     if lineas_act:
         # un salto de línea por trimestre dentro del mismo párrafo (docxtpl convierte el salto de línea en <w:br/>)
@@ -688,9 +708,7 @@ def _build_context(data: dict) -> dict:
     # (textos_pd_metodologia_labor_coordinada) + los 3 escenarios reales
     # (profesor/alumnado/interrupción general) + checklist de medidas +
     # registro de escenarios (df_contingencia), aplanado en list_n ─────
-    list_n = [
-        data.get("textos_pd_metodologia_labor_coordinada") or DEFAULT_TEXTO_COORDINACION
-    ]
+    list_n = [] if coordinacion else [DEFAULT_TEXTO_COORDINACION]
     medidas_contingencia = data.get("medidas_contingencia") or []
     if medidas_contingencia:
         nombres = [CONTINGENCIA_LABELS.get(m, m) for m in medidas_contingencia]

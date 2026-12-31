@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { CheckCircle2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { Card } from "@/components/ui/Card";
@@ -64,7 +65,7 @@ export function PropuestasTab() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-body font-medium mb-1">{t('campos.modulo.puntosFuertesLabel', {defaultValue: 'Puntos fuertes (lo que ha funcionado bien)'})}</label>
-                  <textarea
+                  <TextoLargo
                     value={eqavet[`puntos_fuertes_${cat.key}`] || ""}
                     onChange={(e) => handleTextChange(`puntos_fuertes_${cat.key}`, e.target.value)}
                     className="w-full h-24 rounded-lg bg-[var(--glass-bg)] border border-[var(--glass-border)] p-3 text-body focus:outline-none focus:border-success resize-none transition-colors"
@@ -73,7 +74,7 @@ export function PropuestasTab() {
                 </div>
                 <div>
                   <label className="block text-body font-medium mb-1">{t('campos.modulo.areasMejoraLabel', {defaultValue: 'Áreas de mejora y acciones para el próximo curso'})}</label>
-                  <textarea
+                  <TextoLargo
                     value={eqavet[`areas_mejora_${cat.key}`] || ""}
                     onChange={(e) => handleTextChange(`areas_mejora_${cat.key}`, e.target.value)}
                     className="w-full h-24 rounded-lg bg-[var(--glass-bg)] border border-[var(--glass-border)] p-3 text-body focus:outline-none focus:border-success resize-none transition-colors"

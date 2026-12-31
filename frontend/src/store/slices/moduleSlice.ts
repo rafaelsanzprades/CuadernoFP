@@ -1,3 +1,4 @@
+import { volcarTextosPendientes } from '@/utils/textosPendientes';
 import { StateCreator } from 'zustand';
 import { AppState, ModuleData, CursoData } from '@/types';
 import { writeFile } from '@/services/fileBackend';
@@ -79,6 +80,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   }),
 
   saveModuleData: async () => {
+    volcarTextosPendientes();
     const { activeModuleId, moduleData, pdFileSource, setSyncStatus } = get();
     if (!activeModuleId || !moduleData) return false;
 
@@ -135,6 +137,7 @@ export const createModuleSlice: StateCreator<AppState, [], [], ModuleSlice> = (s
   },
 
   saveCursoData: async () => {
+    volcarTextosPendientes();
     const { activeCursoId, cursoData, cursoFileSource, setSyncStatus } = get();
     if (!activeCursoId || !cursoData) return false;
 

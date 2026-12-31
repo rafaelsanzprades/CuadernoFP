@@ -1,3 +1,4 @@
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React, { useState } from "react";
 import { X, Save, FileText, Download } from "lucide-react";
 import { Card } from "@/components/ui/Card";
@@ -96,7 +97,7 @@ export function TaskConfigModal({ task, onClose, onSave }: TaskConfigModalProps)
                   {t('campos.secuenciacion.scenarioBriefingLabel', {defaultValue: 'Scenario / briefing (contexto profesional)'})}
                 </label>
                 <p className="text-caption text-muted">{t('campos.secuenciacion.scenarioBriefingDesc', {defaultValue: 'Situación laboral creíble, encargo específico (ej. un correo de un cliente, una incidencia técnica).'})}</p>
-                <textarea 
+                <TextoLargo 
                   value={formData.Briefing}
                   onChange={(e) => handleChange("Briefing", e.target.value)}
                   className="w-full min-h-[160px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -109,7 +110,7 @@ export function TaskConfigModal({ task, onClose, onSave }: TaskConfigModalProps)
                   {t('campos.secuenciacion.formatoEntregaPlazosLabel', {defaultValue: 'Formato de entrega y plazos'})}
                 </label>
                 <p className="text-caption text-muted">{t('campos.secuenciacion.formatoEntregaPlazosDesc', {defaultValue: 'Cómo, cuándo y dónde debe entregarse la tarea.'})}</p>
-                <textarea 
+                <TextoLargo 
                   value={formData.Entrega}
                   onChange={(e) => handleChange("Entrega", e.target.value)}
                   className="w-full min-h-[80px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -125,7 +126,7 @@ export function TaskConfigModal({ task, onClose, onSave }: TaskConfigModalProps)
                   {t('campos.secuenciacion.desarrolloTareaPasosLabel', {defaultValue: 'Desarrollo de la tarea (pasos)'})}
                 </label>
                 <p className="text-caption text-muted">{t('campos.secuenciacion.desarrolloTareaPasosDesc', {defaultValue: 'Instrucciones secuenciadas que el alumnado debe seguir.'})}</p>
-                <textarea 
+                <TextoLargo 
                   value={formData.Pasos}
                   onChange={(e) => handleChange("Pasos", e.target.value)}
                   className="w-full min-h-[160px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -138,7 +139,7 @@ export function TaskConfigModal({ task, onClose, onSave }: TaskConfigModalProps)
                   {t('campos.secuenciacion.evidenciasAGenerarLabel', {defaultValue: 'Evidencias a generar'})}
                 </label>
                 <p className="text-caption text-muted">{t('campos.secuenciacion.evidenciasAGenerarDesc', {defaultValue: 'Qué productos tangibles o demostraciones se van a evaluar.'})}</p>
-                <textarea 
+                <TextoLargo 
                   value={formData.Evidencias}
                   onChange={(e) => handleChange("Evidencias", e.target.value)}
                   className="w-full min-h-[80px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"

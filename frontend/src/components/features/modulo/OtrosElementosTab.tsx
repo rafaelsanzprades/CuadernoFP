@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { Layers, Leaf, Cpu, Smartphone } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
@@ -173,7 +174,7 @@ export function OtrosElementosTab() {
                 );
               })}
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto["I1_transversales"] || ""}
               onChange={e => handleChange("I1_transversales", e.target.value)}
               placeholder={t('placeholders.modulo.elementosTransversales', {defaultValue: 'Detalla cómo se integrarán los elementos transversales obligatorios...'})}
@@ -239,7 +240,7 @@ export function OtrosElementosTab() {
                 );
               })}
             </div>
-            <textarea
+            <TextoLargo
               value={config_contexto["digcomp_texto"] || ""}
               onChange={e => handleChange("digcomp_texto", e.target.value)}
               placeholder={t('placeholders.modulo.competenciasDigitales', {defaultValue: 'Detalla cómo se desarrollarán las competencias digitales seleccionadas en este módulo...'})}
@@ -260,7 +261,7 @@ export function OtrosElementosTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.ecpTitulo', {defaultValue: 'Estándares de competencia profesional (ECP)'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.ecpDesc', {defaultValue: 'Asociados al módulo profesional según el Real Decreto del título.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["ecp"] || ""}
               onChange={e => handleChange("ecp", e.target.value)}
               placeholder={t('placeholders.modulo.ecpEjemplo', {defaultValue: 'Ej: UC0001_3: Gestionar...'})}
@@ -269,7 +270,7 @@ export function OtrosElementosTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.cpeTitulo', {defaultValue: 'Competencias profesionales y para la empleabilidad (CPE)'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto["cpe"] || ""}
               onChange={e => handleChange("cpe", e.target.value)}
               placeholder={t('placeholders.modulo.competenciasEspecificas', {defaultValue: 'Competencias específicas y transversales...'})}
@@ -278,7 +279,7 @@ export function OtrosElementosTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.ogTitulo', {defaultValue: 'Objetivos generales (OG)'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto["og"] || ""}
               onChange={e => handleChange("og", e.target.value)}
               placeholder={t('placeholders.modulo.objetivosGenerales', {defaultValue: 'Objetivos generales del título aplicables al módulo...'})}

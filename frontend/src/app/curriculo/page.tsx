@@ -1,7 +1,9 @@
 "use client";
+import { siguienteId } from "@/utils/siguienteId";
 import { TabSync } from "@/components/ui/TabSync";
 import { Award, Link2, BookOpen, Calculator, Check, ClipboardList, GraduationCap, Puzzle, Target, Settings , Info, FolderOpen, Grid, Wand2, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CampoDecimal } from "@/components/ui/CampoDecimal";
 import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
 import { useAppStore } from "@/store/useAppStore";
@@ -47,6 +49,21 @@ export default function MatricesPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [selectedCells, setSelectedCells] = useState<Set<string>>(new Set());
   const [selectionValue, setSelectionValue] = useState<string>("");
+
+  // «Aplicar a n celdas»: el valor va a la misma clave que lee la tabla (el id del RA)
+  const aplicarACeldas = () => {
+    const val = Math.min(100, Math.max(0, parseFloat(selectionValue.replace(",", ".")) || 0));
+    const newUd = (moduleData?.df_ud || []).map((ud: any) => {
+      const cambios: Record<string, number> = {};
+      selectedCells.forEach((cellId) => {
+        if (cellId.startsWith(`${ud.id_ud}-`)) cambios[cellId.slice(String(ud.id_ud).length + 1)] = val;
+      });
+      return Object.keys(cambios).length ? { ...ud, ...cambios } : ud;
+    });
+    updateDataFrame("df_ud", newUd);
+    setSelectedCells(new Set());
+    setSelectionValue("");
+  };
 
   useEffect(() => {
     const handleMouseUp = () => setIsDragging(false);
@@ -247,7 +264,7 @@ export default function MatricesPage() {
 
   const handleAddTarea = () => {
     const newTareas = [...df_tareas];
-    const newId = `TC${(newTareas.length + 1).toString().padStart(2, '0')}`;
+    const newId = siguienteId("TC", newTareas, "ID");
     newTareas.push({
       ID: newId,
       Nombre_Tarea: "",
@@ -454,7 +471,7 @@ export default function MatricesPage() {
                       variant="ghost"
                       onClick={() => {
                         const newRa = [...df_ra];
-                        const newId = `RA${(newRa.length + 1).toString().padStart(2, '0')}`;
+                        const newId = siguienteId("RA", newRa, "id_ra");
                         newRa.push({ id_ra: newId, peso_ra: 0, is_dual: false, desc_ra: "" });
                         updateDataFrame("df_ra", newRa);
                       }}
@@ -805,7 +822,7 @@ export default function MatricesPage() {
                         <tr className="border-b border-[var(--glass-border)] text-body text-muted">
                           <th className="py-2 pr-0 sticky left-0 bg-background z-10 min-w-[44px] max-w-[44px]">UD</th>
                           <th className="py-2 px-0 sticky left-[44px] bg-background z-10 min-w-[80px] max-w-[80px] text-center">{t('tablas.curriculo.horas', {defaultValue: 'Horas'})}</th>
-                          <th className="py-2 pl-1 sticky left-[124px] bg-background z-10 min-w-[800px] w-[800px]">{t('tablas.curriculo.unidadDidacticaTrabajo', {defaultValue: 'Unidad'})}</th>
+                          <th className="py-2 px-1 md:sticky md:left-[124px] bg-background z-10 min-w-[320px] w-[420px]">{t('tablas.curriculo.unidadDidacticaTrabajo', {defaultValue: 'Unidad'})}</th>
                           {df_ra.map((ra: any, i: number) => (
                             <th key={ra.id_ra || i} className="p-3 text-center min-w-[80px]">
                               <div className="text-caption">{ra.id_ra}</div>
@@ -827,19 +844,19 @@ export default function MatricesPage() {
                                 value={ud.horas_ud || 0}
                                 onChange={(e) => {
                                   const newUd = [...df_ud];
-                                  newUd[idx].horas_ud = parseFloat(e.target.value) || 0;
+                                  newUd[idx] = { ...newUd[idx], horas_ud: Math.max(0, parseFloat(e.target.value) || 0) };
                                   updateDataFrame("df_ud", newUd);
                                 }}
                                 className="w-16 text-center bg-foreground/15 border border-[var(--glass-border)] rounded px-0 py-1 text-foreground text-body focus:border-info focus:outline-none"
                               />
                             </td>
-                            <td className="py-2 pl-1 sticky left-[124px] bg-background group-hover:bg-[#111827] min-w-[800px] w-[800px]">
+                            <td className="py-2 px-1 md:sticky md:left-[124px] bg-background group-hover:bg-[#111827] min-w-[320px] w-[420px]">
                               <input
                                 type="text"
                                 value={ud.desc_ud || ""}
                                 onChange={(e) => {
                                   const newUd = [...df_ud];
-                                  newUd[idx].desc_ud = e.target.value;
+                                  newUd[idx] = { ...newUd[idx], desc_ud: e.target.value };
                                   updateDataFrame("df_ud", newUd);
                                 }}
                                 className="w-full bg-foreground/15 border border-[var(--glass-border)] rounded px-3 py-1 text-foreground text-body focus:border-info focus:outline-none"
@@ -864,14 +881,15 @@ export default function MatricesPage() {
                                     }
                                   }}
                                 >
-                                  <input
-                                    type="number"
-                                    value={ud[ra.id_ra] || ""}
-                                    onChange={(e) => {
+                                  <CampoDecimal
+                                    max={100}
+                                    vacioSiCero
+                                    aria-label={`${ud.id_ud} ${ra.id_ra}`}
+                                    value={Number(ud[ra.id_ra]) || 0}
+                                    onChange={(n) => {
                                       const newUd = [...df_ud];
-                                      // Celda de matriz UD×RA: clave dinámica por id de RA, no un
-                                      // campo fijo del esquema -- ver ra_mappings en UnidadDidacticaSchema.
-                                      (newUd[idx] as unknown as Record<string, number>)[ra.id_ra] = parseFloat(e.target.value) || 0;
+                                      // Celda de la matriz UD×RA: la clave es el id del RA, no un campo fijo del esquema.
+                                      newUd[idx] = { ...newUd[idx], [ra.id_ra]: n };
                                       updateDataFrame("df_ud", newUd);
                                     }}
                                     onFocus={() => {
@@ -919,6 +937,21 @@ export default function MatricesPage() {
                           </tr>
                         ))}
                       </tbody>
+                      {df_ud.length > 0 && (
+                        <tfoot>
+                          <tr className="text-body font-semibold">
+                            <td className="py-2 sticky left-0 bg-background" />
+                            <td className="py-2 sticky left-[44px] bg-background text-center">{df_ud.reduce((s: number, ud: any) => s + (Number(ud.horas_ud) || 0), 0)}</td>
+                            <td className="py-2 px-1 md:sticky md:left-[124px] bg-background text-muted">{t('tablas.curriculo.sumaPorRa', {defaultValue: 'Suma (la de cada RA debe dar su %)'})}</td>
+                            {df_ra.map((ra: any, i: number) => {
+                              const suma = Math.round(df_ud.reduce((s: number, ud: any) => s + (Number(ud[ra.id_ra]) || 0), 0) * 100) / 100;
+                              const cuadra = suma === (Number(ra.peso_ra) || 0);
+                              return <td key={ra.id_ra || i} className={`p-3 text-center ${cuadra ? 'text-success' : 'text-warning'}`}>{String(suma).replace('.', ',')}</td>;
+                            })}
+                            <td colSpan={3} />
+                          </tr>
+                        </tfoot>
+                      )}
                     </table>
                   </div>
                   <div className="mt-4 flex justify-between items-center text-body">
@@ -927,7 +960,7 @@ export default function MatricesPage() {
                         variant="ghost"
                         onClick={() => {
                           const newUd = [...df_ud];
-                          const newId = `UD${(newUd.length + 1).toString().padStart(2, '0')}`;
+                          const newId = siguienteId("UD", newUd, "id_ud");
                           newUd.push({ id_ud: newId, horas_ud: 0, desc_ud: "" });
                           updateDataFrame("df_ud", newUd);
                         }}
@@ -950,37 +983,13 @@ export default function MatricesPage() {
                         autoFocus
                         onKeyDown={e => {
                           if (e.key === 'Enter') {
-                            const val = parseFloat(selectionValue) || 0;
-                            const newUd = [...df_ud];
-                            selectedCells.forEach(cellId => {
-                              const [udId, raId] = cellId.split('-');
-                              const udToUpdate = newUd.find(u => u.id_ud === udId);
-                              if (udToUpdate) {
-                                if (!udToUpdate.ra_mappings) udToUpdate.ra_mappings = {};
-                                udToUpdate.ra_mappings[raId] = val;
-                              }
-                            });
-                            updateDataFrame("df_ud", newUd);
-                            setSelectedCells(new Set());
-                            setSelectionValue("");
+                            aplicarACeldas();
                           }
                         }}
                       />
                       <Button
                         onClick={() => {
-                          const val = parseFloat(selectionValue) || 0;
-                          const newUd = [...df_ud];
-                          selectedCells.forEach(cellId => {
-                            const [udId, raId] = cellId.split('-');
-                            const udToUpdate = newUd.find(u => u.id_ud === udId);
-                            if (udToUpdate) {
-                              if (!udToUpdate.ra_mappings) udToUpdate.ra_mappings = {};
-                              udToUpdate.ra_mappings[raId] = val;
-                            }
-                          });
-                          updateDataFrame("df_ud", newUd);
-                          setSelectedCells(new Set());
-                          setSelectionValue("");
+                          aplicarACeldas();
                         }}
                         className="px-6"
                       >

@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { Rocket } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
@@ -30,7 +31,7 @@ export function InnovacionTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.registroInnovacionLabel', {defaultValue: 'Registro de innovación'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.registroInnovacionDesc', {defaultValue: 'Proyectos de emprendimiento, metodologías activas y proyectos de equidad/DUA.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["registro_innovacion"] || ""}
               onChange={e => handleChange("registro_innovacion", e.target.value)}
               placeholder={t('placeholders.modulo.proyectosInnovacion', {defaultValue: 'Describe los proyectos de innovación del módulo...'})}
@@ -41,7 +42,7 @@ export function InnovacionTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.ipeIntermodularLabel', {defaultValue: 'IPE y proyecto intermodular continuo'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.ipeIntermodularDesc', {defaultValue: 'Vinculación con el Itinerario Personal para la Empleabilidad o participación en el Proyecto Intermodular (D 91/2024).'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["ipe_intermodular"] || ""}
               onChange={e => handleChange("ipe_intermodular", e.target.value)}
               placeholder={t('placeholders.modulo.proyectosIntermodulares', {defaultValue: 'Detalla la participación en proyectos intermodulares...'})}
@@ -58,7 +59,7 @@ export function InnovacionTab() {
               </p>
             )}
             <p className="text-caption text-muted mb-2">{t('campos.modulo.proyectoDefensaDesc', {defaultValue: 'Cómo se evalúa y se defiende el proyecto en tu centro: quién forma el tribunal o el equipo docente, la rúbrica y el calendario de entregas. Es un apunte para tu programación; para ver lo que fija tu norma, elige un perfil de comunidad en Módulo › Datos.'})}</p>
-            <textarea
+            <TextoLargo
               id="proyecto-defensa"
               value={config_contexto["proyecto_defensa"] || ""}
               onChange={e => handleChange("proyecto_defensa", e.target.value)}
@@ -70,7 +71,7 @@ export function InnovacionTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.medidasBilingueLabel', {defaultValue: 'Medidas complementarias en proyectos o bilingües (apartado L, modelo simplificado, pd=)'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.medidasBilingueDesc', {defaultValue: 'En su caso, medidas para el tratamiento del módulo dentro de proyectos o itinerarios bilingües. Si se deja vacío, se indica que no aplica.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["texto_medidas_bilingue"] || ""}
               onChange={e => handleChange("texto_medidas_bilingue", e.target.value)}
               placeholder={t('placeholders.modulo.medidasBilingue', {defaultValue: 'Ej: Glosario técnico bilingüe, materiales adaptados, evaluación bilingüe...'})}

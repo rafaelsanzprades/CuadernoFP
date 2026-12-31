@@ -1,4 +1,5 @@
 "use client";
+import { siguienteId } from "@/utils/siguienteId";
 import { TabSync } from "@/components/ui/TabSync";
 import { BarChart, Check, ClipboardCheck, FileEdit, FolderOpen, Scale, Wrench, CheckSquare, Square, X, BookMarked } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -17,6 +18,7 @@ import { SectionIndex } from "@/components/ui/SectionIndex";
 import { AccordionBlock } from "@/components/ui/AccordionBlock";
 import Link from "next/link";
 import { Settings2 } from "lucide-react";
+import { CampoDecimal } from "@/components/ui/CampoDecimal";
 import { InstrumentoConfigModal } from "@/components/features/instrumentos/InstrumentoConfigModal";
 import { JegModeloTab } from "@/components/features/instrumentos/JegModeloTab";
 import { GestionRubricasTab } from "@/components/features/instrumentos/GestionRubricasTab";
@@ -287,17 +289,17 @@ export default function InstrumentosPage() {
 
   const handleUpdateAct = (globalIdx: number, field: string, value: any) => {
     const newAct = [...df_act];
-    newAct[globalIdx][field] = value;
+    newAct[globalIdx] = { ...newAct[globalIdx], [field]: value };
     updateDataFrame("df_act", newAct);
   };
 
   const handleAddAct = (tri: string) => {
     const newAct = [...df_act];
-    const newId = `ACT${(newAct.length + 1).toString().padStart(2, '0')}`;
+    const newId = siguienteId("ACT", newAct, "id_act");
     const newEntry: any = {
       id_act: newId,
       tri_act: tri,
-      Tipo: "Teoria",
+      Tipo: instrumentosPct[0]?.nombre || "Exámenes teóricos", // el mismo que enseña el desplegable
       desc_act: "",
       ce_vinc: "",
       peso_act: 0,
@@ -343,11 +345,11 @@ export default function InstrumentosPage() {
             <table className="w-full text-left text-body border-collapse whitespace-nowrap">
               <thead>
                 <tr className="text-muted border-b border-[var(--glass-border)] bg-background">
-                  <th className="p-2 sticky left-0 z-10 border-r border-[var(--glass-border)] bg-background">{t('tablas.instrumentos.cod', {defaultValue: 'Cód.'})}</th>
-                  <th className="p-2 sticky left-[60px] z-10 border-r border-[var(--glass-border)] bg-background">{t('common.tipo', {defaultValue: 'Tipo'})}</th>
-                  <th className="p-2 sticky left-[160px] z-10 border-r border-[var(--glass-border)] bg-background w-64">{t('tablas.instrumentos.instrumentoActividad', {defaultValue: 'Instrumento y actividad'})}</th>
-                  <th className="p-2 sticky left-[416px] z-10 border-r border-[var(--glass-border)] bg-background w-24">{t('tablas.instrumentos.pctPond', {defaultValue: '% Pond.'})}</th>
-                  <th className="p-2 sticky left-[486px] z-10 border-r border-[var(--glass-border)] bg-background"><span className="inline-flex"><Check className="w-[1.2em] h-[1.2em] mr-1" /></span></th>
+                  <th className="p-2 sticky left-0 z-10 min-w-[72px] w-[72px] border-r border-[var(--glass-border)] bg-background">{t('tablas.instrumentos.cod', {defaultValue: 'Cód.'})}</th>
+                  <th className="p-2 min-w-[210px] border-r border-[var(--glass-border)] bg-background">{t('common.tipo', {defaultValue: 'Tipo'})}</th>
+                  <th className="p-2 md:sticky md:left-[72px] z-10 min-w-[260px] border-r border-[var(--glass-border)] bg-background">{t('tablas.instrumentos.instrumentoActividad', {defaultValue: 'Instrumento y actividad'})}</th>
+                  <th className="p-2 border-r border-[var(--glass-border)] bg-background">{t('tablas.instrumentos.pctPond', {defaultValue: '% Pond.'})}</th>
+                  <th className="p-2 border-r border-[var(--glass-border)] bg-background"><span className="inline-flex"><Check className="w-[1.2em] h-[1.2em] mr-1" /></span></th>
                   {lista_ce_ids.map((ce: string) => (
                     <th key={ce} className="p-2 text-center text-caption font-mono border-r border-[var(--glass-border)] text-info">
                       {ce}
@@ -362,8 +364,8 @@ export default function InstrumentosPage() {
                   const globalIdx = df_act.findIndex((gAct: any) => gAct === act);
                   return (
                     <tr key={globalIdx} className="border-b border-white/5 hover:bg-foreground/5">
-                      <td className="p-2 font-mono sticky left-0 z-10 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">{act.id_act}</td>
-                      <td className="p-2 sticky left-[60px] z-10 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
+                      <td className="p-2 font-mono sticky left-0 z-10 min-w-[72px] w-[72px] border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">{act.id_act}</td>
+                      <td className="p-2 min-w-[210px] border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
                         <select 
                           value={normalizeTipo(act.Tipo)}
                           onChange={(e) => handleUpdateAct(globalIdx, "Tipo", e.target.value)}
@@ -372,10 +374,13 @@ export default function InstrumentosPage() {
                           {instrumentosPct.map((instr: any) => (
                             <option key={instr.id} value={instr.nombre}>{instr.nombre}</option>
                           ))}
-                          <option value="Recuperaciones">{t('checks.instrumentos.tipoRecuperaciones', {defaultValue: 'Recuperaciones'})}</option>
+                          {!instrumentosPct.some((i: any) => i.nombre === normalizeTipo(act.Tipo)) && normalizeTipo(act.Tipo) !== "Recuperaciones" && (
+                            <option value={normalizeTipo(act.Tipo)}>{normalizeTipo(act.Tipo)}</option>
+                          )}
+                          {!instrumentosPct.some((i: any) => i.nombre === "Recuperaciones") && <option value="Recuperaciones">{t('checks.instrumentos.tipoRecuperaciones', {defaultValue: 'Recuperaciones'})}</option>}
                         </select>
                       </td>
-                      <td className="p-2 sticky left-[160px] z-10 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
+                      <td className="p-2 md:sticky md:left-[72px] z-10 min-w-[260px] border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
                         <input 
                           type="text"
                           value={act.desc_act || ""}
@@ -383,18 +388,18 @@ export default function InstrumentosPage() {
                           className="w-full min-w-[200px] bg-foreground/15 border border-[var(--glass-border)] rounded px-2 py-1 text-foreground focus:border-info focus:outline-none"
                         />
                       </td>
-                      <td className="p-2 sticky left-[416px] z-10 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
+                      <td className="p-2 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
                         <div className="relative">
-                          <input
-                            type="number"
+                          <CampoDecimal
+                            max={100}
                             value={act.peso_act || 0}
-                            onChange={(e) => handleUpdateAct(globalIdx, "peso_act", Number(e.target.value) || 0)}
+                            onChange={(n) => handleUpdateAct(globalIdx, "peso_act", n)}
                             className="w-16 bg-foreground/15 border border-[var(--glass-border)] rounded pl-2 pr-4 py-1 text-foreground focus:border-info focus:outline-none"
                           />
                           <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-muted text-caption pointer-events-none">%</span>
                         </div>
                       </td>
-                      <td className="p-2 text-center sticky left-[486px] z-10 border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
+                      <td className="p-2 text-center border-r border-[var(--glass-border)] bg-background group-hover:bg-[#111827]">
                         <input 
                           type="checkbox"
                           checked={act.is_active !== false}
@@ -705,7 +710,7 @@ export default function InstrumentosPage() {
                     const sourceAct = df_act.find((a: any) => a.id_act === recoverySourceId);
                     if (!sourceAct) return;
                     const newAct = [...df_act];
-                    const newId = `ACT${(newAct.length + 1).toString().padStart(2, '0')}`;
+                    const newId = siguienteId("ACT", newAct, "id_act");
                     const newEntry = {
                       ...sourceAct,
                       id_act: newId,

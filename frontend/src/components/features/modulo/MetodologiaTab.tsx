@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { Target } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
@@ -80,7 +81,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.principiosMetodologicosTitulo', {defaultValue: 'Principios metodológicos'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.principiosMetodologicosDesc', {defaultValue: 'Principios pedagógicos generales que guiarán el módulo.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["principios_metodologicos"] || ""}
               onChange={e => handleChange("principios_metodologicos", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaPrincipios', {defaultValue: 'Ej: Aprendizaje significativo, funcionalidad de los aprendizajes...'})}
@@ -90,7 +91,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.estrategiasMetodologicasTitulo', {defaultValue: 'Estrategias metodológicas'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.estrategiasMetodologicasDesc', {defaultValue: 'Estrategias y actividades de enseñanza-aprendizaje a emplear en el aula y taller.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["estrategias_metodologicas"] || config_contexto["D2_actividades_ea"] || ""}
               onChange={e => handleChange("estrategias_metodologicas", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaTipo', {defaultValue: 'Relación de metodologías tipo como teoría, taller, prácticas simuladas...'})}
@@ -99,7 +100,7 @@ export function MetodologiaTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.estrategiasMetodologicasEspaciosTitulo', {defaultValue: 'Estrategias metodológicas. Espacios'})} <span className="text-caption font-normal text-muted">{t('campos.modulo.campoHistoricoFusionAviso', {defaultValue: '(campo histórico, próximo a fusionarse con el de arriba)'})}</span></label>
-            <textarea
+            <TextoLargo
               value={config_contexto.metodologia || ""}
               onChange={e => handleChange("metodologia", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-body text-foreground focus:border-info focus:outline-none"
@@ -107,7 +108,7 @@ export function MetodologiaTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.metodologiaGeneralTitulo', {defaultValue: 'Metodología general (ej. ABR / ABP)'})} <span className="text-caption font-normal text-muted">{t('campos.modulo.campoHistoricoAviso', {defaultValue: '(campo histórico)'})}</span></label>
-            <textarea
+            <TextoLargo
               value={config_aula.Metodología || ""}
               onChange={e => handleAulaChange("Metodología", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-body text-foreground focus:border-info focus:outline-none"
@@ -117,7 +118,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.anotacionesMetodologiaTitulo', {defaultValue: 'Anotaciones libres de metodología'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.anotacionesMetodologiaDesc', {defaultValue: 'Párrafo personalizado que se añadirá al final del apartado de metodologías generadas automáticamente.'})}</p>
-            <textarea
+            <TextoLargo
               value={moduleData?.texto_metodologia_libre || ""}
               onChange={e => updateModuleData("texto_metodologia_libre", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaEspecificidad', {defaultValue: 'Escribe aquí cualquier especificidad sobre tu forma de impartir clases que no esté cubierta en la selección anterior...'})}
@@ -128,7 +129,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.planDesdoblesTitulo', {defaultValue: 'Plan de aplicación de los desdobles'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.planDesdoblesDesc', {defaultValue: 'Justificación y organización si el módulo tiene desdobles.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["plan_desdobles"] || config_contexto["D3_agrupamientos"] || ""}
               onChange={e => handleChange("plan_desdobles", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaOrganizacionGrupo', {defaultValue: 'Organización del grupo, desdobles por prevención de riesgos o ratios...'})}
@@ -138,7 +139,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.aprendizajeColaborativoTitulo', {defaultValue: 'Aprendizaje colaborativo basado en proyectos y/o retos (ABP/ABR)'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.aprendizajeColaborativoDesc', {defaultValue: 'Descripción de la aplicación de metodologías activas.'})}</p>
-            <textarea
+            <TextoLargo
               value={config_contexto["aprendizaje_colaborativo"] || ""}
               onChange={e => handleChange("aprendizaje_colaborativo", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaAplicada', {defaultValue: 'Se aplicará la metodología basada en retos para...'})}
@@ -148,7 +149,7 @@ export function MetodologiaTab() {
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.coordinacionModulosTitulo', {defaultValue: 'Coordinación con otros módulos y su profesorado'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.coordinacionModulosDesc', {defaultValue: 'Cómo se coordina este módulo con otros módulos/profesorado del ciclo (reuniones de equipo docente, dependencias entre módulos, sustitución de tareas en caso de ausencia, etc.).'})}</p>
-            <textarea
+            <TextoLargo
               value={moduleData?.textos_pd_metodologia_labor_coordinada || ""}
               onChange={e => updateModuleData("textos_pd_metodologia_labor_coordinada", e.target.value)}
               placeholder={t('placeholders.modulo.metodologiaCoordinacion', {defaultValue: 'Escribe aquí sobre coordinación con otros módulos y su profesorado...'})}

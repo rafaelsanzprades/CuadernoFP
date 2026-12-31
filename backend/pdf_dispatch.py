@@ -315,7 +315,10 @@ def generar_documento(
                 y2 = str(int(y1) + 1)
                 curso_academico = f"{y1}/{y2}"
             else:
-                curso_academico = "2025/2026"
+                import datetime
+                hoy = datetime.date.today()
+                y1 = hoy.year if hoy.month >= 9 else hoy.year - 1  # sin fechas de curso: el curso en marcha
+                curso_academico = f"{y1}/{y1 + 1}"
 
         # curriculo_data (texto oficial de RA/CE) casi nunca viaja en el .fpc
         # local — se resuelve aquí contra el catálogo BOA/BOE por código de

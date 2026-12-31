@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { TabSync } from "@/components/ui/TabSync";
 import { useTranslation } from "react-i18next";
@@ -450,7 +451,7 @@ export default function SeguimientoPage() {
                                     </div>
                                     <div className="flex items-start gap-3">
                                       <span className="text-subheading mt-2 opacity-50 select-none"><span className="inline-flex"><FileEdit className="w-[1.2em] h-[1.2em] mr-1" /></span></span>
-                                      <textarea
+                                      <TextoLargo
                                         value={ledgerEntry.seguimiento}
                                         onChange={(e) => handleLedgerChange(dateStr, 'seguimiento', e.target.value)}
                                         placeholder={t('placeholders.seguimiento.escribeSeguimientoClase', {defaultValue: 'Escribe aquí el seguimiento de la clase, incidencias o progreso real...'})}

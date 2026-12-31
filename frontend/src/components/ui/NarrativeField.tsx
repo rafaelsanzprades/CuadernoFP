@@ -1,3 +1,4 @@
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React from 'react';
 import { useAppStore } from '@/store/useAppStore';
 import type { ModuleData } from '@/types';
@@ -14,7 +15,7 @@ export function NarrativeField({ id, title, description }: NarrativeFieldProps) 
   const { moduleData, updateModuleData } = useAppStore();
   const value = moduleData?.[id] || '';
 
-  const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+  const handleChange = (e: { target: { value: string } }) => {
     updateModuleData(id, e.target.value);
   };
 
@@ -24,7 +25,7 @@ export function NarrativeField({ id, title, description }: NarrativeFieldProps) 
         <h3 id={`narrativa-${id}`} className="text-body font-semibold text-foreground">{title}</h3>
         <p className="text-caption text-muted mt-0.5">{description}</p>
       </div>
-      <textarea
+      <TextoLargo
         aria-labelledby={`narrativa-${id}`}
         value={value as string}
         onChange={handleChange}

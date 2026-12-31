@@ -1,4 +1,5 @@
 "use client";
+import { siguienteId } from "@/utils/siguienteId";
 import { useAppStore } from "@/store/useAppStore";
 import { Card } from "@/components/ui/Card";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -16,7 +17,7 @@ export function ActividadesComplementariasTab() {
 
   const addRowAce = () => {
     const newDf = [...df_ace];
-    const newId = `ACE${(newDf.length + 1).toString().padStart(2, '0')}`;
+    const newId = siguienteId("ACE", newDf, "ID");
     newDf.push({ ID: newId, Tipo: "Complementaria", RA_Vinculados: "", Actividad: "", Trimestre: "1T", Entidad: "", Evaluacion: "" });
     updateDataFrame("df_ace", newDf);
   };

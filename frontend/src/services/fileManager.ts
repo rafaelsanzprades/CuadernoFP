@@ -1,3 +1,5 @@
+import { repartoIgualitario } from '@/utils/calificaciones';
+import { volcarTextosPendientes } from '@/utils/textosPendientes';
 import { useAppStore } from "@/store/useAppStore";
 import { ModuleData, CursoData, FileSource, DirRef, FileRef } from "@/types";
 import { addOrUpdateRecentModule } from "@/services/recentModules";
@@ -195,8 +197,8 @@ export const fileManager = {
             df_ce = [];
             apiRas.forEach((r: any) => {
               if (r.ce && r.ce.length > 0) {
-                const weight = Math.floor(100 / r.ce.length);
-                r.ce.forEach((c: any) => {
+                const pesos = repartoIgualitario(r.ce.length); // suman 100 (con 9 criterios, 99 si se reparte en enteros iguales)
+                r.ce.forEach((c: any, i: number) => {
                   df_ce.push({
                     id_ce: c.id,
                     CE: c.id,
@@ -204,8 +206,8 @@ export const fileManager = {
                     RA: r.id,
                     desc_ce: c.descripcion,
                     Descripción: c.descripcion,
-                    peso_ce: weight,
-                    "Peso (%)": weight,
+                    peso_ce: pesos[i],
+                    "Peso (%)": pesos[i],
                     is_dual: false,
                     UD: "",
                   });
@@ -596,6 +598,7 @@ export const fileManager = {
 
   /** Save programación: overwrite original file if available, always sync Drive */
   async saveProgramacion(): Promise<boolean> {
+    volcarTextosPendientes();
     const store = useAppStore.getState();
     const { activeModuleId, moduleData, pdFileSource } = store;
     if (!activeModuleId || !moduleData) return false;
@@ -625,12 +628,15 @@ export const fileManager = {
     }
 
     // 3. Update version
-    store.setModuleData({ ...moduleData, __version__: (moduleData.__version__ || 0) + 1 });
+    // Lo que haya ahora, no lo de antes de escribir: si se siguió editando mientras guardaba, no se pierde
+    const ahora = useAppStore.getState().moduleData || moduleData;
+    store.setModuleData({ ...ahora, __version__: (ahora.__version__ || 0) + 1 });
     return true;
   },
 
   /** Save curso: overwrite original file if available, always sync Drive */
   async saveCurso(): Promise<boolean> {
+    volcarTextosPendientes();
     const store = useAppStore.getState();
     const { activeCursoId, cursoData, cursoFileSource } = store;
     if (!activeCursoId || !cursoData) return false;
@@ -660,7 +666,8 @@ export const fileManager = {
     }
 
     // 3. Update version
-    store.setCursoData({ ...cursoData, __version__: (cursoData.__version__ || 0) + 1 });
+    const ahora = useAppStore.getState().cursoData || cursoData;
+    store.setCursoData({ ...ahora, __version__: (ahora.__version__ || 0) + 1 });
     return true;
   },
 
@@ -798,7 +805,7 @@ export const fileManager = {
                   // Automatically assign equal weight without decimals if weight is 0 or undefined
                   const peso = ce.peso_ce || ce["Peso (%)"];
                   if (!peso) {
-                    const weight = Math.floor(100 / apiRa.ce.length);
+                    const weight = repartoIgualitario(apiRa.ce.length)[Math.max(0, apiRa.ce.indexOf(apiCe))];
                     ce.peso_ce = weight;
                     ce["Peso (%)"] = weight;
                   }
@@ -808,13 +815,13 @@ export const fileManager = {
               parsed.df_ce = [];
               apiRas.forEach((r: any) => {
                 if (r.ce && r.ce.length > 0) {
-                  const weight = Math.floor(100 / r.ce.length);
-                  r.ce.forEach((c: any) => {
+                  const pesos = repartoIgualitario(r.ce.length); // suman 100 (con 9 criterios, 99 si se reparte en enteros iguales)
+                  r.ce.forEach((c: any, i: number) => {
                     parsed.df_ce.push({
                       id_ce: c.id, CE: c.id,
                       id_ra: r.id, RA: r.id,
                       desc_ce: c.descripcion, Descripción: c.descripcion,
-                      peso_ce: weight, "Peso (%)": weight,
+                      peso_ce: pesos[i], "Peso (%)": pesos[i],
                       is_dual: false, UD: ""
                     });
                   });

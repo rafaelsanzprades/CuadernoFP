@@ -43,6 +43,15 @@ function nombrarCeldas(raiz: ParentNode) {
 }
 
 export function EtiquetasAuto() {
+  // La rueda del ratón cambiaba el número de la casilla activa al desplazar la página: ahora solo desplaza
+  useEffect(() => {
+    const alGirar = () => {
+      const a = document.activeElement;
+      if (a instanceof HTMLInputElement && a.type === "number") a.blur();
+    };
+    window.addEventListener("wheel", alGirar, { passive: true });
+    return () => window.removeEventListener("wheel", alGirar);
+  }, []);
   useEffect(() => {
     let pendiente = 0;
     const lanzar = () => {

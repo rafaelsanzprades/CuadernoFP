@@ -83,7 +83,26 @@ export async function pickSaveFile(suggestedName: string, filter: FilterSpec): P
 }
 
 /** Escribe el contenido en la ref (sobrescribe si ya existe). */
-export async function writeFile(ref: FileRef, content: string): Promise<void> {
+// Las escrituras van de una en una: si el autoguardado y el botón «Guardar» coincidían, la segunda podía fallar.
+let colaEscrituras: Promise<unknown> = Promise.resolve();
+
+export function writeFile(ref: FileRef, content: string): Promise<void> {
+  const escribir = async () => {
+    try {
+      await escribirArchivo(ref, content);
+    } catch (e) {
+      // Un antivirus o la sincronización de la carpeta (Drive) pueden tener el archivo ocupado un momento: se reintenta una vez
+      if (e instanceof DOMException && ["NotAllowedError", "SecurityError", "NotFoundError"].includes(e.name)) throw e;
+      await new Promise((r) => setTimeout(r, 1200));
+      await escribirArchivo(ref, content);
+    }
+  };
+  const turno = colaEscrituras.then(escribir, escribir);
+  colaEscrituras = turno.catch(() => {});
+  return turno;
+}
+
+async function escribirArchivo(ref: FileRef, content: string): Promise<void> {
   if (ref.kind === "path") {
     const { writeTextFile } = await import("@tauri-apps/plugin-fs");
     await writeTextFile(ref.path, content);

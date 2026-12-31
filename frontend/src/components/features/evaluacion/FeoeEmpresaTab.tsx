@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React from "react";
 import { Building2, CheckCircle2, XCircle, HelpCircle, Sparkles, ThumbsUp, GraduationCap, FileDown } from "lucide-react";
 import toast from "react-hot-toast";
@@ -436,7 +437,7 @@ export function FeoeEmpresaAlumno({ studentId }: { studentId: string }) {
         {raConDesignados.map((ra: any) => (
           <label key={ra.id_ra} className="text-caption text-muted font-bold block">
             {t('campos.feoe.planActividades', {defaultValue: 'Actividades previstas en la empresa — {{ra}}', ra: ra.id_ra})}
-            <textarea
+            <TextoLargo
               rows={2}
               value={plan.actividades?.[ra.id_ra] ?? ""}
               onChange={(e) => updateCursoData("df_feoe", conPlan(df_feoe, studentId, {}, { id_ra: ra.id_ra, texto: e.target.value }))}
@@ -459,7 +460,7 @@ export function FeoeEmpresaAlumno({ studentId }: { studentId: string }) {
           {t('campos.feoe.informeCualitativo', {defaultValue: 'Valoración cualitativa del tutor de empresa'})}
         </label>
         <p className="text-caption text-muted mb-2">{t('campos.feoe.informeCualitativoDesc', {defaultValue: 'Adaptación a la empresa, iniciativa, trabajo en equipo, comunicación… Es el informe cualitativo que acompaña a la valoración de los RA.'})}</p>
-        <textarea
+        <TextoLargo
           id={`informe-tutor-${studentId}`}
           value={filaAlumno.informe || ""}
           onChange={(e) => updateCursoData("df_feoe", conInforme(df_feoe, studentId, e.target.value))}

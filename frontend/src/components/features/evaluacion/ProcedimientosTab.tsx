@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React from "react";
 import { MotionWrapper } from "@/components/ui/MotionWrapper";
 import { NarrativeField } from "@/components/ui/NarrativeField";
@@ -63,7 +64,7 @@ export function ProcedimientosTab({ bloques }: { bloques?: string[] } = {}) {
               );
             })}
           </div>
-          <textarea
+          <TextoLargo
             value={config_contexto.texto_modelo_recuperacion || ""}
             onChange={e => handleChange("texto_modelo_recuperacion", e.target.value)}
             placeholder={t('placeholders.evaluacion.textoModeloRecuperacion', {defaultValue: 'Describe cómo aplicas estas recuperaciones: qué cubren, cómo se pondera cada una...'})}
@@ -112,7 +113,7 @@ export function ProcedimientosTab({ bloques }: { bloques?: string[] } = {}) {
         </SectionHeading>
         <div className="glass-card p-6 border-t-4 border-t-teal-500">
           <p className="text-caption text-muted mb-3">{t('campos.evaluacion.criteriosCalificacionDesc', {defaultValue: 'Si se deja vacío, se genera automáticamente. Criterios de calificación y redondeo del módulo.'})}</p>
-          <textarea
+          <TextoLargo
             value={config_contexto.texto_criterios_calificacion || ""}
             onChange={e => handleChange("texto_criterios_calificacion", e.target.value)}
             placeholder={t('placeholders.evaluacion.textoCriteriosCalificacion', {defaultValue: 'Criterios de calificación y redondeo del módulo.'})}
@@ -129,7 +130,7 @@ export function ProcedimientosTab({ bloques }: { bloques?: string[] } = {}) {
         </SectionHeading>
         <div className="glass-card p-6 border-t-4 border-t-cyan-500">
           <p className="text-caption text-muted mb-3">{t('campos.evaluacion.evaluacionInicialDesc', {defaultValue: 'Instrumento diagnóstico, contenidos evaluados y consecuencias de sus resultados en la programación. Si se deja vacío, se genera un texto genérico.'})}</p>
-          <textarea
+          <TextoLargo
             value={config_contexto.texto_evaluacion_inicial || ""}
             onChange={e => handleChange("texto_evaluacion_inicial", e.target.value)}
             placeholder={t('placeholders.evaluacion.textoEvaluacionInicial', {defaultValue: 'Ej: Se realiza un cuestionario inicial sobre conocimientos previos del módulo...'})}

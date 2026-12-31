@@ -180,7 +180,7 @@ export default function ArchivosPage() {
     }
     const ok = await fileManager.saveProgramacion();
     if (ok) toast.success(t('toasts.archivos.programacionGuardada', {defaultValue: "Programación guardada correctamente."}));
-    else toast.error(t('toasts.archivos.errorGuardarProgramacion', {defaultValue: "Error al guardar la programación."}));
+    else toast.error(t('toasts.archivos.errorGuardarProgramacion', {defaultValue: "Error al guardar la programación."}) + ' ' + t('toasts.archivos.errorGuardarMotivo', {defaultValue: 'Puede que el archivo esté abierto en otro programa o que el navegador ya no tenga permiso. Vuelve a intentarlo o usa «Guardar como».'}));
   };
 
   const handleSaveCurso = async () => {
@@ -194,7 +194,7 @@ export default function ArchivosPage() {
     }
     const ok = await fileManager.saveCurso();
     if (ok) toast.success(t('toasts.archivos.cursoGuardado', {defaultValue: "Curso guardado correctamente."}));
-    else toast.error(t('toasts.archivos.errorGuardarCurso', {defaultValue: "Error al guardar el curso."}));
+    else toast.error(t('toasts.archivos.errorGuardarCurso', {defaultValue: "Error al guardar el curso."}) + ' ' + t('toasts.archivos.errorGuardarMotivo', {defaultValue: 'Puede que el archivo esté abierto en otro programa o que el navegador ya no tenga permiso. Vuelve a intentarlo o usa «Guardar como».'}));
   };
 
   // ── SAVE AS ─────────────────────────────────────────────

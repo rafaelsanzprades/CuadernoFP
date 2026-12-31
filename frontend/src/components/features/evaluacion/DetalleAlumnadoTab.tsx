@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React, { useState } from "react";
 import { BarChart, Target, ClipboardList, FileDown, BookMarked, Building2 } from "lucide-react";
 import { PanelPorAlumno, SeccionAcordeon } from "@/components/features/alumnado/PanelPorAlumno";
@@ -541,7 +542,7 @@ export function DetalleAlumnadoTab() {
                             })()}
                             <div className="mb-4">
                               <label htmlFor={`plan-recup-${al_id}`} className="text-caption text-muted tracking-wider mb-1.5 block font-bold">{t('campos.evaluacion.recuperacionPendienteLabel', {defaultValue: 'Programa de recuperación (módulo pendiente de un curso anterior)'})}</label>
-                              <textarea
+                              <TextoLargo
                                 id={`plan-recup-${al_id}`}
                                 rows={3}
                                 value={evRow.Plan_Recuperacion ?? ""}

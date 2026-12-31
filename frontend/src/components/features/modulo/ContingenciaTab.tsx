@@ -1,4 +1,6 @@
 "use client";
+import { siguienteId } from "@/utils/siguienteId";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import { ShieldAlert, ListChecks } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import type { ModuleData } from "@/types";
@@ -31,7 +33,7 @@ export function ContingenciaTab() {
 
   const addRow = (dataFrame: any[], dfName: keyof ModuleData, prefix: string, template: any) => {
     const newDf = [...dataFrame];
-    const newId = `${prefix}${(newDf.length + 1).toString().padStart(2, '0')}`;
+    const newId = siguienteId(prefix, newDf, "ID");
     newDf.push({ ID: newId, ...template });
     updateDataFrame(dfName, newDf);
   };
@@ -81,7 +83,7 @@ export function ContingenciaTab() {
 
           <div>
             <label className="text-body font-semibold text-foreground mb-2 block">{t('campos.modulo.anotacionesLibresContingencia', {defaultValue: 'Anotaciones libres de contingencia'})}</label>
-            <textarea
+            <TextoLargo
               value={moduleData?.texto_contingencia_libre || ""}
               onChange={e => updateModuleData("texto_contingencia_libre", e.target.value)}
               placeholder={t('placeholders.modulo.protocolosContingencia', {defaultValue: 'Añade aquí protocolos específicos o aclaraciones sobre el uso de recursos para docencia a distancia...'})}
@@ -154,7 +156,7 @@ export function ContingenciaTab() {
         <div className="space-y-4">
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.contingenciaProfesorLabel', {defaultValue: 'Ausencia prolongada del profesorado titular'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto["contingencia_profesor"] || ""}
               onChange={e => handleChange("contingencia_profesor", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-body text-foreground focus:border-info focus:outline-none"
@@ -162,7 +164,7 @@ export function ContingenciaTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.contingenciaAlumnadoLabel', {defaultValue: 'Ausencia prolongada del alumnado por causas justificadas'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto["contingencia_alumnado"] || ""}
               onChange={e => handleChange("contingencia_alumnado", e.target.value)}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-body text-foreground focus:border-info focus:outline-none"
@@ -170,7 +172,7 @@ export function ContingenciaTab() {
           </div>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.contingenciaGeneralLabel', {defaultValue: 'Interrupción generalizada de las clases'})}</label>
-            <textarea
+            <TextoLargo
               value={config_contexto["contingencia_general"] || config_contexto["J3_contingencia"] || ""}
               onChange={e => handleChange("contingencia_general", e.target.value)}
               placeholder={t('placeholders.modulo.plataformasOnline', {defaultValue: 'Plataformas online, recursos a distancia...'})}

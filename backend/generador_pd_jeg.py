@@ -211,7 +211,7 @@ def _build_context(data: dict) -> dict:
         # La plantilla titula esta sección "Contexto escolar" -> config_contexto.contexto_escolar
         "textos_pd_contexto_academico": config.get("contexto_escolar", ""),
         # Sin campo de origen real (no hay ninguna pestaña que recoja "marco normativo"); queda vacío a propósito.
-        "textos_pd_procedimientos_normativos": data.get("textos_pd_procedimientos_normativos", ""),
+        "textos_pd_procedimientos_normativos": data.get("textos_pd_procedimientos_normativos") or config.get("marco_normativo") or "",
         # La plantilla solo tiene un placeholder para todo "Plan de contingencia" -> combina profesorado +
         # alumnado + interrupción generalizada desde config_contexto (ContingenciaTab,
         # /metodologias?tab=contingencia), mismo motivo que arriba.
@@ -734,6 +734,183 @@ def _reconstruir_tabla_ponderacion_ce(doc, ra_list: list):
     old._tbl.getparent().remove(old._tbl)
 
 
+# ── Lo que ha escrito el docente, en su apartado ────────────────────────────
+# La plantilla (de Javier Edo, CC BY-NC-SA) trae en muchos apartados listas de opciones «[[ … ]]» para elegir a mano, y no tenía
+# sitio para los textos de Metodologías, Procedimientos y Contingencia: se perdían. Aquí cada texto va bajo su título y quita las
+# opciones de ese apartado. Si el docente no ha escrito nada, el apartado se queda como lo trae la plantilla.
+
+MODELO_RECUPERACION_LABELS = {
+    "R1": "recuperación tras la 1ª evaluación", "R2": "recuperación tras la 2ª evaluación",
+    "R3": "recuperación tras la 3ª evaluación", "RF": "recuperación final, tras impartir todas las unidades",
+    "EvFE": "segunda evaluación final",
+}
+
+
+def _textos_docente(data: dict) -> list:
+    """[(título del apartado, textos, modo)]. Modo «sustituye»: el texto ocupa el apartado; «antes»: se añade al principio."""
+    c = data.get("config_contexto") or {}
+    t = lambda k: str(data.get(k) or c.get(k) or "").strip()  # noqa: E731
+    con = lambda rotulo, texto: f"{rotulo}: {texto}" if texto else ""  # noqa: E731
+    nombres = lambda claves, etiquetas: ", ".join(etiquetas.get(x, x) for x in claves or [])  # noqa: E731
+
+    recursos = resolve_recursos(data.get("recursos_espacios") or [])
+    metodologias = nombres(data.get("metodologias_seleccionadas"), METODOLOGIAS_LABELS)
+    medidas = nombres(data.get("medidas_inclusion"), INCLUSION_LABELS)
+    modelo = nombres(c.get("modelo_recuperacion"), MODELO_RECUPERACION_LABELS)
+    complementarias = []
+    for r in data.get("df_ace") or []:
+        if isinstance(r, dict) and (r.get("Actividad") or "").strip():
+            partes = [f"{r.get('Tipo') or 'Complementaria'}: {r['Actividad'].strip()}"]
+            partes += [f"{rot}: {r[k]}" for k, rot in (("RA_Vinculados", "RA vinculados"), ("Trimestre", "trimestre"),
+                                                      ("Entidad", "entidad"), ("Evaluacion", "incidencia en la evaluación")) if r.get(k)]
+            complementarias.append("; ".join(partes) + ".")
+    escenarios = [
+        "; ".join(x for x in (con("Situación", str(r.get("Organizacion") or "").strip().rstrip(".")),
+                              con("actividades", str(r.get("Actividades") or "").strip().rstrip(".")),
+                              con("seguimiento", str(r.get("Seguimiento") or "").strip().rstrip("."))) if x) + "."
+        for r in data.get("df_contingencia") or [] if isinstance(r, dict) and (r.get("Organizacion") or r.get("Actividades"))
+        and "alumnado" not in str(r.get("Escenario", "")).lower()
+    ]
+    inclusion = [t("F1_diversidad"), t("textos_pd_inclusion"), t("texto_inclusion_libre"), t("elenco_situaciones"), t("circunstancias_ocultas")]
+    return [
+        ("Introducción", [t("texto_introduccion")], "antes"),
+        ("Características del alumnado", [t("textos_pd_caracteristicas_alumnado")], "sustituye"),
+        ("Infraestructura y recursos educativos", [t("infraestructura")], "antes"),
+        ("Competencias profesionales y para la empleabilidad (CPE)", [t("cpe")], "sustituye"),
+        ("Objetivos generales (OG)", [t("og")], "sustituye"),
+        ("Principios metodológicos", [t("principios_metodologicos")], "sustituye"),
+        ("Estrategias metodológicas", [t("estrategias_metodologicas"), con("Metodologías activas empleadas en el módulo", metodologias),
+                                       t("texto_metodologia_libre"), con("Elementos transversales", t("I1_transversales")),
+                                       con("Coordinación con otros módulos", t("textos_pd_metodologia_labor_coordinada")),
+                                       con("Proyectos o itinerarios bilingües", t("texto_medidas_bilingue"))], "sustituye"),
+        ("Materiales y recursos didácticos", (["En el desarrollo del módulo se utilizarán los siguientes recursos:"] + [f"– {r}" for r in recursos]
+                                              + ([con("Bibliografía", t("textos_pd_bibliografia"))])) if recursos else [], "sustituye"),
+        ("Plan de aplicación de los desdobles", [t("plan_desdobles")], "sustituye"),
+        ("Aprendizaje colaborativo basado en proyectos y/o retos", [t("aprendizaje_colaborativo")], "antes"),
+        ("Evaluación inicial", [t("texto_evaluacion_inicial")], "sustituye"),
+        ("Información al alumnado o, en su caso, a las familias del procedimiento de evaluación y calificación",
+         [t("textos_pd_eval_informacion")], "sustituye"),
+        ("Pérdida del derecho a la evaluación continua", [t("textos_pd_eval_perdida_continua")], "sustituye"),
+        ("Procedimiento de recuperación", [t("textos_pd_eval_recuperacion"), con("Modelo de recuperación", modelo) if t("texto_modelo_recuperacion") or t("textos_pd_eval_recuperacion") else "",
+                                           t("texto_modelo_recuperacion")], "sustituye"),
+        ("Plan de recuperación de módulos profesionales pendientes", [t("textos_pd_eval_pendientes")], "sustituye"),
+        ("Medidas de respuesta educativa para la inclusión", ([con("Medidas de inclusión aplicadas", medidas)] + inclusion) if any(inclusion) else [], "sustituye"),
+        # La ficha de la plantilla solo tiene sitio para dos actividades: si hay más, van todas en lista
+        ("Actividades complementarias y extraescolares", complementarias if len(complementarias) > 2 else [], "sustituye"),
+        ("Plan de contingencia", [t("texto_contingencia_libre")], "antes"),
+        ("Ausencia prolongada del profesorado titular", [t("textos_pd_contingencia_profesor") or t("contingencia_profesor")] + escenarios, "sustituye"),
+        ("Ausencia prolongada del alumnado por causas justificadas", [t("textos_pd_contingencia_alumnado") or t("contingencia_alumnado")], "sustituye"),
+        ("Interrupción generalizada", [t("contingencia_general")], "sustituye"),
+    ]
+
+
+def _titulo(e, doc):
+    """Texto del título si el elemento es un encabezado; si no, None."""
+    from docx.text.paragraph import Paragraph
+    if not e.tag.endswith("}p"):
+        return None
+    p = Paragraph(e, doc)
+    return p.text.strip() if p.style is not None and p.style.name.startswith("Heading") else None
+
+
+def _cuerpo(cab, doc):
+    """Elementos entre un encabezado y el siguiente, sin tocar los saltos de sección."""
+    r, e = [], cab.getnext()
+    while e is not None and _titulo(e, doc) is None and e.tag.endswith(("}p", "}tbl")):
+        if not e.xpath("./w:pPr/w:sectPr"):
+            r.append(e)
+        e = e.getnext()
+    return r
+
+
+def _escribir_textos_docente(doc, data: dict):
+    import copy
+    from docx.text.paragraph import Paragraph
+    cabs = [(e, _titulo(e, doc)) for e in doc.element.body.iterchildren()]
+    cabs = [(e, x) for e, x in cabs if x]
+    for titulo, textos, modo in _textos_docente(data):
+        lineas = [ln.strip() for x in textos if x for ln in str(x).split("\n") if ln.strip()]
+        cab = next((e for e, x in cabs if x == titulo or (titulo == "Interrupción generalizada" and x.startswith(titulo))), None)
+        if not lineas or cab is None:
+            continue
+        if modo == "sustituye":
+            for e in _cuerpo(cab, doc):
+                e.getparent().remove(e)
+        for ln in reversed(lineas):
+            p = doc.add_paragraph(ln, style="Normal")
+            cab.addnext(p._p)
+
+    # Unidades en paralelo o transversales: son opciones para quien no las imparte en orden
+    if (data.get("config_contexto") or {}).get("organizacion_secuencial", "secuencial") == "secuencial":
+        for p in list(doc.paragraphs):
+            if re.match(r"\[\[ Las? unidad(es)? .*(se desarrollan? )", p.text):
+                p._p.getparent().remove(p._p)
+
+    # Instrumentos marcados en Instrumentos > Evaluación, en lugar de la lista de ejemplo
+    marcados = [INSTRUMENTOS_LABELS.get(i, i) for i in data.get("instrumentos_seleccionados") or []]
+    cab = next((e for e, x in cabs if x == "Actividades, técnicas e instrumentos"), None)
+    if marcados and cab is not None:
+        cuerpo = _cuerpo(cab, doc)
+        k = next((i for i, e in enumerate(cuerpo) if "los siguientes instrumentos:" in "".join(e.itertext())), None)
+        if k is not None:
+            modelo = next((e for e in cuerpo[k + 1:] if "[[" not in "".join(e.itertext())), None)
+            for x in reversed(marcados):
+                if modelo is None:
+                    nuevo = doc.add_paragraph(f"– {x}", style="Normal")._p
+                else:
+                    nuevo = copy.deepcopy(modelo)
+                    p = Paragraph(nuevo, doc)
+                    p.text = f"{x}."
+                cuerpo[k].addnext(nuevo)
+            for e in cuerpo[k + 1:]:
+                e.getparent().remove(e)
+
+    _elegir_opcion_feoe(doc, data)
+
+    # Un párrafo justificado con saltos de línea dentro sale con las palabras separadas: esos van a la izquierda
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    for p in doc.paragraphs:
+        if p._p.xpath("./w:r/w:br[not(@w:type)]"):
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    # El índice viene hecho en la plantilla: que Word lo rehaga al abrir, con los apartados y páginas de verdad
+    ajustes = doc.settings.element
+    if not ajustes.xpath("./w:updateFields"):
+        campo = OxmlElement("w:updateFields")
+        campo.set(qn("w:val"), "true")
+        ajustes.insert_element_before(campo, "w:hdrShapeDefaults", "w:footnotePr", "w:endnotePr", "w:compat", "w:docVars", "w:rsids", "m:mathPr",
+                                      "w:themeFontLang", "w:clrSchemeMapping", "w:shapeDefaults", "w:decimalSymbol", "w:listSeparator")
+
+
+def _elegir_opcion_feoe(doc, data: dict):
+    """La plantilla trae dos opciones de FEOE y pide borrar la que no proceda. Se elige si el docente ya lo ha dejado claro."""
+    con_ra = bool(resolve_feoe_dual(data)["ra_ids_dual"])
+    explicacion = str(data.get("textos_pd_feoe_organizacion") or "").strip()
+    if not con_ra and not explicacion:
+        return
+    cabs = [e for e in doc.element.body.iterchildren() if _titulo(e, doc)]
+    inicios = [e for e in cabs if _titulo(e, doc) == "Modalidad de la FEOE"]
+    padre = next((e for e in cabs if (_titulo(e, doc) or "").startswith("Formación en empresa u organismo equiparado")), None)
+    if len(inicios) != 2 or padre is None:
+        return
+    for e in _cuerpo(padre, doc):  # «Este texto es explicativo y debe eliminarse»
+        e.getparent().remove(e)
+    fin = next((e for e in cabs[cabs.index(inicios[1]):] if _titulo(e, doc) == "Metodología didáctica"), None)
+    desde, hasta = (inicios[1], fin) if con_ra else (inicios[0], inicios[1])
+    e = desde
+    while e is not None and e is not hasta:
+        sig = e.getnext()
+        if e.tag.endswith(("}p", "}tbl")) and not e.xpath("./w:pPr/w:sectPr"):
+            e.getparent().remove(e)
+        e = sig
+    if not con_ra:
+        cab = next((x for x in doc.element.body.iterchildren() if _titulo(x, doc) == "Resultados de aprendizaje desarrollados en la FEOE"), None)
+        if cab is not None:
+            for ln in reversed([x.strip() for x in explicacion.split("\n") if x.strip()]):
+                cab.addnext(doc.add_paragraph(ln, style="Normal")._p)
+
+
 def generate(data: dict, out_docx: str, out_pdf: str = None):
     """
     Genera la PD+ (Detallada/JEG) usando la plantilla DOCX Jinja2.
@@ -760,6 +937,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     _rellenar_tabla_organizacion_ud(doc, context["tabla_organizacion_ud"])
     _rellenar_tabla_relacion_curricular(doc, context["tabla_relacion_curricular"])
     _reconstruir_tabla_ponderacion_ce(doc, context["tabla_ponderacion_ce"])
+    _escribir_textos_docente(doc, data)
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
 
     tpl.save(out_docx)

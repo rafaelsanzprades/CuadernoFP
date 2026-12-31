@@ -397,3 +397,53 @@ def test_cada_comunidad_llama_a_las_unidades_por_su_nombre(ccaa, nombre):
         assert f"nidad {nombre}" in resto or f"nidades {nombre}" in resto, tipo
     texto = _texto_docx(generar_documento("programacion_suficiente_tpl", m, {}, file_format="docx")[0])
     assert f"UNIDADES {nombre.upper()}" in texto
+
+
+def _con_textos_del_docente():
+    m = _modulo_como_la_web()
+    m["config_contexto"].update({"principios_metodologicos": "Mis principios.", "plan_desdobles": "Mi desdoble.",
+                                 "texto_evaluacion_inicial": "Mi evaluación inicial.", "I1_transversales": "Mis transversales.",
+                                 "og": "Mis objetivos.", "elenco_situaciones": "Mis situaciones."})
+    m.update({"textos_pd_eval_pendientes": "Mis pendientes.", "textos_pd_eval_informacion": "Mi información.",
+              "textos_pd_feoe_organizacion": "Ningún RA va a la empresa.", "texto_inclusion_libre": "Mi inclusión.",
+              "textos_pd_metodologia_labor_coordinada": "Mi coordinación.", "textos_pd_publicidad": "Mi publicidad.",
+              "df_ace": [{"Actividad": f"Visita {i}", "Trimestre": "1T"} for i in range(4)]})
+    return m
+
+
+def _bajo(contenido, titulo):
+    """Párrafos entre un título y el siguiente."""
+    from docx import Document
+    pars = [(p.style.name, p.text.strip()) for p in Document(io.BytesIO(contenido)).paragraphs if p.text.strip()]
+    i = next(k for k, (st, x) in enumerate(pars) if x == titulo and st.startswith("Heading"))
+    j = next(k for k in range(i + 1, len(pars)) if pars[k][0].startswith("Heading"))
+    return [x for _, x in pars[i + 1:j]]
+
+
+@pytest.mark.parametrize("tipo", ["programacion_suficiente_tpl", "programacion_jeg"])
+def test_ningun_texto_del_docente_se_pierde(tipo):
+    texto = _texto_docx(generar_documento(tipo, _con_textos_del_docente(), {}, file_format="docx")[0])
+    for x in ("Mis principios.", "Mi desdoble.", "Mi evaluación inicial.", "Mis transversales.", "Mis objetivos.", "Mis situaciones.",
+              "Mis pendientes.", "Mi información.", "Ningún RA va a la empresa.", "Mi inclusión.", "Mi coordinación.", "Mi publicidad.", "Visita 3"):
+        assert x in texto, x
+
+
+def test_pd_jeg_lleva_cada_texto_a_su_apartado():
+    vacio = _texto_docx(generar_documento("programacion_jeg", _modulo_como_la_web(), {}, file_format="docx")[0])
+    contenido = generar_documento("programacion_jeg", _con_textos_del_docente(), {}, file_format="docx")[0]
+    assert _bajo(contenido, "Principios metodológicos") == ["Mis principios."]
+    assert _bajo(contenido, "Plan de aplicación de los desdobles") == ["Mi desdoble."]
+    assert _bajo(contenido, "Evaluación inicial") == ["Mi evaluación inicial."]
+    assert _bajo(contenido, "Plan de recuperación de módulos profesionales pendientes") == ["Mis pendientes."]
+    assert len(_bajo(contenido, "Actividades complementarias y extraescolares")) == 4
+    texto = _texto_docx(contenido)
+    assert texto.count("Modalidad de la FEOE") < vacio.count("Modalidad de la FEOE") and "Este texto es explicativo" not in texto
+    assert texto.count("[[") < vacio.count("[[")
+    assert "Aprendizaje centrado en el alumnado." in vacio  # sin texto propio, se quedan las opciones de la plantilla
+
+
+def test_curso_academico_sin_fechas_es_el_actual():
+    import datetime
+    hoy = datetime.date.today()
+    y = hoy.year if hoy.month >= 9 else hoy.year - 1
+    assert f"{y}/{y + 1}" in _texto_docx(generar_documento("programacion_jeg", _modulo_como_la_web(), {}, file_format="docx")[0])

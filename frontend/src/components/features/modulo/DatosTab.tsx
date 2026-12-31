@@ -1,4 +1,5 @@
 "use client";
+import { repartoIgualitario } from '@/utils/calificaciones';
 import { Calendar, FileEdit, Receipt, School, UserCircle, Settings, Info, ListChecks, Plus, Trash2, ChevronDown } from "lucide-react";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useAppStore } from "@/store/useAppStore";
@@ -144,20 +145,20 @@ export function DatosTab({ bloques }: { bloques?: string[] } = {}) {
     }
 
     if (Array.isArray(mod.ra) && mod.ra.length > 0) {
-      const pesoRa = Math.round(100 / mod.ra.length);
-      const df_ra = mod.ra.map((ra: any) => ({
+      const pesosRa = repartoIgualitario(mod.ra.length);
+      const df_ra = mod.ra.map((ra: any, i: number) => ({
         id_ra: String(ra.id).replace(/\.$/, ''),
         desc_ra: ra.descripcion,
-        peso_ra: pesoRa,
+        peso_ra: pesosRa[i],
       }));
       const df_ce = mod.ra.flatMap((ra: any) => {
         const ces = Array.isArray(ra.ce) ? ra.ce : [];
-        const pesoCe = ces.length > 0 ? Math.round(100 / ces.length) : 0;
-        return ces.map((ce: any) => ({
+        const pesosCe = repartoIgualitario(ces.length);
+        return ces.map((ce: any, i: number) => ({
           id_ra: String(ra.id).replace(/\.$/, ''),
           id_ce: ce.id,
           desc_ce: ce.descripcion,
-          peso_ce: pesoCe,
+          peso_ce: pesosCe[i],
         }));
       });
       updateModuleData("df_ra", df_ra);

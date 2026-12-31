@@ -1,4 +1,5 @@
 "use client";
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React, { useState } from "react";
 import { Plus, FileDown, CheckCircle2 } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
@@ -124,7 +125,7 @@ export function ReclamacionesTab() {
             </div>
             <div>
               <label className="text-caption font-semibold text-muted mb-1 block">{t('campos.evaluacion.motivoReclamacionLabel', {defaultValue: 'Motivo de la reclamación'})}</label>
-              <textarea value={motivo} onChange={e => setMotivo(e.target.value)} className="w-full h-24 bg-background border border-[var(--glass-border)] rounded-lg p-3 text-foreground" />
+              <TextoLargo value={motivo} onChange={e => setMotivo(e.target.value)} className="w-full h-24 bg-background border border-[var(--glass-border)] rounded-lg p-3 text-foreground" />
             </div>
             <div className="flex justify-end">
               <Button onClick={handleCrear} className="bg-danger/20 hover:bg-danger/30 text-danger border border-danger/30">
@@ -183,7 +184,7 @@ export function ReclamacionesTab() {
                   </div>
                   {resolviendoId === r.id && (
                     <div className="mt-3 pt-3 border-t border-[var(--glass-border)] space-y-2">
-                      <textarea
+                      <TextoLargo
                         value={resolucionTexto}
                         onChange={e => setResolucionTexto(e.target.value)}
                         placeholder={t('placeholders.reclamaciones.comoSeHaResuelto', {defaultValue: 'Cómo se ha resuelto la reclamación...'})}

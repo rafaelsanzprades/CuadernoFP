@@ -1,3 +1,4 @@
+import { TextoLargo } from "@/components/ui/TextoLargo";
 import React, { useState } from "react";
 import { X, Save, Settings2, Download } from "lucide-react";
 import { Card } from "@/components/ui/Card";
@@ -92,7 +93,7 @@ export function UdConfigModal({ ud, onClose, onSave }: UdConfigModalProps) {
               {t('campos.secuenciacion.intencionEducativaLabel', {defaultValue: 'Intención educativa / contextualización'})}
             </label>
             <p className="text-caption text-muted">{t('campos.secuenciacion.intencionEducativaDesc', {defaultValue: 'Justificación pedagógica de esta unidad, vinculación al perfil profesional y conocimientos previos necesarios.'})}</p>
-            <textarea 
+            <TextoLargo 
               value={formData.Intencion_Educativa}
               onChange={(e) => handleChange("Intencion_Educativa", e.target.value)}
               className="w-full min-h-[120px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -107,7 +108,7 @@ export function UdConfigModal({ ud, onClose, onSave }: UdConfigModalProps) {
                 {t('campos.secuenciacion.temporizacionDetalladaLabel', {defaultValue: 'Temporización detallada'})}
               </label>
               <p className="text-caption text-muted">{t('campos.secuenciacion.temporizacionDetalladaDesc', {defaultValue: 'Periodo del curso, fechas estimadas y relación con otras UDs.'})}</p>
-              <textarea 
+              <TextoLargo 
                 value={formData.Temporizacion}
                 onChange={(e) => handleChange("Temporizacion", e.target.value)}
                 className="w-full min-h-[100px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -121,7 +122,7 @@ export function UdConfigModal({ ud, onClose, onSave }: UdConfigModalProps) {
                 {t('campos.secuenciacion.agrupamientosMetodologiaLabel', {defaultValue: 'Agrupamientos y metodología'})}
               </label>
               <p className="text-caption text-muted">{t('campos.secuenciacion.agrupamientosMetodologiaDesc', {defaultValue: 'Organización del aula (Gran grupo, pequeño grupo, trabajo individual).'})}</p>
-              <textarea 
+              <TextoLargo 
                 value={formData.Agrupamientos}
                 onChange={(e) => handleChange("Agrupamientos", e.target.value)}
                 className="w-full min-h-[100px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
@@ -136,7 +137,7 @@ export function UdConfigModal({ ud, onClose, onSave }: UdConfigModalProps) {
               {t('campos.secuenciacion.transversalidadInnovacionLabel', {defaultValue: 'Transversalidad e innovación'})}
             </label>
             <p className="text-caption text-muted">{t('campos.secuenciacion.transversalidadInnovacionDesc', {defaultValue: 'Cómo se trabajan la digitalización, sostenibilidad, equidad o DUA en esta unidad.'})}</p>
-            <textarea 
+            <TextoLargo 
               value={formData.Transversalidad}
               onChange={(e) => handleChange("Transversalidad", e.target.value)}
               className="w-full min-h-[80px] bg-foreground/10 border border-[var(--glass-border)] rounded-lg px-4 py-3 focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none placeholder:text-muted/40 resize-y"
