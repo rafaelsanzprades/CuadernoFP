@@ -1,11 +1,12 @@
 "use client";
 import { siguienteId } from "@/utils/siguienteId";
 import { TextoLargo } from "@/components/ui/TextoLargo";
-import { Users, Plus, Trash2, ShieldAlert, Puzzle } from "lucide-react";
+import { Users, Plus, Trash2, ShieldAlert, Puzzle, HeartHandshake } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { Button } from "@/components/ui/Button";
 import { useTranslation } from "react-i18next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { NarrativeField } from "@/components/ui/NarrativeField";
 
 export function DiversidadTab() {
   const { t } = useTranslation();
@@ -182,6 +183,19 @@ export function DiversidadTab() {
             />
           </div>
         </div>
+      </div>
+      </div>
+
+      <div className="space-y-3">
+      <SectionHeading id="metodologia-convivencia" icon={HeartHandshake} scrollMt="260px">
+        {t('campos.modulo.convivenciaTitulo', {defaultValue: 'Convivencia, igualdad e inclusión'})}
+      </SectionHeading>
+      <div className="glass-card p-6 border-t-4 border-t-sky-500">
+        <NarrativeField
+          id="textos_pd_convivencia"
+          title={t('campos.modulo.convivenciaCampo', {defaultValue: 'Normas de convivencia e igualdad en el aula y el taller'})}
+          description={t('campos.modulo.convivenciaDesc', {defaultValue: 'Normas, igualdad de trato, identidad de género, acoso y diversidad cultural. Sin nombres de alumnado. Sale en PD= y en PD+, con las medidas de inclusión.'})}
+        />
       </div>
       </div>
 

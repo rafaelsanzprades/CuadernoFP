@@ -276,6 +276,9 @@ export const ModuleDataSchema = z.object({
   
   textos_pd_bibliografia: z.string().optional(),
   textos_pd_publicidad: z.string().optional(),
+  textos_pd_seguimiento_programacion: z.string().optional(),
+  textos_pd_convivencia: z.string().optional(),
+  df_anexos: z.array(z.object({ id: z.string(), titulo: z.string().optional(), texto: z.string().optional() })).optional(),
 
   __version__: z.number().optional(),
 });

@@ -332,7 +332,7 @@ def generar_documento(
             curriculo_pd = curriculo_data
         elif db is not None:
             from helpers_catalogo import fetch_curriculo_from_db
-            curriculo_pd = fetch_curriculo_from_db(info_mod.get("codigo", ""), db) or curriculo_local
+            curriculo_pd = fetch_curriculo_from_db(info_mod.get("codigo", ""), db, info_mod.get("titulo_codigo") or "") or curriculo_local
         else:
             curriculo_pd = curriculo_local
 
@@ -346,7 +346,7 @@ def generar_documento(
         if grado_info is None:
             if db is not None:
                 from helpers_catalogo import resolve_grado_info
-                grado_info = resolve_grado_info(info_mod.get("codigo", ""), db)
+                grado_info = resolve_grado_info(info_mod.get("codigo", ""), db, info_mod.get("titulo_codigo") or "")
             else:
                 grado_info = {}
         # config_contexto vive en moduleData (ALLOWED_PROGRAMACION_KEYS en
@@ -442,6 +442,9 @@ def generar_documento(
             "textos_pd_contingencia_alumnado": module_data.get("textos_pd_contingencia_alumnado", ""),
             "textos_pd_bibliografia": module_data.get("textos_pd_bibliografia", ""),
             "textos_pd_publicidad": module_data.get("textos_pd_publicidad", ""),
+            "textos_pd_seguimiento_programacion": module_data.get("textos_pd_seguimiento_programacion", ""),
+            "textos_pd_convivencia": module_data.get("textos_pd_convivencia", ""),
+            "df_anexos": module_data.get("df_anexos") or [],
             "instrumentos_pct_trimestre": module_data.get("instrumentos_pct_trimestre") or [],
             "eqavet_evaluacion": module_data.get("eqavet_evaluacion") or {},
         }

@@ -174,6 +174,7 @@ export function VerificacionTab() {
     { key: "contingencia_profesor", label: t('campos.verificacion.contingenciaProfesorado', {defaultValue: 'Contingencia (profesorado)'}), source: cc },
     { key: "contingencia_alumnado", label: t('campos.verificacion.contingenciaAlumnado', {defaultValue: 'Contingencia (alumnado)'}), source: cc },
     { key: "textos_pd_bibliografia", label: t('campos.verificacion.bibliografiaLabel', {defaultValue: 'Bibliografía'}), source: modData },
+    { key: "textos_pd_seguimiento_programacion", label: t('campos.evaluacion.seguimientoTitulo', {defaultValue: 'Seguimiento y valoración de la programación'}), source: modData },
     { key: "textos_pd_publicidad", label: t('campos.verificacion.publicidadLabel', {defaultValue: 'Publicidad'}), source: modData },
   ];
   const narrativosRellenos = NARRATIVOS_PDPLUS.filter(f => !!f.source[f.key]).length;

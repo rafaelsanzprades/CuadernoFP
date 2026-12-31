@@ -524,6 +524,9 @@
     "cierre": "Espedientea ikasleka (buletina, ebidentzien txostena eta laneratzea), IUen eta IEen aurrerapena, eta moduluaren hobekuntza (EQAVET eta PDCA)."
   },
   "toasts": {
+    "contexto": {
+      "confirmarQuitarAnexo": "Eranskin hau eta bere testua kendu?"
+    },
     "proyecto": {
       "confirmarSinGuardar": "Irekita duzuna ez dago inongo fitxategitan gordeta eta galdu egingo da. Jarraitu?",
       "guardadoDrive": "Proiektua Driven gorde da.",
@@ -883,6 +886,10 @@
       "planDocx": "Plan editagarria .docx"
     },
     "contexto": {
+      "subirAnexo": "Eranskina igo",
+      "bajarAnexo": "Eranskina jaitsi",
+      "quitarAnexo": "Eranskina kendu",
+      "anadirAnexo": "Eranskina gehitu",
       "redactarTexto": "Testua idatzi"
     }
   },
@@ -913,6 +920,8 @@
       "escribeSobre": "Idatzi hemen honi buruz: {{tema}}..."
     },
     "contexto": {
+      "anexoTitulo": "Adib. A eranskina. Praktiken fitxa",
+      "anexoTexto": "Idatzi edo itsatsi hemen eranskinaren edukia...",
       "contextoEscolar": "Adib: Lanbide heziketako erreferentziazko zentroa...",
       "entornoGeografico": "Adib: Andalán institutua Zaragozako X auzoan dago...",
       "entornoSocioeconomico": "Adib: Eremuko enpresa-sarea honengatik nabarmentzen da...",
@@ -1785,6 +1794,9 @@
       "rasgosRapidosTitulo": "Ikasleen ezaugarri azkarrak"
     },
     "evaluacion": {
+      "seguimientoTitulo": "Programazioaren jarraipena eta balorazioa",
+      "seguimientoCampo": "Nola jarraitzen eta baloratzen den programazio hau",
+      "seguimientoDesc": "Noiz berrikusten den, nork egiten duen, zer begiratzen den eta aldaketak nola jasotzen diren. PD= eta PD+ dokumentuetan agertzen da, kalitate-adierazleen aurretik.",
       "informacionDesc": "Ebaluazio- eta kalifikazio-irizpideak nola ezagutarazten diren.",
       "informacionTitulo": "Ikasleei eta familiei informazioa ematea",
       "pendientesDesc": "2. mailako modulu hau gainditu gabe duten ikasleentzako antolaketa.",
@@ -1886,6 +1898,10 @@
       "convocatoriasLimite": "Azkena da: egiaztatu zer gertatzen den ondoren zure erkidegoan."
     },
     "modulo": {
+      "convivenciaTitulo": "Bizikidetza, berdintasuna eta inklusioa",
+      "convivenciaCampo": "Bizikidetza- eta berdintasun-arauak gelan eta tailerrean",
+      "convivenciaDesc": "Arauak, tratu-berdintasuna, genero-identitatea, jazarpena eta kultura-aniztasuna. Ikasleen izenik gabe. PD= eta PD+ dokumentuetan agertzen da, inklusio-neurriekin.",
+      "estandaresAyuda": "PD+ dokumentuak cfp-ren katalogoa erabiltzen du: koadro bat hutsik uzten baduzu, tituluaren testu ofiziala jartzen du; letrak bakarrik idazten badituzu, adibidez «a), b) eta f)», bakoitzaren testua gehitzen du.",
       "bibliografiaDesc": "Irakasleentzako eta ikasleentzako bibliografia nagusia.",
       "bibliografiaTitulo": "Bibliografia eta baliabideak",
       "feoeOrganizacionDesc": "Ikasleak nola antolatzen diren azaltzen du (FEOE orokorra, intentsiboa) eta FEOErik gabeko ikasleentzat zer alternatiba dauden.",
@@ -2093,6 +2109,10 @@
       "legislacionDocumentalTitulo": "Legislazio dokumentala"
     },
     "contexto": {
+      "anexosTitulo": "Eranskinak",
+      "anexosDesc": "PD= eta PD+ dokumentuen amaieran agertzen dira, errubriken ondoren. Word edo Excel taulak itsats ditzakezu. Ez jarri ikasleen datu pertsonalik.",
+      "anexoTituloCampo": "Eranskinaren izenburua",
+      "anexoTextoCampo": "Eranskinaren testua",
       "tituloContextoEscolar": "Eskola-testuingurua",
       "entornoGeograficoLabel": "Ingurune geografikoa eta soziokulturala",
       "entornoSocioeconomicoLabel": "Ingurune sozioekonomikoa eta produktiboa",

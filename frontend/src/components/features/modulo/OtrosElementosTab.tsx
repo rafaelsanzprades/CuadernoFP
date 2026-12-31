@@ -258,6 +258,7 @@ export function OtrosElementosTab() {
       </SectionHeading>
       <div className="glass-card p-6 border-t-4 border-t-indigo-500">
         <div className="space-y-4">
+          <p className="text-caption text-muted">{t('campos.modulo.estandaresAyuda', {defaultValue: 'PD+ usa el catálogo de cfp: si dejas un cuadro vacío, pone el texto oficial del título; si escribes solo las letras, por ejemplo «a), b) y f)», añade el enunciado de cada una.'})}</p>
           <div>
             <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.modulo.ecpTitulo', {defaultValue: 'Estándares de competencia profesional (ECP)'})}</label>
             <p className="text-caption text-muted mb-2">{t('campos.modulo.ecpDesc', {defaultValue: 'Asociados al módulo profesional según el Real Decreto del título.'})}</p>

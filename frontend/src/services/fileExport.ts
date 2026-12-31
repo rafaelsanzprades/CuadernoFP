@@ -56,6 +56,7 @@ const ALLOWED_PROGRAMACION_KEYS = [
   'textos_pd_metodologia_labor_coordinada', 'textos_pd_inclusion',
   'textos_pd_contingencia_profesor', 'textos_pd_contingencia_alumnado',
   'textos_pd_bibliografia', 'textos_pd_publicidad',
+  'textos_pd_seguimiento_programacion', 'textos_pd_convivencia', 'df_anexos',
   // Metadatos
   '__version__', 'tipo', 'id',
   // Autoría y licencia de la programación ({ autor, licencia, fuente }): viaja dentro del fichero para no perder la atribución
@@ -128,6 +129,7 @@ export function prepareProgramacionForExport(data: any): any {
  *  - contexto del grupo y textos sobre el centro, el entorno o el alumnado
  *    (contexto geográfico, socioeconómico y escolar; características del alumnado;
  *    publicidad de la programación);
+ *  - los anexos libres, que pueden llevar cualquier cosa;
  *  - medidas DUA por alumno (df_dua), que describen barreras de personas reales;
  *  - empresas colaboradoras y entidades de las actividades complementarias;
  *  - fechas, horario, festivos y planificación por día (eso es el calendario,
@@ -145,6 +147,7 @@ export function prepareProgramacionAsTemplate(data: any): any {
     if (t[k] !== undefined) t[k] = "";
   }
   t.df_dua = [];
+  t.df_anexos = [];
   delete t.df_empresas;
   if (Array.isArray(t.df_ace)) t.df_ace.forEach((a: any) => { if (a && "Entidad" in a) a.Entidad = ""; });
   for (const k of ["info_fechas", "horario", "calendar_notes", "planning_ledger"]) delete t[k];

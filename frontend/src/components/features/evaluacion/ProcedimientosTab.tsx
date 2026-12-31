@@ -5,7 +5,7 @@ import { MotionWrapper } from "@/components/ui/MotionWrapper";
 import { NarrativeField } from "@/components/ui/NarrativeField";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useAppStore } from "@/store/useAppStore";
-import { Scale, MessageCircle } from "lucide-react";
+import { Scale, RefreshCcw, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const MODELO_RECUPERACION = [
@@ -102,6 +102,21 @@ export function ProcedimientosTab({ bloques }: { bloques?: string[] } = {}) {
               description={t('campos.evaluacion.pendientesDesc', {defaultValue: 'Organización para alumnado de 2º curso con este módulo pendiente.'})}
             />
           </div>
+        </div>
+        </div>
+        )}
+
+        {show("procedimientos-seguimiento") && (
+        <div className="space-y-3">
+        <SectionHeading id="procedimientos-seguimiento" icon={RefreshCcw} scrollMt="260px">
+          {t('campos.evaluacion.seguimientoTitulo', {defaultValue: 'Seguimiento y valoración de la programación'})}
+        </SectionHeading>
+        <div className="glass-card p-6 border-t-4 border-t-emerald-500">
+          <NarrativeField
+            id="textos_pd_seguimiento_programacion"
+            title={t('campos.evaluacion.seguimientoCampo', {defaultValue: 'Cómo se sigue y se valora esta programación'})}
+            description={t('campos.evaluacion.seguimientoDesc', {defaultValue: 'Cuándo se revisa, quién lo hace, qué se mira y cómo se recogen los cambios. Sale en PD= y en PD+, delante de los indicadores de calidad.'})}
+          />
         </div>
         </div>
         )}

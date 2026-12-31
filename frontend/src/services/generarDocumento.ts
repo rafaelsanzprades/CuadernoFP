@@ -56,7 +56,7 @@ function ejecutar(peticion: Record<string, unknown>): Promise<Respuesta> {
   });
 }
 
-/** Catálogo oficial para las programaciones. Solo envía el código de módulo; si no hay red, se genera sin él. */
+/** Catálogo oficial para las programaciones. Solo envía el código de módulo y el del título; si no hay red, se genera sin él. */
 async function contextoCatalogo(moduleData: any): Promise<{ curriculo_data?: unknown; grado_info?: unknown }> {
   const codigo = moduleData?.info_modulo?.codigo;
   if (!codigo) return {};
@@ -64,9 +64,35 @@ async function contextoCatalogo(moduleData: any): Promise<{ curriculo_data?: unk
     const res = await fetch(`${getApiBase()}/api/catalog/pd-context/${encodeURIComponent(String(codigo))}`);
     if (!res.ok) return {};
     const json = await res.json();
-    return json?.data ?? {};
+    return await conElTitulo(json?.data ?? {}, String(codigo), moduleData.info_modulo.titulo_codigo);
   } catch {
     return {};
+  }
+}
+
+/** Objetivos, competencias y estándares del título. Un código de módulo puede estar en varios títulos: se usa el de la programación. */
+async function conElTitulo(data: any, codigo: string, titulo?: string) {
+  if (data.curriculo_data?.og) return data;
+  try {
+    const leer = async (ruta: string) => {
+      const res = await fetch(`${getApiBase()}/api/catalog/${ruta}`);
+      return res.ok ? (await res.json())?.data : null;
+    };
+    const modulo = await leer(`module/${encodeURIComponent(codigo)}${titulo ? `?degree_code=${encodeURIComponent(titulo)}` : ""}`);
+    if (!modulo?.degree_code) return data;
+    const curriculo = await leer(`curriculum/${encodeURIComponent(modulo.degree_code)}`);
+    const art = curriculo?.boa_articles ?? {};
+    return {
+      curriculo_data: { ra: modulo.ra ?? data.curriculo_data?.ra, og: art.article_9_og ?? [], cpps: art.article_5_cpps ?? [], competencias: modulo.competencias ?? [] },
+      grado_info: curriculo ? {
+        ...data.grado_info,
+        familia_profesional: curriculo.familia || data.grado_info?.familia_profesional,
+        codigo_grado: modulo.degree_code,
+        denominacion_grado: String(curriculo.titulo_fp || data.grado_info?.denominacion_grado || "").replace(`${modulo.degree_code} - `, ""),
+      } : data.grado_info,
+    };
+  } catch {
+    return data;
   }
 }
 

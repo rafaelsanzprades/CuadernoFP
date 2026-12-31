@@ -146,7 +146,7 @@ def insertar_tabla_planificacion(doc, df_ud, info_fechas, horario, calendar_note
     section.bottom_margin = Cm(1.5)
 
     # formato_alumnado (PD-): títulos y cifras más grandes para leerse bien en el folio, sin la nota de estimación.
-    titulo = doc.add_heading("Previsión de planificación mensual", level=1)
+    titulo = _titulo_anexo(doc, "Previsión de planificación mensual", level=1)
     if formato_alumnado:
         for r in titulo.runs:
             r.font.name = 'Arial'
@@ -359,17 +359,35 @@ def _numero(n):
         return ""
 
 
+def _seguir_numeracion(seccion):
+    """Una sección nueva copia los ajustes de la anterior, también «empezar en la página 1»: los anexos salían como «2 de 32»."""
+    for x in seccion._sectPr.findall(qn("w:pgNumType")):
+        x.attrib.pop(qn("w:start"), None)
+
+
+def _titulo_anexo(doc, texto, level=1):
+    """Título de anexo: a la izquierda (justificado, uno de dos líneas sale estirado) y sin el resaltado amarillo que trae el estilo en PD=."""
+    p = doc.add_heading(texto, level=level)
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    for r in p.runs:
+        marca = OxmlElement("w:highlight")
+        marca.set(qn("w:val"), "none")
+        r._r.get_or_add_rPr().append(marca)
+    return p
+
+
 def _abrir_anexo(doc, titulo):
     """Título de anexo en página nueva y vertical. Devuelve el ancho útil en cm."""
     ultima = doc.sections[-1]
     if ultima.orientation == WD_ORIENT.LANDSCAPE or ultima.page_width > ultima.page_height:
         s = doc.add_section(WD_SECTION.NEW_PAGE)  # la previsión mensual de PD= va apaisada
+        _seguir_numeracion(s)
         s.orientation = WD_ORIENT.PORTRAIT
         s.page_width, s.page_height = s.page_height, s.page_width
         s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(1.5)
-        doc.add_heading(titulo, level=1)
+        _titulo_anexo(doc, titulo, level=1)
     else:
-        doc.add_heading(titulo, level=1).paragraph_format.page_break_before = True
+        _titulo_anexo(doc, titulo, level=1).paragraph_format.page_break_before = True
     s = doc.sections[-1]
     return (s.page_width - s.left_margin - s.right_margin) / 360000
 
@@ -394,17 +412,30 @@ def _repetir_cabecera(tabla):
 
 
 def tabla_de_texto(doc, filas):
-    """Tabla con la primera fila de cabecera y columnas iguales. `filas`: listas de textos del mismo largo."""
+    """Tabla con la primera fila de cabecera; cada columna, según lo que lleva. `filas`: listas de textos del mismo largo."""
     s = doc.sections[-1]
     ancho = (s.page_width - s.left_margin - s.right_margin) / 360000
     tabla = doc.add_table(rows=len(filas), cols=len(filas[0]))
     aplicar_bordes_rejilla(tabla)
     tabla.alignment = WD_TABLE_ALIGNMENT.CENTER
     tabla.autofit = False
+    if len(filas[0]) > 8:  # con muchas columnas, el margen de cada celda se come el sitio de los números
+        margenes = OxmlElement("w:tblCellMar")
+        for lado in ("left", "right"):
+            m = OxmlElement(f"w:{lado}")
+            m.set(qn("w:w"), "30")
+            m.set(qn("w:type"), "dxa")
+            margenes.append(m)
+        pr = tabla._tbl.tblPr
+        for viejo in pr.findall(qn("w:tblCellMar")):
+            pr.remove(viejo)
+        look = pr.find(qn("w:tblLook"))
+        look.addprevious(margenes) if look is not None else pr.append(margenes)
+    pesos = [max(3, min(40, max(len(f[j].strip()) for f in filas))) for j in range(len(filas[0]))]
     for i, fila in enumerate(filas):
         for j, x in enumerate(fila):
             _celda(tabla.rows[i].cells[j], x.strip(), negrita=i == 0)
-            tabla.rows[i].cells[j].width = Cm(ancho / len(fila))
+            tabla.rows[i].cells[j].width = Cm(ancho * pesos[j] / sum(pesos))
     _repetir_cabecera(tabla)
     return tabla
 
@@ -423,7 +454,7 @@ def insertar_desarrollo_unidades(doc, unidades, df_sesiones, ccaa=""):
         return
     ancho = _abrir_anexo(doc, con_nombre_unidad("Anexo. Desarrollo de las unidades didácticas", ccaa))
     for u in unidades:
-        doc.add_heading(f"UD {u['num']}. {u['titulo']}", level=2)
+        _titulo_anexo(doc, f"UD {u['num']}. {u['titulo']}", level=2)
         datos = [x for x in (f"{u['horas']} horas" if u["horas"] else "", u["evaluacion"], f"Peso en la nota: {u['ra']}" if u["ra"] else "") if x]
         if datos:
             doc.add_paragraph(". ".join(datos) + ".")
@@ -477,12 +508,13 @@ def insertar_anexo_rubricas(doc, df_rubricas, df_act):
     ultima = doc.sections[-1]
     if ultima.orientation == WD_ORIENT.LANDSCAPE or ultima.page_width > ultima.page_height:
         s = doc.add_section(WD_SECTION.NEW_PAGE)  # la previsión mensual de PD= va apaisada
+        _seguir_numeracion(s)
         s.orientation = WD_ORIENT.PORTRAIT
         s.page_width, s.page_height = s.page_height, s.page_width
         s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(1.5)
-        titulo = doc.add_heading("Anexo. Rúbricas", level=1)
+        titulo = _titulo_anexo(doc, "Anexo. Rúbricas", level=1)
     else:
-        titulo = doc.add_heading("Anexo. Rúbricas", level=1)
+        titulo = _titulo_anexo(doc, "Anexo. Rúbricas", level=1)
         titulo.paragraph_format.page_break_before = True
     ancho = (doc.sections[-1].page_width - doc.sections[-1].left_margin - doc.sections[-1].right_margin) / 360000
 
@@ -497,7 +529,7 @@ def insertar_anexo_rubricas(doc, df_rubricas, df_act):
                 r.font.color.rgb = RGBColor(0, 0, 0)
 
     for rub in rubricas:
-        doc.add_heading(rub.get("nombre") or "Rúbrica", level=2)
+        _titulo_anexo(doc, rub.get("nombre") or "Rúbrica", level=2)
         if (rub.get("descripcion") or "").strip():
             doc.add_paragraph(rub["descripcion"].strip())
         usos = {}
@@ -535,3 +567,62 @@ def insertar_anexo_rubricas(doc, df_rubricas, df_act):
             for i, w in enumerate(anchos):
                 fila.cells[i].width = w
         doc.add_paragraph()
+
+
+def lineas_de(texto) -> list:
+    """Líneas con texto. No se quitan los tabuladores de los lados: son las celdas vacías de una tabla pegada."""
+    return [ln.strip(" \r") for ln in str(texto or "").split("\n") if ln.strip()]
+
+
+def tablas_en_parrafos(doc, lineas):
+    """En PD= los textos entran por la plantilla, un párrafo por línea: las filas de una tabla pegada vuelven a ser tabla."""
+    filas = {ln for ln in lineas if "\t" in ln}
+    pars = list(doc.paragraphs) if filas else []
+    i = 0
+    while i < len(pars):
+        j, n = i, pars[i].text.count("\t")
+        while j < len(pars) and pars[j].text in filas and pars[j].text.count("\t") == n:
+            j += 1
+        if j - i >= 2:
+            pars[i]._p.addprevious(tabla_de_texto(doc, [p.text.split("\t") for p in pars[i:j]])._tbl)
+            for p in pars[i + 1:j]:
+                p._p.getparent().remove(p._p)
+            pars[i].text = ""  # separa la tabla de lo que sigue
+            i = j
+        else:
+            i += 1
+
+
+def lineas_y_tablas(lineas: list) -> list:
+    """Una tabla pegada en cfp llega como líneas con tabuladores: dos o más seguidas, con las mismas columnas, vuelven a ser tabla."""
+    r, i = [], 0
+    while i < len(lineas):
+        n = lineas[i].count("\t")
+        j = i
+        while n and j < len(lineas) and lineas[j].count("\t") == n:
+            j += 1
+        if n and j - i >= 2:
+            r.append([ln.split("\t") for ln in lineas[i:j]])
+            i = j
+        else:
+            r.append(" ".join(lineas[i].split("\t")).strip())
+            i += 1
+    return r
+
+
+def insertar_anexos_libres(doc, df_anexos):
+    """Anexos que escribe el docente (Contexto › Identificación › Anexos): título y texto, al final del documento y en su orden."""
+    anexos = [a for a in df_anexos or [] if isinstance(a, dict) and (str(a.get("titulo") or "").strip() or str(a.get("texto") or "").strip())]
+    for i, a in enumerate(anexos):
+        titulo = str(a.get("titulo") or "").strip()
+        titulo = titulo if re.match(r"anexo\b", titulo, re.IGNORECASE) else f"Anexo. {titulo}" if titulo else "Anexo"
+        if i == 0:
+            _abrir_anexo(doc, titulo)
+        else:
+            _titulo_anexo(doc, titulo, level=1)
+        for bloque in lineas_y_tablas(lineas_de(a.get("texto"))):
+            if isinstance(bloque, str):
+                doc.add_paragraph(bloque)
+            else:
+                tabla_de_texto(doc, bloque)
+                doc.add_paragraph()

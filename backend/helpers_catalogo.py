@@ -5,6 +5,7 @@ Cuando los DataFrames (df_ra, df_ud, df_ce) no traen descripciones (desc_ra, des
 se intenta resolver desde curriculo_data o desde info_modulo.codigo.
 """
 
+import json
 import re
 
 
@@ -251,7 +252,7 @@ NIVEL_FP_A_TITULACION = {
 }
 
 
-def resolve_grado_info(codigo_modulo: str, db) -> dict:
+def resolve_grado_info(codigo_modulo: str, db, titulo: str = "") -> dict:
     """Resuelve familia profesional, código y denominación del título desde el
     catálogo oficial (Degree/ProfessionalFamily), a partir del código de
     módulo (p. ej. "0237"). Devuelve {} si el módulo no está en el catálogo
@@ -260,9 +261,12 @@ def resolve_grado_info(codigo_modulo: str, db) -> dict:
     """
     if not codigo_modulo:
         return {}
-    from models import Module
+    from models import Degree, Module
 
-    module = db.query(Module).filter(Module.code == codigo_modulo).first()
+    module = None
+    if titulo:
+        module = db.query(Module).join(Degree, Module.degree_id == Degree.id).filter(Module.code == codigo_modulo, Degree.code == titulo).first()
+    module = module or db.query(Module).filter(Module.code == codigo_modulo).first()
     if not module or not module.degree:
         return {}
 
@@ -538,7 +542,56 @@ def calcular_notas_jeg(al_id: str, df_calificaciones: list, df_indicadores: list
     }
 
 
-def fetch_curriculo_from_db(codigo_modulo: str, db) -> dict:
+LETRAS_OG = "abcdefghijklmnñopqrstuvwxyz"
+
+
+def letra_objetivo(idx, data: dict) -> str:
+    """Letra del objetivo general que ocupa esa posición. Los títulos cuentan la «ñ»: con chr(97 + n) las siguientes salían corridas."""
+    if not str(idx).isdigit():
+        return str(idx)
+    i, og = int(idx), (data.get("curriculo_data") or {}).get("og") or []
+    if i < len(og):
+        return str(og[i].get("id") or "")
+    return LETRAS_OG[i] if i < len(LETRAS_OG) else str(i + 1)
+
+
+def orden_objetivo(letra: str) -> tuple:
+    return (len(letra), LETRAS_OG.find(letra[:1]), letra)
+
+
+def enunciados_citados(texto: str, oficiales: list) -> list:
+    """Si el texto solo cita letras («a), b), de la d) a la h)»), los enunciados oficiales de esas letras, para añadirlos detrás.
+    Si el docente ya escribe los enunciados (los suyos o los oficiales), no se añade nada."""
+    ids = [str(o.get("id") or "") for o in oficiales or []]
+    if not texto or not ids or re.search(r"(?m)^\W*[a-zñ]{1,2}\*?\)\s+\w{4,}", texto):
+        return []
+    llano = " ".join(texto.split()).lower()
+    if any(o.get("desc") and " ".join(o["desc"].split()).lower()[:40] in llano for o in oficiales):
+        return []
+    letra = r"(?<!\w)([a-zñ]{1,2})\*?\)"
+    citadas = {m[1] for m in re.finditer(letra, texto)}
+    for m in re.finditer(letra + r"\s*(?:a|al|hasta|-|–)\s*(?:la\s+|el\s+)?" + letra, texto):
+        if m[1] in ids and m[2] in ids:
+            citadas.update(ids[ids.index(m[1]):ids.index(m[2]) + 1])
+    return [o for o in oficiales if str(o.get("id") or "") in citadas]
+
+
+def lineas_estandares(competencias: list) -> list:
+    """Estándares de competencia asociados al módulo: una línea por estándar, o por conjunto si van juntos. Los suprimidos no salen."""
+    lineas = []
+    for grupo in competencias or []:
+        activas = [c for c in grupo.get("competencias") or [] if c.get("activa", True) and c.get("codigo")]
+        if len(activas) < len(grupo.get("competencias") or []) and grupo.get("es_conjunto"):
+            continue
+        if activas:
+            linea = "; ".join(f"{c['codigo']}. {str(c.get('nombre') or '').strip().rstrip('.')}" for c in activas)
+            linea += " (en conjunto)." if len(activas) > 1 else "."
+            if linea not in lineas:
+                lineas.append(linea)
+    return lineas
+
+
+def fetch_curriculo_from_db(codigo_modulo: str, db, titulo: str = "") -> dict:
     """
     Consulta el catálogo oficial (tablas Module/LearningOutcome/EvaluationCriterion)
     por código de módulo y lo devuelve en el mismo formato que build_ra_desc_map /
@@ -549,9 +602,13 @@ def fetch_curriculo_from_db(codigo_modulo: str, db) -> dict:
     """
     if not codigo_modulo:
         return {}
-    from models import Module, LearningOutcome, EvaluationCriterion
+    from models import Degree, Module, LearningOutcome, EvaluationCriterion
 
-    module = db.query(Module).filter(Module.code == codigo_modulo).first()
+    # Un mismo código puede estar en varios títulos: si se sabe cuál es, se usa ese
+    module = None
+    if titulo:
+        module = db.query(Module).join(Degree, Module.degree_id == Degree.id).filter(Module.code == codigo_modulo, Degree.code == titulo).first()
+    module = module or db.query(Module).filter(Module.code == codigo_modulo).first()
     if not module:
         return {}
 
@@ -567,4 +624,9 @@ def fetch_curriculo_from_db(codigo_modulo: str, db) -> dict:
         ce_data = [{"id": ce.ce_code, "descripcion": ce.description} for ce in ces]
         ra_data.append({"id": f"RA{ra.ra_number}.", "descripcion": ra.description, "ce": ce_data})
 
-    return {"ra": ra_data}
+    articulos = (module.degree.boa_articles if module.degree else None) or {}
+    try:
+        estandares = json.loads(module.convalidation_competences or "[]")
+    except (TypeError, ValueError):
+        estandares = []
+    return {"ra": ra_data, "og": articulos.get("article_9_og") or [], "cpps": articulos.get("article_5_cpps") or [], "competencias": estandares}

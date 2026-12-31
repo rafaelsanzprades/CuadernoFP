@@ -14,10 +14,10 @@ from docxtpl import DocxTemplate
 from helpers_catalogo import (
     build_ra_desc_map, build_ud_desc_map, build_ce_desc_map,
     resolve_ra_desc, resolve_ud_desc, resolve_ce_desc, resolve_recursos,
-    resolve_feoe_dual, _norm_id,
+    resolve_feoe_dual, _norm_id, letra_objetivo, orden_objetivo,
 )
 from helpers_pd_tablas import (
-    adaptar_plantilla_unidades, con_nombre_unidad, insertar_anexo_rubricas, insertar_tabla_instrumentos, insertar_tabla_planificacion, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
+    adaptar_plantilla_unidades, con_nombre_unidad, insertar_anexo_rubricas, insertar_anexos_libres, insertar_tabla_instrumentos, insertar_tabla_planificacion, lineas_de, tablas_en_parrafos, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
     lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 
@@ -380,11 +380,11 @@ def _build_context(data: dict) -> dict:
     ra_to_og = {}
     for idx, ras in (info_mod.get("ra_og_mapping") or {}).items():
         for ra_id in ras or []:
-            ra_to_og.setdefault(ra_id, []).append(chr(97 + int(idx)))
+            ra_to_og.setdefault(ra_id, []).append(letra_objetivo(idx, data))
     list_og_ud = []
     for i, ud in enumerate(df_ud, 1):
         og_ud = sorted({og for ra in df_ra if ud.get(_ra_id_full(ra), 0)
-                        for og in ra_to_og.get(str(ra.get("id_ra", "")), [])})
+                        for og in ra_to_og.get(str(ra.get("id_ra", "")), [])}, key=orden_objetivo)
         list_og_ud.append(f"UD {i}. Objetivos generales: " + (", ".join(f"{o})" for o in og_ud) if og_ud else "sin asignar") + ".")
     cpe_txt = (config.get("cpe") or "").strip()
     list_og_ud.append("Competencias profesionales y para la empleabilidad a las que contribuye el módulo: " + (
@@ -557,6 +557,9 @@ def _build_context(data: dict) -> dict:
     for clave in ("elenco_situaciones", "circunstancias_ocultas"):  # Contexto > Alumnado
         if (config.get(clave) or "").strip():
             list_e1.append(config[clave].strip())
+    convivencia = lineas_de(data.get("textos_pd_convivencia"))
+    if convivencia:
+        list_e1 += ["Convivencia, igualdad e inclusión:"] + convivencia
     context["list_e1"] = list_e1
 
     # ── SECCIÓN F: PROCEDIMIENTOS E INSTRUMENTOS DE EVALUACIÓN ──────────
@@ -692,7 +695,7 @@ def _build_context(data: dict) -> dict:
     # de mejora PDCA, si existen (normalmente se rellenan a fin de curso;
     # con el módulo recién empezado se usa el texto por defecto) ───────
     eqavet = data.get("eqavet_evaluacion") or {}
-    list_m = []
+    list_m = lineas_de(data.get("textos_pd_seguimiento_programacion"))
     categorias_eqavet = [("planificacion", "Planificación"), ("desarrollo", "Desarrollo"), ("resultados", "Resultados")]
     for key, label in categorias_eqavet:
         fuertes = eqavet.get(f"puntos_fuertes_{key}", "")
@@ -796,6 +799,8 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
         ccaa=(data.get("info_modulo") or {}).get("ccaa"),
     )
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
+    insertar_anexos_libres(doc, data.get("df_anexos"))
+    tablas_en_parrafos(doc, lineas_de(data.get("textos_pd_seguimiento_programacion")) + lineas_de(data.get("textos_pd_convivencia")))
 
     tpl.save(out_docx)
 

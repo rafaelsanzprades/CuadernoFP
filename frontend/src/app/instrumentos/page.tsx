@@ -83,6 +83,7 @@ export default function InstrumentosPage() {
       { id: "procedimientos-evaluacion-inicial", label: t('campos.evaluacion.tituloEvaluacionInicial', {defaultValue: 'Evaluación inicial'}) },
       { id: "procedimientos-modelo-recuperacion", label: t('campos.evaluacion.tituloModeloRecuperacion', {defaultValue: 'Modelo de recuperación'}) },
       { id: "procedimientos-informacion", label: t('campos.evaluacion.tituloInformacionProcedimientos', {defaultValue: 'Información y procedimientos'}) },
+      { id: "procedimientos-seguimiento", label: t('campos.evaluacion.seguimientoTitulo', {defaultValue: 'Seguimiento y valoración de la programación'}) },
       { id: "procedimientos-criterios-calificacion", label: t('campos.evaluacion.tituloCriteriosCalificacionSimplificado', {defaultValue: 'Criterios de calificación (texto específico modelo simplificado, pd=)'}) },
       { id: "contexto-modelo-simplificado", label: t('campos.contexto.tituloModeloSimplificado', {defaultValue: 'Textos del modelo simplificado (pd=)'}) },
     ],
@@ -639,7 +640,7 @@ export default function InstrumentosPage() {
           )}
           {activeTab === "procedimientos" && (
             <div className="space-y-8">
-              <ProcedimientosTab bloques={["procedimientos-evaluacion-inicial", "procedimientos-modelo-recuperacion", "procedimientos-informacion", "procedimientos-criterios-calificacion"]} />
+              <ProcedimientosTab bloques={["procedimientos-evaluacion-inicial", "procedimientos-modelo-recuperacion", "procedimientos-informacion", "procedimientos-seguimiento", "procedimientos-criterios-calificacion"]} />
               <ContextoTab bloques={["contexto-modelo-simplificado"]} />
             </div>
           )}

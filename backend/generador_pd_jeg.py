@@ -13,14 +13,15 @@ import os
 import re
 from docxtpl import DocxTemplate
 from helpers_pd_tablas import (
-    adaptar_plantilla_unidades, con_nombre_unidad, criterios_compactos, insertar_anexo_rubricas, insertar_desarrollo_unidades,
+    adaptar_plantilla_unidades, con_nombre_unidad, criterios_compactos, insertar_anexo_rubricas, insertar_anexos_libres,
+    insertar_desarrollo_unidades, lineas_de, lineas_y_tablas,
     insertar_tabla_instrumentos, tabla_de_texto,
     nombre_ccaa, contenidos_por_ud, lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 from helpers_catalogo import (
     build_ra_desc_map, build_ud_desc_map, build_ce_desc_map,
     resolve_ra_desc, resolve_ud_desc, resolve_ce_desc, resolve_recursos,
-    resolve_feoe_dual, INSTRUMENTOS_LABELS,
+    resolve_feoe_dual, INSTRUMENTOS_LABELS, enunciados_citados, letra_objetivo, lineas_estandares, orden_objetivo,
 )
 from generador_pd_suficiente_tpl import METODOLOGIAS_LABELS, INCLUSION_LABELS
 
@@ -296,7 +297,7 @@ def _build_context(data: dict) -> dict:
     og_por_ra: dict = {}
     for idx, ras in ((data.get("info_modulo") or {}).get("ra_og_mapping") or {}).items():
         for ra_id in ras or []:
-            og_por_ra.setdefault(str(ra_id).strip().rstrip("."), []).append(chr(97 + int(idx)) if str(idx).isdigit() else str(idx))
+            og_por_ra.setdefault(str(ra_id).strip().rstrip("."), []).append(letra_objetivo(idx, data))
     context["tabla_organizacion_ud"] = {
         "filas": [
             {
@@ -307,7 +308,7 @@ def _build_context(data: dict) -> dict:
                 "ce": criterios_compactos(", ".join(str(s.get("RA_CE") or "") for s in data.get("df_sesiones") or []
                                                     if str(s.get("id_ud", "")) == str(ud.get("id_ud", "")) and s.get("RA_CE"))),
                 "bloque": str(ud.get("bloque_contenido") or ""),
-                "og": ", ".join(f"{o})" for o in sorted({o for rid, k in ra_pairs if ud.get(k, 0) for o in og_por_ra.get(rid, [])})),
+                "og": ", ".join(f"{o})" for o in sorted({o for rid, k in ra_pairs if ud.get(k, 0) for o in og_por_ra.get(rid, [])}, key=orden_objetivo)),
                 "pesos": ", ".join(f"{rid} {str(ud.get(k)).replace('.', ',')} %" for rid, k in ra_pairs if ud.get(k, 0)),
                 "id": str(ud.get("id_ud", "")),
                 "ud": ud,
@@ -829,10 +830,29 @@ def _quitar_frases_sin_acabar(doc):
             p.text = p.text.replace("En el curso  la", "En el curso, la")
 
 
+def _del_titulo(texto: str, oficiales: list, que: str, marcados: set, config: dict) -> list:
+    """Objetivos o competencias. Manda lo que ha escrito el docente: si solo cita letras, se añade su enunciado oficial.
+    Sin texto, los marcados en Currículo › Contribución OG <- RA; y si tampoco hay, todos los del título, para dejar los del módulo."""
+    enunciados = lambda lista: [f"{o['id']}) {str(o.get('desc') or '').strip()}" for o in lista]  # noqa: E731
+    oficiales = [o for o in oficiales or [] if o.get("id") and o.get("desc")]
+    citados = enunciados_citados(texto, oficiales)
+    if texto:
+        return [texto] + ([f"Enunciado de {'los objetivos citados' if que == 'objetivos' else 'las competencias citadas'}, según el título:"] + enunciados(citados) if citados else [])
+    elemento = "proyecto" if config.get("es_proyecto") else "módulo profesional"
+    elegidos = [o for o in oficiales if o["id"] in marcados]
+    if elegidos:
+        return [f"De los objetivos generales (OG) del título, la formación de este {elemento} contribuye a alcanzar los siguientes:"] + enunciados(elegidos)
+    if not oficiales:
+        return []
+    return [f"{'Objetivos generales' if que == 'objetivos' else 'Competencias'} del título. "
+            + _marca(f"deja solo {'los objetivos' if que == 'objetivos' else 'las competencias'} a {'los' if que == 'objetivos' else 'las'} que contribuye este {elemento}")
+            ] + enunciados(oficiales)
+
+
 def _textos_docente(data: dict) -> list:
     """[(título del apartado, textos, modo)]. Modo «sustituye»: el texto ocupa el apartado; «antes»: se añade al principio."""
     c = data.get("config_contexto") or {}
-    t = lambda k: str(data.get(k) or c.get(k) or "").strip()  # noqa: E731
+    t = lambda k: str(data.get(k) or c.get(k) or "").strip(" \r\n")  # noqa: E731
     con = lambda rotulo, texto: f"{rotulo}: {texto}" if texto else ""  # noqa: E731
     nombres = lambda claves, etiquetas: ", ".join(etiquetas.get(x, x) for x in claves or [])  # noqa: E731
 
@@ -854,14 +874,19 @@ def _textos_docente(data: dict) -> list:
         for r in data.get("df_contingencia") or [] if isinstance(r, dict) and (r.get("Organizacion") or r.get("Actividades"))
         and "alumnado" not in str(r.get("Escenario", "")).lower()
     ]
+    curriculo = data.get("curriculo_data") or {}
+    og_marcados = {letra_objetivo(i, data) for i, ras in ((data.get("info_modulo") or {}).get("ra_og_mapping") or {}).items() if ras}
+    estandares = lineas_estandares(curriculo.get("competencias"))
+    if estandares:
+        estandares.insert(0, "Estándares de competencias profesionales asociados a este módulo profesional:")
     inclusion = [t("F1_diversidad"), t("textos_pd_inclusion"), t("texto_inclusion_libre"), t("elenco_situaciones"), t("circunstancias_ocultas")]
     return [
         ("Introducción", [t("texto_introduccion")], "antes"),
         ("Características del alumnado", [t("textos_pd_caracteristicas_alumnado")], "sustituye"),
         ("Infraestructura y recursos educativos", [t("infraestructura")], "antes"),
-        ("Competencias profesionales y para la empleabilidad (CPE)", [t("cpe")], "sustituye"),
-        ("Objetivos generales (OG)", [t("og")], "sustituye"),
-        ("Estándares de competencias profesionales (ECP)", [t("ecp")], "sustituye"),
+        ("Competencias profesionales y para la empleabilidad (CPE)", _del_titulo(t("cpe"), curriculo.get("cpps"), "competencias", set(), c), "sustituye"),
+        ("Objetivos generales (OG)", _del_titulo(t("og"), curriculo.get("og"), "objetivos", og_marcados, c), "sustituye"),
+        ("Estándares de competencias profesionales (ECP)", [t("ecp")] if t("ecp") else estandares, "sustituye"),
         ("Principios metodológicos", [t("principios_metodologicos")], "sustituye"),
         ("Estrategias metodológicas", [t("estrategias_metodologicas"), con("Metodologías activas empleadas en el módulo", metodologias),
                                        t("texto_metodologia_libre"), con("Elementos transversales", t("I1_transversales")),
@@ -885,6 +910,7 @@ def _textos_docente(data: dict) -> list:
         ("Ausencia prolongada del profesorado titular", [t("textos_pd_contingencia_profesor") or t("contingencia_profesor")] + escenarios, "sustituye"),
         ("Ausencia prolongada del alumnado por causas justificadas", [t("textos_pd_contingencia_alumnado") or t("contingencia_alumnado")], "sustituye"),
         ("Interrupción generalizada", [t("contingencia_general")], "sustituye"),
+        ("Evaluación de la programación y propuestas de mejora", [t("textos_pd_seguimiento_programacion")], "antes"),
     ]
 
 
@@ -907,21 +933,22 @@ def _cuerpo(cab, doc):
     return r
 
 
-def _con_tablas(lineas: list) -> list:
-    """Una tabla pegada en cfp llega como líneas con tabuladores: dos o más seguidas, con las mismas columnas, vuelven a ser tabla."""
-    r, i = [], 0
-    while i < len(lineas):
-        n = lineas[i].count("\t")
-        j = i
-        while n and j < len(lineas) and lineas[j].count("\t") == n:
-            j += 1
-        if n and j - i >= 2:
-            r.append([ln.split("\t") for ln in lineas[i:j]])
-            i = j
+def _escribir_convivencia(doc, data: dict):
+    """Convivencia, igualdad e inclusión: la plantilla no trae apartado. Va al final de las medidas de inclusión, y solo si hay texto."""
+    lineas = lineas_de(data.get("textos_pd_convivencia"))
+    cab = next((e for e in doc.element.body.iterchildren() if _titulo(e, doc) == "Medidas de respuesta educativa para la inclusión"), None)
+    if not lineas or cab is None:
+        return
+    ultimo = (_cuerpo(cab, doc) or [cab])[-1]
+    nuevos = [doc.add_heading("Convivencia, igualdad e inclusión", level=2)._p]
+    for bloque in lineas_y_tablas(lineas):
+        if isinstance(bloque, str):
+            nuevos.append(doc.add_paragraph(bloque, style="Normal")._p)
         else:
-            r.append(lineas[i].replace("\t", " "))
-            i += 1
-    return r
+            nuevos += [tabla_de_texto(doc, bloque)._tbl, doc.add_paragraph("", style="Normal")._p]
+    for e in nuevos:
+        ultimo.addnext(e)
+        ultimo = e
 
 
 def _escribir_textos_docente(doc, data: dict):
@@ -930,14 +957,14 @@ def _escribir_textos_docente(doc, data: dict):
     cabs = [(e, _titulo(e, doc)) for e in doc.element.body.iterchildren()]
     cabs = [(e, x) for e, x in cabs if x]
     for titulo, textos, modo in _textos_docente(data):
-        lineas = [ln.strip() for x in textos if x for ln in str(x).split("\n") if ln.strip()]
+        lineas = [ln for x in textos if x for ln in lineas_de(x)]
         cab = next((e for e, x in cabs if x == titulo or (titulo == "Interrupción generalizada" and x.startswith(titulo))), None)
         if not lineas or cab is None:
             continue
         if modo == "sustituye":
             for e in _cuerpo(cab, doc):
                 e.getparent().remove(e)
-        for bloque in reversed(_con_tablas(lineas)):
+        for bloque in reversed(lineas_y_tablas(lineas)):
             if isinstance(bloque, str):
                 cab.addnext(doc.add_paragraph(bloque, style="Normal")._p)
             else:
@@ -1085,11 +1112,13 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     _agrupar_recursos(doc, data)
     _quitar_frases_sin_acabar(doc)
     _escribir_textos_docente(doc, data)
+    _escribir_convivencia(doc, data)
     _escribir_pesos(doc, data, context["tabla_organizacion_ud"]["filas"])
     insertar_desarrollo_unidades(doc, [
         {"num": f["num"], "id": f["id"], "titulo": f["titulo"], "horas": f["horas"], "evaluacion": f["temporizacion"], "ra": f["pesos"], "ud": f["ud"]}
         for f in context["tabla_organizacion_ud"]["filas"]
     ], data.get("df_sesiones"), (data.get("info_modulo") or {}).get("ccaa"))
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
+    insertar_anexos_libres(doc, data.get("df_anexos"))
 
     tpl.save(out_docx)

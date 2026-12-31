@@ -9,6 +9,7 @@ import type { ModuleData } from "@/types";
 import { useTranslation } from "react-i18next";
 import { DatosTab } from "@/components/features/modulo/DatosTab";
 import { ContextoTab } from "@/components/features/modulo/ContextoTab";
+import { AnexosBloque } from "@/components/features/modulo/AnexosBloque";
 import { MotionWrapper } from "@/components/ui/MotionWrapper";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { StickyPageHeader } from "@/components/ui/StickyPageHeader";
@@ -78,6 +79,7 @@ export default function ContextoConfigPage() {
       { id: "datos-centro-docente", label: t('campos.modulo.tituloCentroDocente', {defaultValue: 'Centro y docente'}) },
       { id: "datos-modulo-didactico", label: t('campos.modulo.tituloModuloDidactico', {defaultValue: 'Módulo didáctico'}) },
       { id: "contexto-autoria-publicidad", label: t('campos.contexto.tituloAutoriaPublicidad', {defaultValue: 'Datos de autoría y publicidad'}) },
+      { id: "contexto-anexos", label: t('campos.contexto.anexosTitulo', {defaultValue: 'Anexos'}) },
     ],
     entorno: [
       { id: "contexto-escolar", label: t('campos.contexto.tituloContextoEscolar', {defaultValue: 'Contexto escolar'}) },
@@ -179,6 +181,7 @@ export default function ContextoConfigPage() {
               <div className="space-y-8">
                 <DatosTab bloques={["datos-centro-docente", "datos-modulo-didactico"]} />
                 <ContextoTab bloques={["contexto-autoria-publicidad"]} />
+                <AnexosBloque />
               </div>
             )}
             {activeTab === "entorno" && <ContextoTab bloques={["contexto-escolar", "contexto-actividades", "planes-feoe"]} />}

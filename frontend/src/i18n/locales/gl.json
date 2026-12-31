@@ -524,6 +524,9 @@
     "cierre": "Expediente por alumnado (boletín, informe de evidencias e inserción laboral), avance de UD e progreso dos RA, e mellora do módulo (EQAVET e PDCA)."
   },
   "toasts": {
+    "contexto": {
+      "confirmarQuitarAnexo": "Quitar este anexo e o seu texto?"
+    },
     "proyecto": {
       "confirmarSinGuardar": "O que tes aberto non está gardado en ningún ficheiro e perderase. Seguir?",
       "guardadoDrive": "Proxecto gardado en Drive.",
@@ -883,6 +886,10 @@
       "planDocx": "Plan editable .docx"
     },
     "contexto": {
+      "subirAnexo": "Subir o anexo",
+      "bajarAnexo": "Baixar o anexo",
+      "quitarAnexo": "Quitar o anexo",
+      "anadirAnexo": "Engadir un anexo",
       "redactarTexto": "Redactar texto"
     }
   },
@@ -913,6 +920,8 @@
       "escribeSobre": "Escribe aquí sobre: {{tema}}..."
     },
     "contexto": {
+      "anexoTitulo": "Ex. Anexo A. Ficha de prácticas",
+      "anexoTexto": "Escribe ou pega aquí o contido do anexo...",
       "contextoEscolar": "Ex: Centro de referencia en formación profesional...",
       "entornoGeografico": "Ex: O IES Andalán sitúase no barrio X de Zaragoza...",
       "entornoSocioeconomico": "Ex: O tecido empresarial da zona destaca por...",
@@ -1785,6 +1794,9 @@
       "rasgosRapidosTitulo": "Trazos rápidos do alumnado"
     },
     "evaluacion": {
+      "seguimientoTitulo": "Seguimento e valoración da programación",
+      "seguimientoCampo": "Como se segue e se valora esta programación",
+      "seguimientoDesc": "Cando se revisa, quen o fai, que se mira e como se recollen os cambios. Sae en PD= e en PD+, diante dos indicadores de calidade.",
       "informacionDesc": "Como se dan a coñecer os criterios de avaliación e cualificación.",
       "informacionTitulo": "Información ao alumnado e familias",
       "pendientesDesc": "Organización para alumnado de 2º curso con este módulo pendente.",
@@ -1886,6 +1898,10 @@
       "convocatoriasLimite": "É a última: comproba que ocorre despois na túa comunidade."
     },
     "modulo": {
+      "convivenciaTitulo": "Convivencia, igualdade e inclusión",
+      "convivenciaCampo": "Normas de convivencia e igualdade na aula e no taller",
+      "convivenciaDesc": "Normas, igualdade de trato, identidade de xénero, acoso e diversidade cultural. Sen nomes de alumnado. Sae en PD= e en PD+, coas medidas de inclusión.",
+      "estandaresAyuda": "PD+ usa o catálogo de cfp: se deixas un cadro baleiro, pon o texto oficial do título; se escribes só as letras, por exemplo «a), b) e f)», engade o enunciado de cada unha.",
       "bibliografiaDesc": "Bibliografía principal para o profesorado e o alumnado.",
       "bibliografiaTitulo": "Bibliografía e recursos",
       "feoeOrganizacionDesc": "Detalla como se organiza o alumnado (FEOE xeral, intensivo) e que alternativas hai para o alumnado sen FEOE.",
@@ -2093,6 +2109,10 @@
       "legislacionDocumentalTitulo": "Lexislación documental"
     },
     "contexto": {
+      "anexosTitulo": "Anexos",
+      "anexosDesc": "Saen ao final de PD= e de PD+, detrás das rúbricas. Podes pegar táboas de Word ou de Excel. Non poñas datos persoais do alumnado.",
+      "anexoTituloCampo": "Título do anexo",
+      "anexoTextoCampo": "Texto do anexo",
       "tituloContextoEscolar": "Contexto escolar",
       "entornoGeograficoLabel": "Contorna xeográfica e sociocultural",
       "entornoSocioeconomicoLabel": "Contorna socioeconómica e produtiva",

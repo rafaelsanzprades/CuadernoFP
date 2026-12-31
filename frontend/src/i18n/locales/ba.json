@@ -524,6 +524,9 @@
     "cierre": "Expedient per alumnat (butlletí, informe d'evidències i inserció laboral), avanç d'UD i progrés dels RA, i millora del mòdul (EQAVET i PDCA)."
   },
   "toasts": {
+    "contexto": {
+      "confirmarQuitarAnexo": "Vols treure aquest annex i el seu text?"
+    },
     "proyecto": {
       "confirmarSinGuardar": "El que tens obert no està desat en cap arxiu i es perdrà. Vols continuar?",
       "guardadoDrive": "Projecte desat a Drive.",
@@ -883,6 +886,10 @@
       "planDocx": "Pla editable .docx"
     },
     "contexto": {
+      "subirAnexo": "Pujar l'annex",
+      "bajarAnexo": "Baixar l'annex",
+      "quitarAnexo": "Treure l'annex",
+      "anadirAnexo": "Afegir un annex",
       "redactarTexto": "Redacta el text"
     }
   },
@@ -913,6 +920,8 @@
       "escribeSobre": "Escriu aquí sobre: {{tema}}..."
     },
     "contexto": {
+      "anexoTitulo": "Ex. Annex A. Fitxa de pràctiques",
+      "anexoTexto": "Escriu o enganxa aquí el contingut de l'annex...",
       "contextoEscolar": "Ex: Centre de referència en formació professional...",
       "entornoGeografico": "Ex: L'IES Andalán se situa al barri X de Saragossa...",
       "entornoSocioeconomico": "Ex: El teixit empresarial de la zona destaca per...",
@@ -1785,6 +1794,9 @@
       "rasgosRapidosTitulo": "Trets ràpids de l'alumnat"
     },
     "evaluacion": {
+      "seguimientoTitulo": "Seguiment i valoració de la programació",
+      "seguimientoCampo": "Com se segueix i es valora aquesta programació",
+      "seguimientoDesc": "Quan es revisa, qui ho fa, què es mira i com es recullen els canvis. Surt a PD= i a PD+, davant dels indicadors de qualitat.",
       "informacionDesc": "Com es donen a conèixer els criteris d'avaluació i qualificació.",
       "informacionTitulo": "Informació a l'alumnat i famílies",
       "pendientesDesc": "Organització per a l'alumnat de 2n curs amb aquest mòdul pendent.",
@@ -1886,6 +1898,10 @@
       "convocatoriasLimite": "És l'última: comprova què passa després a la teua comunitat."
     },
     "modulo": {
+      "convivenciaTitulo": "Convivència, igualtat i inclusió",
+      "convivenciaCampo": "Normes de convivència i igualtat a l'aula i al taller",
+      "convivenciaDesc": "Normes, igualtat de tracte, identitat de gènere, assetjament i diversitat cultural. Sense noms d'alumnat. Surt a PD= i a PD+, amb les mesures d'inclusió.",
+      "estandaresAyuda": "PD+ fa servir el catàleg de cfp: si deixes un quadre buit, hi posa el text oficial del títol; si escrius només les lletres, per exemple «a), b) i f)», hi afegeix l'enunciat de cadascuna.",
       "bibliografiaDesc": "Bibliografia principal per al professorat i l'alumnat.",
       "bibliografiaTitulo": "Bibliografia i recursos",
       "feoeOrganizacionDesc": "Detalla com s'organitza l'alumnat (FEOE general, intensiu) i quines alternatives hi ha per a l'alumnat sense FEOE.",
@@ -2093,6 +2109,10 @@
       "legislacionDocumentalTitulo": "Legislació documental"
     },
     "contexto": {
+      "anexosTitulo": "Annexos",
+      "anexosDesc": "Surten al final de PD= i de PD+, darrere de les rúbriques. Pots enganxar taules de Word o d'Excel. No hi posis dades personals de l'alumnat.",
+      "anexoTituloCampo": "Títol de l'annex",
+      "anexoTextoCampo": "Text de l'annex",
       "tituloContextoEscolar": "Context escolar",
       "entornoGeograficoLabel": "Entorn geogràfic i sociocultural",
       "entornoSocioeconomicoLabel": "Entorn socioeconòmic i productiu",

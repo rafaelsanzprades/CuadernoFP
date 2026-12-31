@@ -524,6 +524,9 @@
     "cierre": "Record per student (report card, evidence report and job placement), unit and RA progress, and module improvement (EQAVET and PDCA)."
   },
   "toasts": {
+    "contexto": {
+      "confirmarQuitarAnexo": "Remove this annex and its text?"
+    },
     "proyecto": {
       "confirmarSinGuardar": "What you have open is not saved in any file and will be lost. Continue?",
       "guardadoDrive": "Project saved to Drive.",
@@ -883,6 +886,10 @@
       "planDocx": "Editable plan .docx"
     },
     "contexto": {
+      "subirAnexo": "Move annex up",
+      "bajarAnexo": "Move annex down",
+      "quitarAnexo": "Remove annex",
+      "anadirAnexo": "Add an annex",
       "redactarTexto": "Write the text"
     }
   },
@@ -913,6 +920,8 @@
       "escribeSobre": "Write here about: {{tema}}..."
     },
     "contexto": {
+      "anexoTitulo": "E.g. Annex A. Practical worksheet",
+      "anexoTexto": "Write or paste the annex content here...",
       "contextoEscolar": "E.g.: Reference center in vocational training...",
       "entornoGeografico": "E.g.: IES Andalán is located in district X of Zaragoza...",
       "entornoSocioeconomico": "E.g.: The business fabric of the area stands out for...",
@@ -1785,6 +1794,9 @@
       "rasgosRapidosTitulo": "Quick traits of the students"
     },
     "evaluacion": {
+      "seguimientoTitulo": "Monitoring and review of the plan",
+      "seguimientoCampo": "How this plan is monitored and reviewed",
+      "seguimientoDesc": "When it is reviewed, by whom, what is checked and how changes are recorded. Appears in PD= and PD+, before the quality indicators.",
       "informacionDesc": "How assessment and grading criteria are communicated.",
       "informacionTitulo": "Information for students and families",
       "pendientesDesc": "Organization for 2nd-year students with this module pending.",
@@ -1886,6 +1898,10 @@
       "convocatoriasLimite": "It is the last one: check what happens next in your region."
     },
     "modulo": {
+      "convivenciaTitulo": "Coexistence, equality and inclusion",
+      "convivenciaCampo": "Rules on coexistence and equality in the classroom and workshop",
+      "convivenciaDesc": "Rules, equal treatment, gender identity, harassment and cultural diversity. No student names. Appears in PD= and PD+, with the inclusion measures.",
+      "estandaresAyuda": "PD+ uses the cfp catalogue: if you leave a box empty, it adds the official text of the qualification; if you write only the letters, for example “a), b) and f)”, it adds the wording of each one.",
       "bibliografiaDesc": "Main bibliography for teaching staff and students.",
       "bibliografiaTitulo": "Bibliography and resources",
       "feoeOrganizacionDesc": "Details how students are organized (general or intensive FEOE) and what alternatives exist for students without FEOE.",
@@ -2093,6 +2109,10 @@
       "legislacionDocumentalTitulo": "Documentary legislation"
     },
     "contexto": {
+      "anexosTitulo": "Annexes",
+      "anexosDesc": "They appear at the end of PD= and PD+, after the rubrics. You can paste tables from Word or Excel. Do not include personal data about students.",
+      "anexoTituloCampo": "Annex title",
+      "anexoTextoCampo": "Annex text",
       "tituloContextoEscolar": "School context",
       "entornoGeograficoLabel": "Geographic and sociocultural environment",
       "entornoSocioeconomicoLabel": "Socioeconomic and productive environment",

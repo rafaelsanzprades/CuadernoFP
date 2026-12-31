@@ -491,3 +491,56 @@ def test_pd_jeg_una_tabla_pegada_vuelve_a_ser_tabla():
     contenido = generar_documento("programacion_jeg", m, {}, file_format="docx")[0]
     assert _tabla(contenido, ["Situación", "Qué se hace"]) == [["Situación", "Qué se hace"], ["Repite", "Plan personalizado"]]
     assert _bajo(contenido, "Plan de recuperación de módulos profesionales pendientes") == ["Antes.", "Después."]
+
+
+OG = [{"id": i, "desc": f"Enunciado oficial del objetivo {i}"} for i in "abcdefghijklmnñopq"]
+CPPS = [{"id": i, "desc": f"Enunciado oficial de la competencia {i}"} for i in "abcd"]
+CATALOGO = {"ra": [], "og": OG, "cpps": CPPS, "competencias": [
+    {"es_conjunto": False, "competencias": [{"codigo": "ECP0001_1", "nombre": "Vigente", "activa": True}]},
+    {"es_conjunto": False, "competencias": [{"codigo": "ECP0002_1", "nombre": "Suprimida", "activa": False}]},
+    {"es_conjunto": True, "competencias": [{"codigo": "ECP0003_2", "nombre": "Una", "activa": True}, {"codigo": "ECP0004_2", "nombre": "Otra", "activa": True}]}]}
+
+
+def _jeg(config=None, og=None, **textos):
+    modulo = {**_modulo_como_la_web(), **textos}
+    modulo["config_contexto"] = {**(modulo.get("config_contexto") or {}), "og": "", "cpe": "", "ecp": "", **(config or {})}
+    modulo["info_modulo"] = {**modulo["info_modulo"], "ra_og_mapping": og or {}}
+    return generar_documento("programacion_jeg", modulo, _cargar(FPC), curriculo_data=CATALOGO, grado_info={})[0]
+
+
+def test_pd_jeg_pone_los_objetivos_competencias_y_estandares_del_titulo():
+    c = _jeg(og={"1": ["RA1"], "15": ["RA1"]})
+    og = "\n".join(_bajo(c, "Objetivos generales (OG)"))
+    assert "b) Enunciado oficial del objetivo b" in og and "o) Enunciado oficial del objetivo o" in og  # la posición 15 es la «o»: antes va la «ñ»
+    assert "objetivo a" not in og and "objetivo p" not in og and "[[" not in og
+    ecp = "\n".join(_bajo(c, "Estándares de competencias profesionales (ECP)"))
+    assert "ECP0001_1. Vigente." in ecp and "ECP0002_1" not in ecp and "ECP0003_2. Una; ECP0004_2. Otra (en conjunto)." in ecp
+    cpe = "\n".join(_bajo(c, "Competencias profesionales y para la empleabilidad (CPE)"))
+    assert "[[ deja solo las competencias a las que contribuye este módulo profesional ]]" in cpe and "d) Enunciado oficial de la competencia d" in cpe
+
+
+def test_pd_jeg_manda_lo_que_escribe_el_docente():
+    c = _jeg({"og": "Anexo II: a), de la c) a la e) y ñ*).", "cpe": "a) Montar canalizaciones a mi manera", "ecp": "Mi estándar"}, og={"1": ["RA1"]})
+    og = "\n".join(_bajo(c, "Objetivos generales (OG)"))
+    assert "Anexo II: a), de la c) a la e) y ñ*)." in og
+    assert [i for i in "abcdefghijklmnñopq" if f"Enunciado oficial del objetivo {i}" in og] == list("acdeñ")
+    cpe = "\n".join(_bajo(c, "Competencias profesionales y para la empleabilidad (CPE)"))
+    assert "a mi manera" in cpe and "Enunciado oficial" not in cpe
+    assert "Mi estándar" in "\n".join(_bajo(c, "Estándares de competencias profesionales (ECP)"))
+
+
+@pytest.mark.parametrize("tipo", ["programacion_suficiente_tpl", "programacion_jeg"])
+def test_seguimiento_convivencia_y_anexos(tipo):
+    modulo, curso = _modulo_como_la_web(), _cargar(FPC)
+    vacio = _texto_docx(generar_documento(tipo, modulo, curso)[0])
+    assert "Convivencia, igualdad e inclusión" not in vacio
+    modulo.update(textos_pd_seguimiento_programacion="Reviso la programación cada mes.", textos_pd_convivencia="Trato igual.\nÁmbito\tNorma\tHecho\nIgualdad\tLO 3/2007\t\nSin acoso.",
+                  df_anexos=[{"id": "ANX01", "titulo": "Anexo A. Fichas", "texto": "Pieza\tUnidades\nTubo\t3"}, {"id": "ANX02", "titulo": "Planos", "texto": "Ver aula."},
+                             {"id": "ANX03", "titulo": "", "texto": " "}])
+    c = generar_documento(tipo, modulo, curso)[0]
+    texto = _texto_docx(c)
+    for x in ("Reviso la programación cada mes.", "Convivencia, igualdad e inclusión", "Trato igual.", "Sin acoso.", "Anexo A. Fichas", "Anexo. Planos", "Ver aula."):
+        assert x in texto, x
+    assert texto.index("Anexo A. Fichas") < texto.index("Anexo. Planos") and "Anexo. Anexo" not in texto
+    assert _tabla(c, ["Pieza", "Unidades"])[1] == ["Tubo", "3"]
+    assert _tabla(c, ["Ámbito", "Norma", "Hecho"])[1] == ["Igualdad", "LO 3/2007", ""]  # la última celda vacía no rompe la tabla
