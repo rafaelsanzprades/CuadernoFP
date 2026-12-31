@@ -13,6 +13,7 @@ import os
 import re
 from docxtpl import DocxTemplate
 from helpers_pd_tablas import (
+    insertar_anexo_rubricas,
     nombre_ccaa, contenidos_por_ud, lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 from helpers_catalogo import (
@@ -758,5 +759,6 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     _rellenar_tabla_organizacion_ud(doc, context["tabla_organizacion_ud"])
     _rellenar_tabla_relacion_curricular(doc, context["tabla_relacion_curricular"])
     _reconstruir_tabla_ponderacion_ce(doc, context["tabla_ponderacion_ce"])
+    insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
 
     tpl.save(out_docx)

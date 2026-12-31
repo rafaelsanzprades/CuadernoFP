@@ -387,6 +387,7 @@ def generar_documento(
             "df_ra": module_data.get("df_ra") or [],
             "df_ud": df_ud_pd,
             "df_act": module_data.get("df_act") or [],
+            "df_rubricas": module_data.get("df_rubricas") or [],
             "df_ce": module_data.get("df_ce") or [],
             "df_sgmt": df_sgmt_pd,
             "df_sesiones": module_data.get("df_sesiones") or [],

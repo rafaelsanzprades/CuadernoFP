@@ -299,3 +299,82 @@ def regimen_dual_texto(dual_regimen, tipo_dual=""):
     if d in ("general", "intensivo"):
         return d
     return ""
+
+
+def _puntos(n):
+    try:
+        t = f"{float(n):.2f}".rstrip("0").rstrip(".").replace(".", ",")
+    except (TypeError, ValueError):
+        return ""
+    return f"{t} punto" if t == "1" else f"{t} puntos"
+
+
+def insertar_anexo_rubricas(doc, df_rubricas, df_act):
+    """
+    Añade al final de `doc` el anexo «Rúbricas»: una tabla por rúbrica (criterios en filas, niveles en columnas)
+    y las actividades que la usan (df_act.rubrica_id). Sin rúbricas con criterios, no añade nada.
+    """
+    rubricas = [r for r in (df_rubricas or []) if r.get("criterios")]
+    if not rubricas:
+        return
+    ultima = doc.sections[-1]
+    if ultima.orientation == WD_ORIENT.LANDSCAPE or ultima.page_width > ultima.page_height:
+        s = doc.add_section(WD_SECTION.NEW_PAGE)  # la previsión mensual de PD= va apaisada
+        s.orientation = WD_ORIENT.PORTRAIT
+        s.page_width, s.page_height = s.page_height, s.page_width
+        s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(1.5)
+        titulo = doc.add_heading("Anexo. Rúbricas", level=1)
+    else:
+        titulo = doc.add_heading("Anexo. Rúbricas", level=1)
+        titulo.paragraph_format.page_break_before = True
+    ancho = (doc.sections[-1].page_width - doc.sections[-1].left_margin - doc.sections[-1].right_margin) / 360000
+
+    def celda(cell, texto, negrita=False, centro=False):
+        cell.text = str(texto or "")
+        for p in cell.paragraphs:
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER if centro else WD_ALIGN_PARAGRAPH.LEFT
+            for r in p.runs:
+                r.bold = negrita
+                r.font.name = "Arial"
+                r.font.size = Pt(8)
+                r.font.color.rgb = RGBColor(0, 0, 0)
+
+    for rub in rubricas:
+        doc.add_heading(rub.get("nombre") or "Rúbrica", level=2)
+        if (rub.get("descripcion") or "").strip():
+            doc.add_paragraph(rub["descripcion"].strip())
+        usos = {}
+        for a in df_act or []:
+            if a.get("rubrica_id") and a.get("rubrica_id") == rub.get("id_rubrica") and a.get("is_active") is not False:
+                tri = str(a.get("tri_act") or "")[:1]
+                usos.setdefault(a.get("desc_act") or a.get("Tipo") or a.get("id_act") or "", []).append(f"{tri}ª" if tri.isdigit() else "")
+        if usos:
+            partes = []
+            for nombre, evs in usos.items():
+                evs = sorted({e for e in evs if e})
+                partes.append(f"{nombre} ({', '.join(evs)} evaluación)" if evs else nombre)
+            doc.add_paragraph("Se usa en: " + "; ".join(partes) + ".")
+        n = max(len(c.get("niveles") or []) for c in rub["criterios"])
+        tabla = doc.add_table(rows=1 + len(rub["criterios"]), cols=1 + n)
+        aplicar_bordes_rejilla(tabla)
+        tabla.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tabla.autofit = False
+        primera = ancho if not n else min(4.5, ancho / 3)
+        anchos = [Cm(primera)] + [Cm((ancho - primera) / n)] * n if n else [Cm(primera)]
+        celda(tabla.rows[0].cells[0], "Criterio", negrita=True)
+        for i in range(n):
+            celda(tabla.rows[0].cells[1 + i], f"Nivel {i + 1}", negrita=True, centro=True)
+        rep = OxmlElement("w:tblHeader")
+        rep.set(qn("w:val"), "true")
+        tabla.rows[0]._tr.get_or_add_trPr().append(rep)
+        for fila, c in zip(tabla.rows[1:], rub["criterios"]):
+            maximo = _puntos(c.get("puntuacion_maxima"))
+            celda(fila.cells[0], (c.get("descripcion") or "") + (f"\nMáximo: {maximo}" if maximo else ""))
+            for i, niv in enumerate(c.get("niveles") or []):
+                celda(fila.cells[1 + i], "\n".join(x for x in (niv.get("descripcion"), _puntos(niv.get("puntos"))) if x), centro=True)
+            no_partir = OxmlElement("w:cantSplit")
+            fila._tr.get_or_add_trPr().append(no_partir)
+        for fila in tabla.rows:
+            for i, w in enumerate(anchos):
+                fila.cells[i].width = w
+        doc.add_paragraph()

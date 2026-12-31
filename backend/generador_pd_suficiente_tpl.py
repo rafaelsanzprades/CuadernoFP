@@ -17,7 +17,7 @@ from helpers_catalogo import (
     resolve_feoe_dual, _norm_id,
 )
 from helpers_pd_tablas import (
-    insertar_tabla_instrumentos, insertar_tabla_planificacion, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
+    insertar_anexo_rubricas, insertar_tabla_instrumentos, insertar_tabla_planificacion, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
     lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 
@@ -281,16 +281,16 @@ def _build_context(data: dict) -> dict:
 
     texto_uds = config.get("texto_uds_modulo", "")
     if not texto_uds:
-        texto_uds = f"El módulo de {modulo}, comprende las siguientes unidades formativas:"
+        texto_uds = f"El módulo de {modulo}, comprende las siguientes unidades didácticas:"
     context["texto_uds_modulo"] = texto_uds
 
-    # Lista de UDs en formato "UF{código}_{n} descripción" — un único bucle
+    # Lista de UDs en formato "UD{n}. descripción" — un único bucle
     # dinámico (sustituye a los antiguos placeholders ud1_item..ud11_item,
     # que la plantilla nunca llegó a usar: los dos sitios donde aparecía
     # esta lista tenían el tag genérico sin numerar "{{ ud_item }}", que no
     # existía en el contexto y por tanto salía siempre en blanco).
     list_uf_items = [
-        f"UF{codigo}_{i:02d} {resolve_ud_desc(ud, ud_desc_map)}"
+        f"UD {i}. {resolve_ud_desc(ud, ud_desc_map)}"
         for i, ud in enumerate(df_ud, 1)
     ]
     context["list_uf_items"] = list_uf_items
@@ -768,6 +768,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
         doc, data.get("df_ud", []),
         data.get("info_fechas", {}), data.get("horario", {}), data.get("calendar_notes", {}),
     )
+    insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
 
     tpl.save(out_docx)
 

@@ -357,3 +357,28 @@ def test_pd_jeg_sin_codigos_internos_y_con_ra():
     texto = _texto_docx(contenido)
     assert "PRU-OBJ" not in texto and "REC-AULA" not in texto and "Prueba objetiva escrita" in texto
     assert [f[2] for f in _tabla(contenido, ["N", "Título"])[1:]] == ["RA1", "RA2", "RA2"]
+
+
+@pytest.mark.parametrize("tipo", ["programacion_suficiente_tpl", "programacion_jeg"])
+def test_anexo_de_rubricas_solo_si_las_hay(tipo):
+    m = _modulo_como_la_web()
+    assert "Anexo. Rúbricas" not in _texto_docx(generar_documento(tipo, m, {}, file_format="docx")[0])
+    m["df_rubricas"] = [
+        {"id_rubrica": "R1", "nombre": "Montaje <1>", "criterios": [
+            {"id_criterio": "C1", "descripcion": "Esquema", "puntuacion_maxima": 4,
+             "niveles": [{"id_nivel": "N1", "descripcion": "Con errores", "puntos": 1.32}, {"id_nivel": "N2", "descripcion": "Correcto", "puntos": 4}]},
+            {"id_criterio": "C2", "descripcion": "Defensa", "puntuacion_maxima": 1, "niveles": []}]},
+        {"id_rubrica": "R2", "nombre": "Vacía", "criterios": []},
+    ]
+    m["df_act"][0]["rubrica_id"] = "R1"
+    contenido = generar_documento(tipo, m, {}, file_format="docx")[0]
+    texto = _texto_docx(contenido)
+    assert "Anexo. Rúbricas" in texto and "Montaje &lt;1&gt;" in texto and "Vacía" not in texto
+    assert "Se usa en: E3. Examen teórico escrito (1ª evaluación)." in texto
+    filas = _tabla(contenido, ["Criterio", "Nivel 1"])
+    assert filas[1:] == [["Esquema\nMáximo: 4 puntos", "Con errores\n1,32 puntos", "Correcto\n4 puntos"], ["Defensa\nMáximo: 1 punto", "", ""]]
+
+
+def test_pd_suficiente_habla_de_unidades_didacticas():
+    texto = _texto_docx(generar_documento("programacion_suficiente_tpl", _modulo_como_la_web(), {}, file_format="docx")[0])
+    assert "UD 1. Primera" in texto and "UF3013" not in texto and "unidades formativas" not in texto.lower()
