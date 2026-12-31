@@ -162,12 +162,12 @@
         "desc": "Contribució dels resultats d'aprenentatge als objectius generals del títol."
       },
       "unidades": {
-        "label": "Unitats didàctiques",
-        "desc": "Definició d'unitats didàctiques o unitats de treball i la seva relació amb els RA."
+        "label": "Unitats",
+        "desc": "Unitats didàctiques, de treball o de programació, segons la teva comunitat, i la seva relació amb els RA."
       },
       "secuenciacionUd": {
         "label": "Seqüenciació d'UD",
-        "desc": "Seqüenciació de les sessions de cada unitat didàctica."
+        "desc": "Seqüenciació de les sessions de cada unitat."
       },
       "tareasContenidos": {
         "label": "Projectes i reptes",
@@ -175,7 +175,7 @@
       },
       "contenidosUd": {
         "label": "Continguts → UD",
-        "desc": "Taula de continguts per unitat didàctica agrupats en blocs, amb la seva relació amb RA, objectius generals, hores i instruments d'avaluació."
+        "desc": "Taula de continguts per unitat agrupats en blocs, amb la seva relació amb RA, objectius generals, hores i instruments d'avaluació."
       }
     },
     "metodologia": {
@@ -364,11 +364,11 @@
       },
       "avance": {
         "label": "Avanç d'UD",
-        "desc": "Planificació i seguiment mensual de les unitats didàctiques segons el que s'ha impartit."
+        "desc": "Planificació i seguiment mensual de les unitats segons el que s'ha impartit."
       },
       "progresoRaUd": {
         "label": "Progrés dels RA segons les UD",
-        "desc": "Progrés dels resultats d'aprenentatge segons l'estat i la ponderació de les unitats didàctiques impartides."
+        "desc": "Progrés dels resultats d'aprenentatge segons l'estat i la ponderació de les unitats impartides."
       },
       "planoAula": {
         "label": "Plànol d'aula",
@@ -455,7 +455,7 @@
     "modulo_title": "Configuració del mòdul",
     "modulo_desc": "Configuració de dades, context, plans, FEOE, metodologia, recursos i elements transversals.",
     "matrices_title": "Matrius de relació",
-    "matrices_desc": "Relació i ponderació: OG, RA, CE i UD/T.",
+    "matrices_desc": "Relació i ponderació: OG, RA, CE i UD.",
     "instrumentos_title": "Instrument d'Avaluació",
     "instrumentos_desc": "Instruments d'avaluació, rúbriques, regles de qualificació i procediments d'avaluació.",
     "programacion_title": "Seqüenciació i tasques",
@@ -514,7 +514,7 @@
     "archivos": "Els teus fitxers de grup, programació i curs, el núvol i la verificació de dades.",
     "catalogo": "Famílies, títols, mòduls i currículums (RA i CE).",
     "contexto": "Identificació, entorn i alumnat de la programació.",
-    "curriculo": "Contribució dels RA als objectius, ponderació RA-CE, unitats didàctiques i tasques competencials.",
+    "curriculo": "Contribució dels RA als objectius, ponderació RA-CE, unitats i tasques competencials.",
     "metodologias": "Estratègies i innovació, instruments i recursos, atenció a la diversitat, pla de contingència i elements transversals.",
     "instrumentos": "Instruments d'avaluació, rúbriques, regles de qualificació i procediments d'avaluació.",
     "calendario": "Horari, trimestres, festius, període FEOE, vista mensual i les teues classes d'hui, la setmana i la unitat en curs.",
@@ -663,7 +663,7 @@
       "errorExportar": "Error en exportar la tasca competencial."
     },
     "udConfig": {
-      "errorExportar": "Error en exportar la unitat didàctica."
+      "errorExportar": "Error en exportar la unitat."
     },
     "comun": {
       "errorGuardar": "Error en desar",
@@ -895,7 +895,7 @@
       "infraestructura": "Ex: Aula-taller informatitzada amb 30 llocs...",
       "textoIntroduccion": "Paràgraf introductori del document. Si es deixa buit, es genera un automàticament amb el nom del mòdul, cicle, règim i durada.",
       "marcoNormativo": "Normes que se citen en la introducció. Si es deixa buit: a l’Aragó, el seu marc; en la resta, les normes estatals i un buit per a les de la teua comunitat.",
-      "textoUdsModulo": "Descripció de com s'organitzen les unitats didàctiques. Si es deixa buit, es genera automàticament a partir de df_ud."
+      "textoUdsModulo": "Descripció de com s'organitzen les unitats. Si es deixa buit, es genera automàticament a partir de df_ud."
     },
     "curriculo": {
       "peso": "Pes...",
@@ -1034,7 +1034,7 @@
     },
     "secuenciacion": {
       "configurarTarea": "Configura el projecte o repte",
-      "configurarUd": "Configurar unitat didàctica",
+      "configurarUd": "Configurar unitat",
       "eliminarSesion": "Eliminar sessió",
       "eliminarTarea": "Elimina el projecte o repte",
       "pctInstrumento": "% de l'instrument d'avaluació, si aquesta sessió puntua"
@@ -1511,7 +1511,7 @@
       "horas": "Hores",
       "objetivosGenerales": "Objectius generals",
       "resultadosAprendizaje": "Resultats d'aprenentatge",
-      "unidadDidacticaTrabajo": "Unitat didàctica o de treball",
+      "unidadDidacticaTrabajo": "Unitat",
       "relevanciaCe": "Rellevància",
       "objAbrev": "Obj",
       "evalAbrev": "AVAL.",
@@ -1521,7 +1521,7 @@
     "dashboard": {
       "imp": "Imp",
       "prv": "Prev",
-      "udUnidadDidactica": "UD. Unitat didàctica"
+      "udUnidadDidactica": "UD. Unitat"
     },
     "diario": {
       "estadoPdevc": "Estat PdEvC",
@@ -2062,7 +2062,7 @@
       "avisoModeloSimplificado": "Aquests 3 camps són específics del document \"Programació suficient\" (model oficial simplificat). Si es deixen buits, es genera automàticament un text per defecte raonable a partir de la resta de dades del mòdul.",
       "marcoNormativo": "Marc normatiu",
       "introduccion": "Introducció",
-      "udsModulo": "Unitats didàctiques del mòdul",
+      "udsModulo": "Unitats del mòdul",
       "tituloAutoriaPublicidad": "Dades d'autoria i publicitat",
       "cargandoDatos": "Carregant dades del context...",
       "cargandoDatosMetodologia": "Carregant dades de metodologia...",
@@ -2155,7 +2155,7 @@
       "nuevoCursoTitulo": "Nou curs a partir d'aquesta programació",
       "planificadas": "Planificades",
       "preparandoEspacio": "Preparant el teu espai...",
-      "progresoPorUD": "Progrés per unitat didàctica",
+      "progresoPorUD": "Progrés per unitat",
       "reutilizarPrefijo": "Reutilitza",
       "reutilizarSufijo": "per a un curs acadèmic nou, sense partir de zero.",
       "sinDocencia": "Sense docència",
@@ -2214,8 +2214,8 @@
       "rubricaAsignada": "Rúbrica assignada",
       "rubricaDescripcion": "Si assignes una rúbrica, aquest instrument es podrà qualificar per nivells en comptes d'amb una nota directa.",
       "sinRubrica": "-- Sense rúbrica --",
-      "unidadDidactica": "Unitat didàctica",
-      "unidadDidacticaDescripcion": "A quina unitat didàctica pertany aquest instrument (alimenta la columna Eval. de Currículum > Unitats didàctiques).",
+      "unidadDidactica": "Unitat",
+      "unidadDidacticaDescripcion": "A quina unitat pertany aquest instrument (alimenta la columna Eval. de Currículum > Unitats).",
       "sinUnidadDidactica": "-- Sense assignar --",
       "matrizCoberturaTitulo": "Matriu de cobertura CE × Instrument",
       "matrizCoberturaSinDatos": "Afegeix criteris d'avaluació i instruments per veure aquí quins CE queden sense cap instrument que els avaluï.",
@@ -2382,8 +2382,8 @@
       "horasPorComunidad": "Hores: les fixa cada comunitat"
     },
     "curriculo": {
-      "sinUnidadesDidacticas": "Encara no hi ha unitats didàctiques definides -- crea-les a la pestanya \"Unitats didàctiques\".",
-      "contenidosUdDescripcion": "Agrupa les unitats didàctiques per bloc de continguts i mostra d'un cop d'ull la seva relació amb RA, objectius generals, hores i instruments d'avaluació.",
+      "sinUnidadesDidacticas": "Encara no hi ha unitats definides -- crea-les a la pestanya \"Unitats\".",
+      "contenidosUdDescripcion": "Agrupa les unitats per bloc de continguts i mostra d'un cop d'ull la seva relació amb RA, objectius generals, hores i instruments d'avaluació.",
       "sinBloqueAsignado": "Sense bloc assignat",
       "bloqueContenido": "Bloc de continguts",
       "contenidosPorUd": "Continguts per UD",
@@ -2401,10 +2401,10 @@
       "cargandoMatrices": "Carregant matrius...",
       "confirmarAutocompletarPlanSesiones": "Segur que vols autocompletar el pla de sessions? Això reemplaçarà les sessions actuals de totes les UD.",
       "totalSumaPctRa": "Total suma % RA:",
-      "sinUnidadesDidacticasTitulo": "No hi ha unitats didàctiques",
-      "sinUnidadesDidacticasDesc1": "Encara no has creat cap unitat didàctica (UD).",
+      "sinUnidadesDidacticasTitulo": "No hi ha unitats",
+      "sinUnidadesDidacticasDesc1": "Encara no has creat cap unitat (UD).",
       "sinUnidadesDidacticasDesc2": "Per seqüenciar sessions, primer has de crear les UD més amunt.",
-      "unidadDidacticaSingular": "Unitat didàctica",
+      "unidadDidacticaSingular": "Unitat",
       "leyendaCompletado": "Completat",
       "leyendaEnCurso": "En curs",
       "leyendaPendiente": "Pendent",
@@ -2543,7 +2543,7 @@
       "moduloActivo": "Mòdul actiu: {{id}}",
       "horasSemanales": "Hores setmanals: {{h}} h",
       "horasBoa": "Hores del mòdul: {{h}} h",
-      "udTitulo": "Unitats didàctiques (UD)",
+      "udTitulo": "Unitats (UD)",
       "sinUdDefinidas": "No hi ha UD definides",
       "udDefinidas": "{{count}} UD definides",
       "horasDeclaradas": "Hores declarades: {{udHoras}} / {{moduloHoras}} h del mòdul",
@@ -2802,7 +2802,7 @@
           "q2": "On es guarden les meves dades?",
           "a2": "Les dades de la teva programació i els teus cursos resideixen al teu propi navegador (IndexedDB). Tu tens el control absolut sobre elles. Per seguretat, es recomana utilitzar freqüentment l'exportació d'arxius (BYOC) des d'Arxius > Dades.",
           "q3": "Quina diferència hi ha entre 'Programació' i 'Curs'?",
-          "a3": "És un concepte vital: la 'Programació' és el teu motlle teòric; conté la llei pura (Resultats d'aprenentatge, Criteris d'avaluació) i les teves unitats didàctiques (reutilitzable any rere any). El 'Curs' és la instància real; representa un grup concret d'alumnat de carn i ossos en un any escolar específic, amb les seves notes i absències.",
+          "a3": "És un concepte vital: la 'Programació' és el teu motlle teòric; conté la llei pura (Resultats d'aprenentatge, Criteris d'avaluació) i les teves unitats (reutilitzable any rere any). El 'Curs' és la instància real; representa un grup concret d'alumnat de carn i ossos en un any escolar específic, amb les seves notes i absències.",
           "q4": "Què passa si esborro les dades o la memòria cau del meu navegador?",
           "a4": "Si esborres la memòria cau profunda del navegador sense haver exportat prèviament les teves dades, perdràs la teva feina. Per això és vital utilitzar periòdicament el botó 'Exportar' per desar el teu progrés en un arxiu .json i mantenir còpies de seguretat locals.",
           "q5": "Puc treballar des de diversos ordinadors?",
@@ -2981,8 +2981,8 @@
       "sinDocumentosApoyo": "Encara no hi ha documents de suport en aquesta secció.",
       "curriculoDesc": "Encreuament de resultats d'aprenentatge i criteris; documents d'UD i tasques.",
       "matrizRaUdTitulo": "Matriu RA ↔ UD",
-      "matrizRaUdDesc": "Taula creuada de RA i la seva relació amb les unitats didàctiques.",
-      "sinUdDefinidas": "No hi ha unitats didàctiques definides.",
+      "matrizRaUdDesc": "Taula creuada de RA i la seva relació amb les unitats.",
+      "sinUdDefinidas": "No hi ha unitats definides.",
       "tareaCompetencialTitulo": "Tasca competencial",
       "sinTareasDefinidas": "No hi ha tasques competencials definides.",
       "metodologiaDesc": "Estratègies metodològiques i recursos.",
@@ -3004,7 +3004,7 @@
       "seguimientoDiarioTitulo": "Seguiment diari",
       "seguimientoDiarioDesc": "Registre detallat de la planificació del dia a dia.",
       "clasesPorUdTitulo": "Classes per UD",
-      "clasesPorUdDesc": "Seqüenciació de sessions de cada unitat didàctica.",
+      "clasesPorUdDesc": "Seqüenciació de sessions de cada unitat.",
       "planificacionTitulo": "Planificació",
       "planificacionDesc": "Distribució temporal mensual (previst/impartit) per UD.",
       "calificacionesDesc": "Butlletins, actes d'avaluació i informes per alumne/a.",

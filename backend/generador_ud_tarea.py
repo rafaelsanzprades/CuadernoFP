@@ -1,12 +1,13 @@
 import os
 from docx import Document
+from helpers_pd_tablas import con_nombre_unidad
 from docx.shared import Pt
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 def generate_ud(ud_data, info_modulo, out_docx, out_pdf):
     doc = Document()
     
-    title = doc.add_heading(f"Unidad Didáctica {ud_data.get('id_ud', '')}", level=0)
+    title = doc.add_heading(f"{con_nombre_unidad('Unidad didáctica', info_modulo.get('ccaa'))} {ud_data.get('id_ud', '')}", level=0)
     title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     
     doc.add_heading(ud_data.get("desc_ud", "Sin título"), level=1)

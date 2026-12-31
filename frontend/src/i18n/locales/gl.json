@@ -162,12 +162,12 @@
         "desc": "Contribución dos resultados de aprendizaxe aos obxectivos xerais do título."
       },
       "unidades": {
-        "label": "Unidades didácticas",
-        "desc": "Definición de unidades didácticas ou unidades de traballo e a súa relación cos RA."
+        "label": "Unidades",
+        "desc": "Unidades didácticas, de traballo ou de programación, segundo a túa comunidade, e a súa relación cos RA."
       },
       "secuenciacionUd": {
         "label": "Secuenciación de UD",
-        "desc": "Secuenciación das sesións de cada unidade didáctica."
+        "desc": "Secuenciación das sesións de cada unidade."
       },
       "tareasContenidos": {
         "label": "Proxectos e retos",
@@ -175,7 +175,7 @@
       },
       "contenidosUd": {
         "label": "Contidos → UD",
-        "desc": "Táboa de contidos por unidade didáctica agrupados en bloques, coa súa relación con RA, obxectivos xerais, horas e instrumentos de avaliación."
+        "desc": "Táboa de contidos por unidade agrupados en bloques, coa súa relación con RA, obxectivos xerais, horas e instrumentos de avaliación."
       }
     },
     "metodologia": {
@@ -364,11 +364,11 @@
       },
       "avance": {
         "label": "Avance de UD",
-        "desc": "Planificación e seguimento mensual das unidades didácticas segundo o impartido."
+        "desc": "Planificación e seguimento mensual das unidades segundo o impartido."
       },
       "progresoRaUd": {
         "label": "Progreso dos RA segundo as UD",
-        "desc": "Progreso dos resultados de aprendizaxe segundo o estado e a ponderación das unidades didácticas impartidas."
+        "desc": "Progreso dos resultados de aprendizaxe segundo o estado e a ponderación das unidades impartidas."
       },
       "planoAula": {
         "label": "Plano de aula",
@@ -455,7 +455,7 @@
     "modulo_title": "Configuración do módulo",
     "modulo_desc": "Configuración de datos, contexto, plans, FEOE, metodoloxía, recursos e elementos transversais.",
     "matrices_title": "Matrices de relación",
-    "matrices_desc": "Relación e ponderación: OG, RA, CE e UD/T.",
+    "matrices_desc": "Relación e ponderación: OG, RA, CE e UD.",
     "instrumentos_title": "Instrumento de avaliación",
     "instrumentos_desc": "Instrumentos de avaliación, rúbricas, regras de cualificación e procedementos de avaliación.",
     "programacion_title": "Secuenciación e tarefas",
@@ -514,7 +514,7 @@
     "archivos": "Os teus ficheiros de grupo, programación e curso, a nube e a verificación de datos.",
     "catalogo": "Familias, títulos, módulos e currículos (RA e CE).",
     "contexto": "Identificación, contorno e alumnado da programación.",
-    "curriculo": "Contribución dos RA aos obxectivos, ponderación RA-CE, unidades didácticas e tarefas competenciais.",
+    "curriculo": "Contribución dos RA aos obxectivos, ponderación RA-CE, unidades e tarefas competenciais.",
     "metodologias": "Estratexias e innovación, instrumentos e recursos, atención á diversidade, plan de continxencia e elementos transversais.",
     "instrumentos": "Instrumentos de avaliación, rúbricas, regras de cualificación e procedementos de avaliación.",
     "calendario": "Horario, trimestres, festivos, período FEOE, vista mensual e as túas clases de hoxe, a semana e a unidade en curso.",
@@ -663,7 +663,7 @@
       "errorExportar": "Erro ao exportar a tarefa competencial."
     },
     "udConfig": {
-      "errorExportar": "Erro ao exportar a unidade didáctica."
+      "errorExportar": "Erro ao exportar a unidade."
     },
     "comun": {
       "errorGuardar": "Erro ao gardar",
@@ -895,7 +895,7 @@
       "infraestructura": "Ex: Aula-obradoiro informatizada con 30 postos...",
       "textoIntroduccion": "Parágrafo introdutorio do documento. Se se deixa baleiro, xérase un automaticamente co nome do módulo, ciclo, réxime e duración.",
       "marcoNormativo": "Normas que se citan na introdución. Se se deixa baleiro: en Aragón, o seu marco; no resto, as normas estatais e un oco para as da túa comunidade.",
-      "textoUdsModulo": "Descrición de como se organizan as unidades didácticas. Se se deixa baleiro, xérase automaticamente a partir de df_ud."
+      "textoUdsModulo": "Descrición de como se organizan as unidades. Se se deixa baleiro, xérase automaticamente a partir de df_ud."
     },
     "curriculo": {
       "peso": "Peso...",
@@ -1034,7 +1034,7 @@
     },
     "secuenciacion": {
       "configurarTarea": "Configurar proxecto ou reto",
-      "configurarUd": "Configurar unidade didáctica",
+      "configurarUd": "Configurar unidade",
       "eliminarSesion": "Eliminar sesión",
       "eliminarTarea": "Eliminar proxecto ou reto",
       "pctInstrumento": "% do instrumento de avaliación, se esta sesión puntúa"
@@ -1511,7 +1511,7 @@
       "horas": "Horas",
       "objetivosGenerales": "Obxectivos xerais",
       "resultadosAprendizaje": "Resultados de aprendizaxe",
-      "unidadDidacticaTrabajo": "Unidade didáctica ou de traballo",
+      "unidadDidacticaTrabajo": "Unidade",
       "relevanciaCe": "Relevancia",
       "objAbrev": "Obx",
       "evalAbrev": "AVAL.",
@@ -1521,7 +1521,7 @@
     "dashboard": {
       "imp": "Imp",
       "prv": "Prev",
-      "udUnidadDidactica": "UD. Unidade didáctica"
+      "udUnidadDidactica": "UD. Unidade"
     },
     "diario": {
       "estadoPdevc": "Estado PdEvC",
@@ -2062,7 +2062,7 @@
       "avisoModeloSimplificado": "Estes 3 campos son específicos do documento \"Programación suficiente\" (modelo oficial simplificado). Se se deixan baleiros, xérase automaticamente un texto por defecto razoable a partir do resto de datos do módulo.",
       "marcoNormativo": "Marco normativo",
       "introduccion": "Introdución",
-      "udsModulo": "Unidades didácticas do módulo",
+      "udsModulo": "Unidades do módulo",
       "tituloAutoriaPublicidad": "Datos de autoría e publicidade",
       "cargandoDatos": "Cargando datos do contexto...",
       "cargandoDatosMetodologia": "Cargando datos de metodoloxía...",
@@ -2155,7 +2155,7 @@
       "nuevoCursoTitulo": "Novo curso a partir desta programación",
       "planificadas": "Planificadas",
       "preparandoEspacio": "Preparando o teu espazo...",
-      "progresoPorUD": "Progreso por unidade didáctica",
+      "progresoPorUD": "Progreso por unidade",
       "reutilizarPrefijo": "Reutiliza",
       "reutilizarSufijo": "para un curso académico novo, sen partir de cero.",
       "sinDocencia": "Sen docencia",
@@ -2214,8 +2214,8 @@
       "rubricaAsignada": "Rúbrica asignada",
       "rubricaDescripcion": "Se asignas unha rúbrica, este instrumento poderase cualificar por niveis en vez de cunha nota directa.",
       "sinRubrica": "-- Sen rúbrica --",
-      "unidadDidactica": "Unidade didáctica",
-      "unidadDidacticaDescripcion": "A que unidade didáctica pertence este instrumento (alimenta a columna Eval. de Currículo > Unidades didácticas).",
+      "unidadDidactica": "Unidade",
+      "unidadDidacticaDescripcion": "A que unidade pertence este instrumento (alimenta a columna Eval. de Currículo > Unidades).",
       "sinUnidadDidactica": "-- Sen asignar --",
       "matrizCoberturaTitulo": "Matriz de cobertura CE × Instrumento",
       "matrizCoberturaSinDatos": "Engade criterios de avaliación e instrumentos para ver aquí que CE quedan sen ningún instrumento que os avalíe.",
@@ -2382,8 +2382,8 @@
       "horasPorComunidad": "Horas: fíxaas cada comunidade"
     },
     "curriculo": {
-      "sinUnidadesDidacticas": "Aínda non hai unidades didácticas definidas -- creaas na pestana \"Unidades didácticas\".",
-      "contenidosUdDescripcion": "Agrupa as unidades didácticas por bloque de contidos e mostra dun vistazo a súa relación con RA, obxectivos xerais, horas e instrumentos de avaliación.",
+      "sinUnidadesDidacticas": "Aínda non hai unidades definidas -- creaas na pestana \"Unidades\".",
+      "contenidosUdDescripcion": "Agrupa as unidades por bloque de contidos e mostra dun vistazo a súa relación con RA, obxectivos xerais, horas e instrumentos de avaliación.",
       "sinBloqueAsignado": "Sen bloque asignado",
       "bloqueContenido": "Bloque de contidos",
       "contenidosPorUd": "Contidos por UD",
@@ -2401,10 +2401,10 @@
       "cargandoMatrices": "Cargando matrices...",
       "confirmarAutocompletarPlanSesiones": "Seguro que queres autocompletar o plan de sesións? Isto substituirá as sesións actuais de todas as UD.",
       "totalSumaPctRa": "Total suma % RA:",
-      "sinUnidadesDidacticasTitulo": "Non hai unidades didácticas",
-      "sinUnidadesDidacticasDesc1": "Aínda non creaches ningunha unidade didáctica (UD).",
+      "sinUnidadesDidacticasTitulo": "Non hai unidades",
+      "sinUnidadesDidacticasDesc1": "Aínda non creaches ningunha unidade (UD).",
       "sinUnidadesDidacticasDesc2": "Para secuenciar sesións, primeiro debes crear as UD máis arriba.",
-      "unidadDidacticaSingular": "Unidade didáctica",
+      "unidadDidacticaSingular": "Unidade",
       "leyendaCompletado": "Completado",
       "leyendaEnCurso": "En curso",
       "leyendaPendiente": "Pendente",
@@ -2543,7 +2543,7 @@
       "moduloActivo": "Módulo activo: {{id}}",
       "horasSemanales": "Horas semanais: {{h}} h",
       "horasBoa": "Horas do módulo: {{h}} h",
-      "udTitulo": "Unidades didácticas (UD)",
+      "udTitulo": "Unidades (UD)",
       "sinUdDefinidas": "Non hai UD definidas",
       "udDefinidas": "{{count}} UD definidas",
       "horasDeclaradas": "Horas declaradas: {{udHoras}} / {{moduloHoras}} h do módulo",
@@ -2802,7 +2802,7 @@
           "q2": "Onde se gardan os meus datos?",
           "a2": "Os datos da túa programación e dos teus cursos residen no teu propio navegador (IndexedDB). Ti tes o control absoluto sobre eles. Por seguridade, recoméndase usar con frecuencia a exportación de ficheiros (BYOC) desde Ficheiros > Datos.",
           "q3": "Que diferenza hai entre 'Programación' e 'Curso'?",
-          "a3": "É un concepto vital: a 'Programación' é o teu molde teórico; contén a lei pura (Resultados de aprendizaxe, Criterios de avaliación) e as túas unidades didácticas (reutilizable ano tras ano). O 'Curso' é a instancia real; representa a un grupo concreto de alumnado de carne e óso nun ano escolar específico, coas súas notas e faltas.",
+          "a3": "É un concepto vital: a 'Programación' é o teu molde teórico; contén a lei pura (Resultados de aprendizaxe, Criterios de avaliación) e as túas unidades (reutilizable ano tras ano). O 'Curso' é a instancia real; representa a un grupo concreto de alumnado de carne e óso nun ano escolar específico, coas súas notas e faltas.",
           "q4": "Que pasa se borro os datos ou a caché do meu navegador?",
           "a4": "Se borras a caché profunda do navegador sen exportar previamente os teus datos, perderás o teu traballo. Por iso é vital usar periodicamente o botón 'Exportar' para gardar o teu progreso nun ficheiro .json e manter copias de seguridade locais.",
           "q5": "Podo traballar desde varios ordenadores?",
@@ -2981,8 +2981,8 @@
       "sinDocumentosApoyo": "Aínda non hai documentos de apoio nesta sección.",
       "curriculoDesc": "Cruzamento de resultados de aprendizaxe e criterios; documentos de UD e tarefas.",
       "matrizRaUdTitulo": "Matriz RA ↔ UD",
-      "matrizRaUdDesc": "Táboa cruzada de RA e a súa relación coas unidades didácticas.",
-      "sinUdDefinidas": "Non hai unidades didácticas definidas.",
+      "matrizRaUdDesc": "Táboa cruzada de RA e a súa relación coas unidades.",
+      "sinUdDefinidas": "Non hai unidades definidas.",
       "tareaCompetencialTitulo": "Tarefa competencial",
       "sinTareasDefinidas": "Non hai tarefas competenciais definidas.",
       "metodologiaDesc": "Estratexias metodolóxicas e recursos.",
@@ -3004,7 +3004,7 @@
       "seguimientoDiarioTitulo": "Seguimento diario",
       "seguimientoDiarioDesc": "Rexistro detallado da planificación do día a día.",
       "clasesPorUdTitulo": "Clases por UD",
-      "clasesPorUdDesc": "Secuenciación de sesións de cada unidade didáctica.",
+      "clasesPorUdDesc": "Secuenciación de sesións de cada unidade.",
       "planificacionTitulo": "Planificación",
       "planificacionDesc": "Distribución temporal mensual (previsto/impartido) por UD.",
       "calificacionesDesc": "Boletíns, actas de avaliación e informes por alumno/a.",

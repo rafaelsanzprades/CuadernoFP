@@ -52,7 +52,7 @@ export function UdConfigModal({ ud, onClose, onSave }: UdConfigModalProps) {
       await descargarArchivo(blob, `UD_${ud.id_ud}.zip`);
     } catch (err) {
       console.error(err);
-      toast.error(t('toasts.udConfig.errorExportar', {defaultValue: "Error al exportar la unidad didáctica."}));
+      toast.error(t('toasts.udConfig.errorExportar', {defaultValue: "Error al exportar la unidad."}));
     } finally {
       setIsExporting(false);
     }

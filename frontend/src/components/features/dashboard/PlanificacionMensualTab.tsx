@@ -73,7 +73,7 @@ export function PlanificacionMensualTab() {
             </tr>
             <tr className="border-b border-[var(--glass-border)] text-caption text-muted bg-foreground/5">
               <th className="p-2 w-[50px] max-w-[50px] sticky left-0 bg-[#111827] z-10 border-r border-[var(--glass-border)] text-center" title={t('tooltips.dashboard.trimestreFinUd', {defaultValue: 'Trimestre en el que termina la UD'})}>Tri.</th>
-              <th className="p-2 w-[440px] max-w-[440px] sticky left-[50px] bg-[#111827] z-10 border-r border-[var(--glass-border)] text-left font-bold text-foreground">{t('tablas.dashboard.udUnidadDidactica', {defaultValue: 'UD. Unidad didáctica'})}</th>
+              <th className="p-2 w-[440px] max-w-[440px] sticky left-[50px] bg-[#111827] z-10 border-r border-[var(--glass-border)] text-left font-bold text-foreground">{t('tablas.dashboard.udUnidadDidactica', {defaultValue: 'UD. Unidad'})}</th>
               <th className="p-2 w-[64px] max-w-[64px] sticky left-[490px] bg-[#111827] z-10 text-center text-info">{t('tablas.dashboard.prv', {defaultValue: 'Prv'})}</th>
               <th className="p-2 w-[64px] max-w-[64px] sticky left-[554px] bg-[#111827] z-10 text-center text-[#14a085]/70">{t('tablas.dashboard.imp', {defaultValue: 'Imp'})}</th>
               <th className="p-2 w-[90px] max-w-[90px] truncate overflow-hidden sticky left-[618px] bg-[#111827] z-10 text-center text-warning border-r border-[var(--glass-border)]" title={t('tooltips.dashboard.pctImpartidoPrevisto', {defaultValue: '% impartido / previsto'})}>%Imp/Prv</th>

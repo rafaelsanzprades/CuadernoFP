@@ -84,7 +84,7 @@ export const GUIA_PASOS: {
       },
       {
         numero: "1.3",
-        titulo: "Definir el currículo, las unidades didácticas y los proyectos y retos",
+        titulo: "Definir el currículo, las unidades y los proyectos y retos",
         nodes: [
           {
             label: "Bloque", text: "Programación",
@@ -98,7 +98,7 @@ export const GUIA_PASOS: {
                   { label: "Pestaña", text: "Contribución OG <- RA", children: [
                     { label: "Bloque", text: "Matriz de contribución de cada RA a los objetivos generales del título." },
                   ] },
-                  { label: "Pestaña", text: "Unidades didácticas", children: [
+                  { label: "Pestaña", text: "Unidades", children: [
                     { label: "Botón", text: '"Añadir nueva UD". Crea los temas.' },
                     { label: "Tabla", text: "Haz clic en la intersección de la UD con el RA al que contribuye." },
                     { label: "Columnas", text: "A la derecha de los RA: \"Bloque de contenidos\" (texto libre para agrupar UD), y, de solo lectura, los objetivos generales (OG) y los instrumentos de evaluación de cada UD. Con ellas la tabla cubre la relación UD ↔ contenidos ↔ RA ↔ OG del Art. 100 del Decreto 91/2024; el PDF/DOCX de MagIA se descarga desde esta misma pestaña." },
@@ -313,7 +313,7 @@ export const GUIA_PASOS: {
               {
                 label: "Página", text: "Calendario",
                 children: [
-                  { label: "Pestaña", text: "Agenda", children: [{ label: "Acción", text: "Resumen de las clases de hoy, contexto de la semana y desarrollo de la unidad didáctica en curso." }] },
+                  { label: "Pestaña", text: "Agenda", children: [{ label: "Acción", text: "Resumen de las clases de hoy, contexto de la semana y desarrollo de la unidad en curso." }] },
                 ],
               },
             ],
@@ -364,7 +364,7 @@ export const GUIA_PASOS: {
                 children: [
                   { label: "Pestaña", text: "Expediente", children: [{ label: "Acordeones", text: "Por alumno/a: \"Boletín individual de calificaciones\" (con botón de impresión), \"Informe de evidencias\" (línea temporal de calificaciones, reclamaciones, asistencia y diario) e \"Inserción laboral\"." }] },
                   { label: "Pestaña", text: "Mejora", children: [{ label: "Acción", text: "Indicadores de calidad EQAVET y propuestas de mejora del módulo, de cara a la memoria final de curso." }] },
-                  { label: "Pestaña", text: "Avance de UD", children: [{ label: "Acción", text: "Planificación y seguimiento mensual de las unidades didácticas según lo impartido (UD × mes)." }] },
+                  { label: "Pestaña", text: "Avance de UD", children: [{ label: "Acción", text: "Planificación y seguimiento mensual de las unidades según lo impartido (UD × mes)." }] },
                   { label: "Pestaña", text: "Progreso RA-UD", children: [{ label: "Acción", text: "Una tarjeta por RA con la nota mínima, media y máxima del grupo, su avance, sus horas y el estado de sus UD: completada, en curso o pendiente; los RA sin docencia todavía aparecen atenuados." }] },
                 ],
               },

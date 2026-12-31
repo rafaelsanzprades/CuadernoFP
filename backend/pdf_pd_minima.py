@@ -55,6 +55,7 @@ def _tabla_instrumentos(ctx):
 
 
 def _tabla_planificacion(data, ancho):
+    from helpers_pd_tablas import con_nombre_unidad
     from planning_generator import generate_planning, MESES_DISPLAY as meses
 
     filas = generate_planning(data.get("df_ud") or [], data.get("info_fechas") or {}, data.get("horario") or {}, data.get("calendar_notes") or {})
@@ -72,7 +73,7 @@ def _tabla_planificacion(data, ancho):
         return str(int(v)) if float(v).is_integer() else str(v)
 
     celda_ud = ParagraphStyle("cu", fontName=B, fontSize=10, leading=11.5)
-    datos = [["Tri.", "UD. Unidad didáctica", "Prev."] + list(meses)]
+    datos = [["Tri.", con_nombre_unidad("UD. Unidad didáctica", (data.get("info_modulo") or {}).get("ccaa")), "Prev."] + list(meses)]
     for f in filas:
         ev = f.get("ev")
         fila = [f"{ev}ª" if ev else "", Paragraph(escape(etiqueta(f)), celda_ud), entero(f.get("horas_ud")) if f.get("horas_ud") else ""]

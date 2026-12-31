@@ -162,12 +162,12 @@
         "desc": "Contribution of the learning outcomes to the general objectives of the qualification."
       },
       "unidades": {
-        "label": "Teaching units",
-        "desc": "Definition of teaching units or work units and their relationship with the RA."
+        "label": "Units",
+        "desc": "Teaching, work or programming units, depending on your region, and their relationship with the RA."
       },
       "secuenciacionUd": {
         "label": "Sequencing of UD",
-        "desc": "Sequencing of the sessions of each teaching unit."
+        "desc": "Sequencing of the sessions of each unit."
       },
       "tareasContenidos": {
         "label": "Projects and challenges",
@@ -175,7 +175,7 @@
       },
       "contenidosUd": {
         "label": "Contents → UD",
-        "desc": "Table of contents by teaching unit grouped into blocks, showing their relationship with RA, general objectives, hours and assessment instruments."
+        "desc": "Table of contents by unit grouped into blocks, showing their relationship with RA, general objectives, hours and assessment instruments."
       }
     },
     "metodologia": {
@@ -363,12 +363,12 @@
         "desc": "Today's classes, the week and the current unit."
       },
       "avance": {
-        "label": "Teaching unit progress",
-        "desc": "Monthly planning and tracking of the teaching units based on what has been delivered."
+        "label": "Unit progress",
+        "desc": "Monthly planning and tracking of the units based on what has been delivered."
       },
       "progresoRaUd": {
-        "label": "RA progress by teaching unit",
-        "desc": "Progress of the learning outcomes based on the status and weighting of the teaching units delivered."
+        "label": "RA progress by unit",
+        "desc": "Progress of the learning outcomes based on the status and weighting of the units delivered."
       },
       "planoAula": {
         "label": "Classroom layout",
@@ -449,13 +449,13 @@
     "diario_title": "Daily tracking",
     "diario_desc": "Classroom journal, contingencies, attendance control and alerts.",
     "evaluacion_title": "Grade",
-    "evaluacion_desc": "Record per student (report card, evidence report and job placement), teaching unit and RA progress, and module improvement (EQAVET and PDCA).",
+    "evaluacion_desc": "Record per student (report card, evidence report and job placement), unit and RA progress, and module improvement (EQAVET and PDCA).",
     "calendario_title": "Calendar",
     "calendario_desc": "Set holidays, evaluations and your weekly schedule.",
     "modulo_title": "Module configuration",
     "modulo_desc": "Data configuration, context, plans, FEOE, methodology, resources and transversal elements.",
     "matrices_title": "Relationship matrices",
-    "matrices_desc": "Relationship and weighting: OG, RA, CE and UD/T.",
+    "matrices_desc": "Relationship and weighting: OG, RA, CE and UD.",
     "instrumentos_title": "Evaluation instrument",
     "instrumentos_desc": "Assessment instruments, rubrics, grading rules and assessment procedures.",
     "programacion_title": "Sequencing and tasks",
@@ -514,14 +514,14 @@
     "archivos": "Your group, plan and course files, the cloud and data verification.",
     "catalogo": "Families, qualifications, modules and curricula (RA and CE).",
     "contexto": "Identification, environment and students of the programme.",
-    "curriculo": "Contribution of RA to objectives, RA-CE weighting, teaching units and competency-based tasks.",
+    "curriculo": "Contribution of RA to objectives, RA-CE weighting, units and competency-based tasks.",
     "metodologias": "Strategies and innovation, instruments and resources, attention to diversity, contingency plan and transversal elements.",
     "instrumentos": "Assessment instruments, rubrics, grading rules and assessment procedures.",
     "calendario": "Schedule, terms, holidays, FEOE period, monthly view and today's classes, the week and the current unit.",
     "alumnado": "Enrollment, career guidance, group profile and classroom layout.",
     "sesiones": "Attendance, dropout and diary of teaching sessions.",
     "calificaciones": "Grades and company assessment (FEOE) per student, term summary and appeals.",
-    "cierre": "Record per student (report card, evidence report and job placement), teaching unit and RA progress, and module improvement (EQAVET and PDCA)."
+    "cierre": "Record per student (report card, evidence report and job placement), unit and RA progress, and module improvement (EQAVET and PDCA)."
   },
   "toasts": {
     "calendario": {
@@ -663,7 +663,7 @@
       "errorExportar": "Error exporting the competency-based task."
     },
     "udConfig": {
-      "errorExportar": "Error exporting the teaching unit."
+      "errorExportar": "Error exporting the unit."
     },
     "comun": {
       "errorGuardar": "Error saving",
@@ -895,7 +895,7 @@
       "infraestructura": "E.g.: Computerized classroom-workshop with 30 workstations...",
       "textoIntroduccion": "Introductory paragraph of the document. If left empty, one is generated automatically with the module name, cycle, arrangement and duration.",
       "marcoNormativo": "Regulations cited in the introduction. If left empty: Aragón’s framework in Aragón; elsewhere, the national rules and a gap for your region’s ones.",
-      "textoUdsModulo": "Description of how the teaching units are organized. If left empty, it is generated automatically from df_ud."
+      "textoUdsModulo": "Description of how the units are organized. If left empty, it is generated automatically from df_ud."
     },
     "curriculo": {
       "peso": "Weight...",
@@ -1034,7 +1034,7 @@
     },
     "secuenciacion": {
       "configurarTarea": "Configure project or challenge",
-      "configurarUd": "Configure teaching unit",
+      "configurarUd": "Configure unit",
       "eliminarSesion": "Remove session",
       "eliminarTarea": "Delete project or challenge",
       "pctInstrumento": "% of the assessment instrument, if this session scores"
@@ -1511,7 +1511,7 @@
       "horas": "Hours",
       "objetivosGenerales": "General objectives",
       "resultadosAprendizaje": "Learning outcomes",
-      "unidadDidacticaTrabajo": "Teaching or work unit",
+      "unidadDidacticaTrabajo": "Unit",
       "relevanciaCe": "Relevance",
       "objAbrev": "Obj",
       "evalAbrev": "EVAL.",
@@ -1521,7 +1521,7 @@
     "dashboard": {
       "imp": "Done",
       "prv": "Plan",
-      "udUnidadDidactica": "UD. Teaching unit"
+      "udUnidadDidactica": "UD. Unit"
     },
     "diario": {
       "estadoPdevc": "PdEvC status",
@@ -2062,7 +2062,7 @@
       "avisoModeloSimplificado": "These 3 fields are specific to the \"Sufficient programming\" document (official simplified model). If left blank, a reasonable default text is auto-generated from the rest of the module's data.",
       "marcoNormativo": "Regulatory framework",
       "introduccion": "Introduction",
-      "udsModulo": "Teaching units of the module",
+      "udsModulo": "Units of the module",
       "tituloAutoriaPublicidad": "Authorship and publication details",
       "cargandoDatos": "Loading context data...",
       "cargandoDatosMetodologia": "Loading methodology data...",
@@ -2155,7 +2155,7 @@
       "nuevoCursoTitulo": "New course from this curriculum plan",
       "planificadas": "Planned",
       "preparandoEspacio": "Preparing your space...",
-      "progresoPorUD": "Progress by teaching unit",
+      "progresoPorUD": "Progress by unit",
       "reutilizarPrefijo": "Reuse",
       "reutilizarSufijo": "for a new academic year, without starting from scratch.",
       "sinDocencia": "Without teaching",
@@ -2181,7 +2181,7 @@
       "deSesiones": "{{actual}} of {{total}} sessions",
       "diaNoLectivo": "Non-teaching day",
       "semanaDelAl": "Week of {{inicio}} to {{fin}}",
-      "desarrolloUnidadEnCursoTitulo": "Development of the current teaching unit",
+      "desarrolloUnidadEnCursoTitulo": "Development of the current unit",
       "nSesionesParentesis": "({{count}} sessions)",
       "planificadoNDias": "Planned ({{count}} days)",
       "semanaAnterior": "Previous week",
@@ -2214,8 +2214,8 @@
       "rubricaAsignada": "Assigned rubric",
       "rubricaDescripcion": "If you assign a rubric, this instrument can be graded by levels instead of with a direct grade.",
       "sinRubrica": "-- No rubric --",
-      "unidadDidactica": "Teaching unit",
-      "unidadDidacticaDescripcion": "Which teaching unit this instrument belongs to (it feeds the Eval. column in Curriculum > Teaching units).",
+      "unidadDidactica": "Unit",
+      "unidadDidacticaDescripcion": "Which unit this instrument belongs to (it feeds the Eval. column in Curriculum > Units).",
       "sinUnidadDidactica": "-- Unassigned --",
       "matrizCoberturaTitulo": "CE × Instrument coverage matrix",
       "matrizCoberturaSinDatos": "Add assessment criteria and instruments to see here which CE are not covered by any instrument.",
@@ -2382,8 +2382,8 @@
       "horasPorComunidad": "Hours: set by each region"
     },
     "curriculo": {
-      "sinUnidadesDidacticas": "There are no teaching units defined yet -- create them in the \"Teaching units\" tab.",
-      "contenidosUdDescripcion": "Groups teaching units by content block and shows at a glance their relationship with RA, general objectives, hours and assessment instruments.",
+      "sinUnidadesDidacticas": "There are no units defined yet -- create them in the \"Units\" tab.",
+      "contenidosUdDescripcion": "Groups units by content block and shows at a glance their relationship with RA, general objectives, hours and assessment instruments.",
       "sinBloqueAsignado": "No block assigned",
       "bloqueContenido": "Content block",
       "contenidosPorUd": "Contents by UD",
@@ -2401,14 +2401,14 @@
       "cargandoMatrices": "Loading matrices...",
       "confirmarAutocompletarPlanSesiones": "Are you sure you want to auto-fill the session plan? This will replace the current sessions of all UDs.",
       "totalSumaPctRa": "Total RA % sum:",
-      "sinUnidadesDidacticasTitulo": "No teaching units",
-      "sinUnidadesDidacticasDesc1": "You haven't created any teaching unit (UD) yet.",
+      "sinUnidadesDidacticasTitulo": "No units",
+      "sinUnidadesDidacticasDesc1": "You haven't created any unit (UD) yet.",
       "sinUnidadesDidacticasDesc2": "To sequence sessions, you must first create the UDs above.",
-      "unidadDidacticaSingular": "Teaching unit",
+      "unidadDidacticaSingular": "Unit",
       "leyendaCompletado": "Completed",
       "leyendaEnCurso": "In progress",
       "leyendaPendiente": "Pending",
-      "progresoRelacionRaUdTitulo": "RA progress by teaching unit",
+      "progresoRelacionRaUdTitulo": "RA progress by unit",
       "totalModulo": "Module total: {{h}} h"
     },
     "header": {
@@ -2543,7 +2543,7 @@
       "moduloActivo": "Active module: {{id}}",
       "horasSemanales": "Weekly hours: {{h}} h",
       "horasBoa": "Module hours: {{h}} h",
-      "udTitulo": "Teaching units (UD)",
+      "udTitulo": "Units (UD)",
       "sinUdDefinidas": "No UDs defined",
       "udDefinidas": "{{count}} UDs defined",
       "horasDeclaradas": "Declared hours: {{udHoras}} / {{moduloHoras}} h of the module",
@@ -2802,7 +2802,7 @@
           "q2": "Where is my data stored?",
           "a2": "The data from your Curriculum Plan and your courses resides in your own browser (IndexedDB). You have absolute control over it. For security, it's recommended to frequently use file export (BYOC) from Files > Data.",
           "q3": "What's the difference between 'Curriculum Plan' and 'Course'?",
-          "a3": "It's a vital concept: the 'Curriculum Plan' is your theoretical template; it contains the letter of the law (learning outcomes, assessment criteria) and your teaching units (reusable year after year). The 'Course' is the real instance; it represents an actual group of flesh-and-blood students in a specific school year, with their grades and absences.",
+          "a3": "It's a vital concept: the 'Curriculum Plan' is your theoretical template; it contains the letter of the law (learning outcomes, assessment criteria) and your units (reusable year after year). The 'Course' is the real instance; it represents an actual group of flesh-and-blood students in a specific school year, with their grades and absences.",
           "q4": "What happens if I delete my browser's data or cache?",
           "a4": "If you clear your browser's deep cache without having exported your data beforehand, you will lose your work. That's why it's vital to periodically use the 'Export' button to save your progress to a .json file, keeping local backups.",
           "q5": "Can I work from multiple computers?",
@@ -2981,8 +2981,8 @@
       "sinDocumentosApoyo": "No supporting documents yet in this section.",
       "curriculoDesc": "Cross-reference of learning outcomes and criteria; UD documents and tasks.",
       "matrizRaUdTitulo": "RA ↔ UD matrix",
-      "matrizRaUdDesc": "Cross table of RA and their relationship with the teaching units.",
-      "sinUdDefinidas": "No teaching units defined.",
+      "matrizRaUdDesc": "Cross table of RA and their relationship with the units.",
+      "sinUdDefinidas": "No units defined.",
       "tareaCompetencialTitulo": "Competency-based task",
       "sinTareasDefinidas": "No competency-based tasks defined.",
       "metodologiaDesc": "Methodological strategies and resources.",
@@ -3004,7 +3004,7 @@
       "seguimientoDiarioTitulo": "Daily tracking",
       "seguimientoDiarioDesc": "Detailed record of day-to-day planning.",
       "clasesPorUdTitulo": "Classes by UD",
-      "clasesPorUdDesc": "Sequencing of sessions for each teaching unit.",
+      "clasesPorUdDesc": "Sequencing of sessions for each unit.",
       "planificacionTitulo": "Planning",
       "planificacionDesc": "Monthly time distribution (planned/delivered) by UD.",
       "calificacionesDesc": "Report cards, assessment records and reports per student.",

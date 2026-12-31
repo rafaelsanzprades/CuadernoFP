@@ -564,14 +564,14 @@ export default function MagiaPage() {
                         <div className="bg-foreground/10 border border-[var(--glass-border)] rounded-xl p-6 flex flex-col justify-between">
                           <div>
                             <h3 className="text-subheading font-bold mb-2"><span className="inline-flex"><Grid className="w-[1.2em] h-[1.2em] mr-1" /></span> {t('campos.magia.matrizRaUdTitulo', {defaultValue: 'Matriz RA ↔ UD'})}</h3>
-                            <p className="text-body text-muted mb-6">{t('campos.magia.matrizRaUdDesc', {defaultValue: 'Tabla cruzada de RA y su relación con las unidades didácticas.'})}</p>
+                            <p className="text-body text-muted mb-6">{t('campos.magia.matrizRaUdDesc', {defaultValue: 'Tabla cruzada de RA y su relación con las unidades.'})}</p>
                           </div>
                           <DualDownloadButtons type="matrices" downloadingStr={downloadingStr} onDownload={handleDownloadPdf} />
                         </div>
 
                         <div className="bg-foreground/10 border border-[var(--glass-border)] rounded-xl p-6 flex flex-col justify-between">
                           <div>
-                            <h3 className="text-subheading font-bold mb-2"><span className="inline-flex"><BookOpen className="w-[1.2em] h-[1.2em] mr-1" /></span> {t('campos.curriculo.unidadDidacticaSingular', {defaultValue: 'Unidad didáctica'})}</h3>
+                            <h3 className="text-subheading font-bold mb-2"><span className="inline-flex"><BookOpen className="w-[1.2em] h-[1.2em] mr-1" /></span> {t('campos.curriculo.unidadDidacticaSingular', {defaultValue: 'Unidad'})}</h3>
                             {df_ud.length > 0 ? (
                               <select id="ud_select" className="w-full bg-foreground/25 border border-[var(--glass-border)] rounded-lg p-3 text-[var(--foreground)] focus:border-info focus:outline-none font-bold mb-4">
                                 {df_ud.map((u: any) => (
@@ -579,7 +579,7 @@ export default function MagiaPage() {
                                 ))}
                               </select>
                             ) : (
-                              <p className="text-muted italic mb-4">{t('campos.magia.sinUdDefinidas', {defaultValue: 'No hay unidades didácticas definidas.'})}</p>
+                              <p className="text-muted italic mb-4">{t('campos.magia.sinUdDefinidas', {defaultValue: 'No hay unidades definidas.'})}</p>
                             )}
                           </div>
                           <Button
@@ -726,7 +726,7 @@ export default function MagiaPage() {
                         <div className="bg-foreground/10 border border-[var(--glass-border)] rounded-xl p-6 flex flex-col justify-between">
                           <div>
                             <h3 className="text-subheading font-bold mb-2"><span className="inline-flex"><BookOpen className="w-[1.2em] h-[1.2em] mr-1" /></span> {t('campos.magia.clasesPorUdTitulo', {defaultValue: 'Clases por UD'})}</h3>
-                            <p className="text-body text-muted mb-6">{t('campos.magia.clasesPorUdDesc', {defaultValue: 'Secuenciación de sesiones de cada unidad didáctica.'})}</p>
+                            <p className="text-body text-muted mb-6">{t('campos.magia.clasesPorUdDesc', {defaultValue: 'Secuenciación de sesiones de cada unidad.'})}</p>
                           </div>
                           <DualDownloadButtons type="clases_ud" downloadingStr={downloadingStr} onDownload={handleDownloadPdf} />
                         </div>

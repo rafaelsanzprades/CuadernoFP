@@ -105,7 +105,7 @@ def _shade_cell(cell, hex_color):
     cell._tc.get_or_add_tcPr().append(shd)
 
 
-def insertar_tabla_planificacion(doc, df_ud, info_fechas, horario, calendar_notes, formato_alumnado=False):
+def insertar_tabla_planificacion(doc, df_ud, info_fechas, horario, calendar_notes, formato_alumnado=False, ccaa=""):
     """
     Añade al final de `doc`, en una nueva sección apaisada, la previsión de
     planificación mensual: Tri. | UD | Prev. total | Prev. por mes, con la
@@ -187,7 +187,7 @@ def insertar_tabla_planificacion(doc, df_ud, info_fechas, horario, calendar_note
         run.font.name = 'Arial'
         run.font.size = Pt(size)
 
-    headers = ["Tri.", "UD. Unidad didáctica", "Prev."] + list(meses_display)
+    headers = ["Tri.", con_nombre_unidad("UD. Unidad didáctica", ccaa), "Prev."] + list(meses_display)
     for i, h in enumerate(headers):
         cell = table.rows[0].cells[i]
         set_cell(cell, h, bold=True, size=tam_cab, align=(WD_ALIGN_PARAGRAPH.LEFT if i == 1 else WD_ALIGN_PARAGRAPH.CENTER))
@@ -222,7 +222,43 @@ CCAA_NOMBRES = {
     "madrid": "Comunidad de Madrid", "murcia": "Región de Murcia", "navarra": "Comunidad Foral de Navarra",
     "valencia": "Comunidad Valenciana", "ceuta": "Ceuta", "melilla": "Melilla", "larioja": "La Rioja", "la-rioja": "La Rioja",
     "castilla-la-mancha": "Castilla-La Mancha", "castilla-y-leon": "Castilla y León", "pais-vasco": "País Vasco",
+    "castilla-mancha": "Castilla-La Mancha", "castilla-leon": "Castilla y León",  # ids del desplegable de Contexto
 }
+
+# Cómo llama cada comunidad a las partes de la programación. Las que no están aquí: «unidades didácticas».
+# Decretos 24/2024 y 25/2024 de Castilla y León, art. 12.4; Resolución de 16-7-2026 de la Comunitat Valenciana, apartado 7.
+UNIDAD_APELLIDO = {"castilla-leon": "de trabajo", "castilla-y-leon": "de trabajo", "valencia": "de programación"}
+_UNIDAD_RE = re.compile(r"(unidad(?:es)?) (did[aá]cticas?)", re.IGNORECASE)
+
+
+def con_nombre_unidad(texto, ccaa):
+    """«Unidades didácticas» -> «Unidades de trabajo» o «de programación», según la comunidad. Solo para textos de cfp, no del docente."""
+    apellido = UNIDAD_APELLIDO.get((ccaa or "").strip().lower())
+    if not apellido:
+        return texto
+    return _UNIDAD_RE.sub(lambda m: f"{m[1]} {apellido.upper() if m[2].isupper() else apellido}", texto)
+
+
+def adaptar_plantilla_unidades(doc, ccaa):
+    """Lo mismo en una plantilla .docx, antes de rellenarla (así no toca lo que haya escrito el docente)."""
+    if (ccaa or "").strip().lower() not in UNIDAD_APELLIDO:
+        return
+    partes = [doc.element.body]
+    for s in doc.sections:
+        partes += [s.header._element, s.footer._element]
+    for parte in partes:
+        for p in parte.iter(qn("w:p")):
+            trozos = [t for t in p.iter(qn("w:t")) if t.text and next(t.iterancestors(qn("w:p"))) is p]
+            if not _UNIDAD_RE.search("".join(t.text for t in trozos)):
+                continue
+            for t in trozos:
+                t.text = con_nombre_unidad(t.text, ccaa)
+            entero = "".join(t.text for t in trozos)
+            if _UNIDAD_RE.search(entero):  # la expresión está partida en varios trozos: se junta en el primero
+                trozos[0].text = con_nombre_unidad(entero, ccaa)
+                trozos[0].set(qn("xml:space"), "preserve")
+                for t in trozos[1:]:
+                    t.text = ""
 
 
 def nombre_ccaa(valor):

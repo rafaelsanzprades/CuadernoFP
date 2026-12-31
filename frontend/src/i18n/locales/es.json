@@ -61,11 +61,11 @@
       },
       "avance": {
         "label": "Avance de UD",
-        "desc": "Planificación y seguimiento mensual de las unidades didácticas según lo impartido."
+        "desc": "Planificación y seguimiento mensual de las unidades según lo impartido."
       },
       "progresoRaUd": {
         "label": "Progreso de RA según las UD",
-        "desc": "Progreso de los resultados de aprendizaje según el estado y la ponderación de las unidades didácticas impartidas."
+        "desc": "Progreso de los resultados de aprendizaje según el estado y la ponderación de las unidades impartidas."
       },
       "planoAula": {
         "label": "Plano de aula",
@@ -146,7 +146,7 @@
     "archivos": "Tus archivos de grupo, programación y curso, la nube y la verificación de datos.",
     "catalogo": "Familias, títulos, módulos y currículos (RA y CE).",
     "contexto": "Identificación, entorno y alumnado de la programación.",
-    "curriculo": "Contribución de los RA a los objetivos, ponderación RA-CE, unidades didácticas y tareas competenciales.",
+    "curriculo": "Contribución de los RA a los objetivos, ponderación RA-CE, unidades y tareas competenciales.",
     "metodologias": "Estrategias e innovación, instrumentos y recursos, atención a la diversidad, plan de contingencia y elementos transversales.",
     "instrumentos": "Instrumentos de evaluación, rúbricas, reglas de calificación y procedimientos de evaluación.",
     "calendario": "Horario, trimestres, festivos, periodo FEOE, vista mensual y tus clases de hoy, la semana y la unidad en curso.",
@@ -192,9 +192,9 @@
     "modulo_title": "Configuración del módulo",
     "modulo_desc": "Configuración de datos, contexto, planes, FEOE, metodología, recursos y elementos transversales.",
     "secuenciacion_title": "Secuenciación",
-    "secuenciacion_desc": "Programación de unidades didácticas y tareas competenciales.",
+    "secuenciacion_desc": "Programación de unidades y tareas competenciales.",
     "matrices_title": "Matrices de relación",
-    "matrices_desc": "Ponderación RA-CE, contribución a OG y relación con unidades didácticas.",
+    "matrices_desc": "Ponderación RA-CE, contribución a OG y relación con unidades.",
     "instrumentos_title": "Instrumento",
     "instrumentos_desc": "Instrumentos de evaluación, rúbricas, reglas de calificación y procedimientos de evaluación.",
     "catalogo_title": "Catálogo",

@@ -162,12 +162,12 @@
         "desc": "Ikaskuntza-emaitzek titulazioaren helburu orokorrei egiten dieten ekarpena."
       },
       "unidades": {
-        "label": "Unitate didaktikoak",
-        "desc": "Ikas-unitateen edo lan-unitateen definizioa eta IEekin duten harremana."
+        "label": "Unitateak",
+        "desc": "Unitate didaktikoak, lan-unitateak edo programazio-unitateak, zure autonomia-erkidegoaren arabera, eta IEekin duten harremana."
       },
       "secuenciacionUd": {
         "label": "IUen sekuentziazioa",
-        "desc": "Ikas-unitate bakoitzaren saioen sekuentziazioa."
+        "desc": "Unitate bakoitzaren saioen sekuentziazioa."
       },
       "tareasContenidos": {
         "label": "Proiektuak eta erronkak",
@@ -175,7 +175,7 @@
       },
       "contenidosUd": {
         "label": "Edukiak → UD",
-        "desc": "Unitate didaktikoka blokeetan taldekatutako edukien taula, RA, helburu orokorrak, orduak eta ebaluazio-tresnekin duten harremana erakutsiz."
+        "desc": "Unitateka blokeetan taldekatutako edukien taula, RA, helburu orokorrak, orduak eta ebaluazio-tresnekin duten harremana erakutsiz."
       }
     },
     "metodologia": {
@@ -363,12 +363,12 @@
         "desc": "Gaurko klaseak, astea eta unitate aktiboa."
       },
       "avance": {
-        "label": "Ikas-unitatearen aurrerapena",
-        "desc": "Ikas-unitateen hileko plangintza eta jarraipena emandakoaren arabera."
+        "label": "Unitatearen aurrerapena",
+        "desc": "Unitateen hileko plangintza eta jarraipena emandakoaren arabera."
       },
       "progresoRaUd": {
         "label": "RAen aurrerapena UDen arabera",
-        "desc": "Ikaskuntza-emaitzen aurrerapena, emandako ikas-unitateen egoeraren eta haztapenaren arabera."
+        "desc": "Ikaskuntza-emaitzen aurrerapena, emandako unitateen egoeraren eta haztapenaren arabera."
       },
       "planoAula": {
         "label": "Gelako plana",
@@ -455,7 +455,7 @@
     "modulo_title": "Moduluaren konfigurazioa",
     "modulo_desc": "Datuen konfigurazioa, testuingurua, planak, FEOE, metodologia, baliabideak eta zeharkako elementuak.",
     "matrices_title": "Erlazio matrizeak",
-    "matrices_desc": "Erlazioa eta haztapena: OG, RA, CE eta UD/T.",
+    "matrices_desc": "Erlazioa eta haztapena: OG, RA, CE eta UD.",
     "instrumentos_title": "Ebaluazio tresna",
     "instrumentos_desc": "Ebaluazio-tresnak, errubrikak, kalifikazio-arauak eta ebaluazio-prozedurak.",
     "programacion_title": "Sekuentziazioa eta zereginak",
@@ -514,7 +514,7 @@
     "archivos": "Zure talde-, programazio- eta ikastaro-fitxategiak, hodeia eta datuen egiaztapena.",
     "catalogo": "Familiak, tituluak, moduluak eta curriculumak (RA eta CE).",
     "contexto": "Programazioaren identifikazioa, ingurunea eta ikasleak.",
-    "curriculo": "RAk helburuei egiten dien ekarpena, RA-CE haztapena, unitate didaktikoak eta gaitasun-zereginak.",
+    "curriculo": "RAk helburuei egiten dien ekarpena, RA-CE haztapena, unitateak eta gaitasun-zereginak.",
     "metodologias": "Estrategiak eta berrikuntza, tresnak eta baliabideak, aniztasunari arreta, kontingentzia-plana eta elementu zeharkakoak.",
     "instrumentos": "Ebaluazio-tresnak, errubrikak, kalifikazio-arauak eta ebaluazio-prozedurak.",
     "calendario": "Ordutegia, hiruhilekoak, jaiegunak, FEOE aldia, hileko ikuspegia eta gaurko klaseak, astea eta unitate aktiboa.",
@@ -663,7 +663,7 @@
       "errorExportar": "Errorea gaitasun-zeregina esportatzean."
     },
     "udConfig": {
-      "errorExportar": "Errorea unitate didaktikoa esportatzean."
+      "errorExportar": "Errorea unitatea esportatzean."
     },
     "comun": {
       "errorGuardar": "Errorea gordetzean",
@@ -895,7 +895,7 @@
       "infraestructura": "Adib: Informatikoki hornitutako gela-tailerra, 30 postuko...",
       "textoIntroduccion": "Dokumentuaren sarrera-paragrafoa. Hutsik uzten bada, automatikoki sortzen da moduluaren izena, zikloa, araubidea eta iraupena erabiliz.",
       "marcoNormativo": "Sarreran aipatzen diren arauak. Hutsik utzita: Aragoin, bertako esparrua; gainerakoetan, estatuko arauak eta zure erkidegokoentzako hutsune bat.",
-      "textoUdsModulo": "Unitate didaktikoak nola antolatzen diren azaltzen du. Hutsik uzten bada, automatikoki sortzen da df_ud-tik abiatuta."
+      "textoUdsModulo": "Unitateak nola antolatzen diren azaltzen du. Hutsik uzten bada, automatikoki sortzen da df_ud-tik abiatuta."
     },
     "curriculo": {
       "peso": "Pisua...",
@@ -1034,7 +1034,7 @@
     },
     "secuenciacion": {
       "configurarTarea": "Konfiguratu proiektua edo erronka",
-      "configurarUd": "Unitate didaktikoa konfiguratu",
+      "configurarUd": "Unitatea konfiguratu",
       "eliminarSesion": "Saioa ezabatu",
       "eliminarTarea": "Ezabatu proiektua edo erronka",
       "pctInstrumento": "Ebaluazio-tresnaren %, saio honek puntuatzen badu"
@@ -1511,7 +1511,7 @@
       "horas": "Orduak",
       "objetivosGenerales": "Helburu orokorrak",
       "resultadosAprendizaje": "Ikaskuntzaren emaitzak",
-      "unidadDidacticaTrabajo": "Unitate didaktikoa edo lan-unitatea",
+      "unidadDidacticaTrabajo": "Unitatea",
       "relevanciaCe": "Garrantzia",
       "objAbrev": "Hel",
       "evalAbrev": "EBAL.",
@@ -1521,7 +1521,7 @@
     "dashboard": {
       "imp": "Em.",
       "prv": "Aurr.",
-      "udUnidadDidactica": "UD. Unitate didaktikoa"
+      "udUnidadDidactica": "UD. Unitatea"
     },
     "diario": {
       "estadoPdevc": "PdEvC egoera",
@@ -2062,7 +2062,7 @@
       "avisoModeloSimplificado": "3 eremu hauek \"Programazio nahikoa\" dokumentuari (Eredu sinplifikatu ofiziala) dagozkio berariaz. Hutsik uzten badira, moduluaren gainerako datuetatik abiatuta testu lehenetsi zentzuzko bat automatikoki sortuko da.",
       "marcoNormativo": "Arau-esparrua",
       "introduccion": "Sarrera",
-      "udsModulo": "Moduluaren unitate didaktikoak",
+      "udsModulo": "Moduluaren unitateak",
       "tituloAutoriaPublicidad": "Egiletza- eta publizitate-datuak",
       "cargandoDatos": "Testuinguru-datuak kargatzen...",
       "cargandoDatosMetodologia": "Metodologia-datuak kargatzen...",
@@ -2214,8 +2214,8 @@
       "rubricaAsignada": "Esleitutako errubrika",
       "rubricaDescripcion": "Errubrika bat esleitzen baduzu, tresna hori mailaka kalifikatu ahal izango da, zuzeneko nota batekin egin ordez.",
       "sinRubrica": "-- Errubrikarik gabe --",
-      "unidadDidactica": "Unitate didaktikoa",
-      "unidadDidacticaDescripcion": "Tresna hau zein unitate didaktikori dagokion (Curriculuma > Unitate didaktikoak atalaren Eval. zutabea elikatzen du).",
+      "unidadDidactica": "Unitatea",
+      "unidadDidacticaDescripcion": "Tresna hau zein unitateri dagokion (Curriculuma > Unitateak atalaren Eval. zutabea elikatzen du).",
       "sinUnidadDidactica": "-- Esleitu gabe --",
       "matrizCoberturaTitulo": "CE × Tresna estaldura-matrizea",
       "matrizCoberturaSinDatos": "Gehitu ebaluazio-irizpideak eta tresnak, hemen zein CE geratzen diren ebaluatuko dituen tresnarik gabe ikusteko.",
@@ -2382,8 +2382,8 @@
       "horasPorComunidad": "Orduak: erkidego bakoitzak finkatzen ditu"
     },
     "curriculo": {
-      "sinUnidadesDidacticas": "Oraindik ez dago unitate didaktikorik definituta -- sortu itzazu \"Unitate didaktikoak\" fitxan.",
-      "contenidosUdDescripcion": "Unitate didaktikoak eduki-blokeka taldekatzen ditu, eta begi-kolpe batean erakusten du RA, helburu orokorrak, orduak eta ebaluazio-tresnekin duten harremana.",
+      "sinUnidadesDidacticas": "Oraindik ez dago unitaterik definituta -- sortu itzazu \"Unitateak\" fitxan.",
+      "contenidosUdDescripcion": "Unitateak eduki-blokeka taldekatzen ditu, eta begi-kolpe batean erakusten du RA, helburu orokorrak, orduak eta ebaluazio-tresnekin duten harremana.",
       "sinBloqueAsignado": "Blokerik esleitu gabe",
       "bloqueContenido": "Eduki-blokea",
       "contenidosPorUd": "Edukiak UDka",
@@ -2401,10 +2401,10 @@
       "cargandoMatrices": "Matrizeak kargatzen...",
       "confirmarAutocompletarPlanSesiones": "Ziur zaude saio-plana automatikoki bete nahi duzula? Honek UD guztien uneko saioak ordeztuko ditu.",
       "totalSumaPctRa": "RA %-en batura guztira:",
-      "sinUnidadesDidacticasTitulo": "Ez dago unitate didaktikorik",
-      "sinUnidadesDidacticasDesc1": "Oraindik ez duzu unitate didaktikorik (UD) sortu.",
+      "sinUnidadesDidacticasTitulo": "Ez dago unitaterik",
+      "sinUnidadesDidacticasDesc1": "Oraindik ez duzu unitaterik (UD) sortu.",
       "sinUnidadesDidacticasDesc2": "Saioak sekuentziatzeko, lehenik goiko UDak sortu behar dituzu.",
-      "unidadDidacticaSingular": "Unitate didaktikoa",
+      "unidadDidacticaSingular": "Unitatea",
       "leyendaCompletado": "Osatuta",
       "leyendaEnCurso": "Martxan",
       "leyendaPendiente": "Zain",
@@ -2543,7 +2543,7 @@
       "moduloActivo": "Modulu aktiboa: {{id}}",
       "horasSemanales": "Asteko orduak: {{h}} h",
       "horasBoa": "Moduluaren orduak: {{h}} h",
-      "udTitulo": "Unitate didaktikoak (UD)",
+      "udTitulo": "Unitateak (UD)",
       "sinUdDefinidas": "Ez dago UDrik definituta",
       "udDefinidas": "{{count}} UD definituta",
       "horasDeclaradas": "Adierazitako orduak: {{udHoras}} / {{moduloHoras}} h (modulukoak)",
@@ -2802,7 +2802,7 @@
           "q2": "Non gordetzen dira nire datuak?",
           "a2": "Zure programazioaren eta zure ikastaroen datuak zure nabigatzailean bertan daude (IndexedDB). Zuk kontrol osoa duzu haien gainean. Segurtasunagatik, gomendagarria da fitxategien esportazioa (BYOC) maiz erabiltzea Fitxategiak > Datuak atalatik.",
           "q3": "Zein diferentzia dago 'Programazioa' eta 'Ikastaroa' artean?",
-          "a3": "Kontzeptu funtsezkoa da: 'Programazioa' zure txantiloi teorikoa da; lege hutsa dauka (ikaskuntza-emaitzak, ebaluazio-irizpideak) eta zure didaktika-unitateak (urtez urte berrerabilgarria). 'Ikastaroa' benetako instantzia da; ikasle talde jakin bat adierazten du, haragizkoa, ikasturte zehatz batean, bere notekin eta hutsegiteekin.",
+          "a3": "Kontzeptu funtsezkoa da: 'Programazioa' zure txantiloi teorikoa da; lege hutsa dauka (ikaskuntza-emaitzak, ebaluazio-irizpideak) eta zure unitateak (urtez urte berrerabilgarria). 'Ikastaroa' benetako instantzia da; ikasle talde jakin bat adierazten du, haragizkoa, ikasturte zehatz batean, bere notekin eta hutsegiteekin.",
           "q4": "Zer gertatzen da nire nabigatzailearen datuak edo katxea ezabatzen baditut?",
           "a4": "Nabigatzailearen katxe sakona ezabatzen baduzu aurretik zure datuak esportatu gabe, zure lana galduko duzu. Horregatik da funtsezkoa aldian-aldian 'Esportatu' botoia erabiltzea zure aurrerapena .json fitxategi batera gordetzeko, tokiko babeskopiak mantenduz.",
           "q5": "Hainbat ordenagailutatik lan egin dezaket?",
@@ -2981,8 +2981,8 @@
       "sinDocumentosApoyo": "Atal honetan oraindik ez dago laguntza-dokumenturik.",
       "curriculoDesc": "Ikaskuntzaren emaitzen eta irizpideen gurutzaketa; UDen dokumentuak eta zereginak.",
       "matrizRaUdTitulo": "RA ↔ UD matrizea",
-      "matrizRaUdDesc": "RAen eta unitate didaktikoekin duten harremanaren gurutzatutako taula.",
-      "sinUdDefinidas": "Ez dago unitate didaktikorik definituta.",
+      "matrizRaUdDesc": "RAen eta unitateekin duten harremanaren gurutzatutako taula.",
+      "sinUdDefinidas": "Ez dago unitaterik definituta.",
       "tareaCompetencialTitulo": "Gaitasun-zeregina",
       "sinTareasDefinidas": "Ez dago gaitasun-zereginik definituta.",
       "metodologiaDesc": "Estrategia metodologikoak eta baliabideak.",
@@ -3004,7 +3004,7 @@
       "seguimientoDiarioTitulo": "Eguneroko jarraipena",
       "seguimientoDiarioDesc": "Eguneroko plangintzaren erregistro xehatua.",
       "clasesPorUdTitulo": "UDka eskolak",
-      "clasesPorUdDesc": "Unitate didaktiko bakoitzaren saioen sekuentziazioa.",
+      "clasesPorUdDesc": "Unitate bakoitzaren saioen sekuentziazioa.",
       "planificacionTitulo": "Plangintza",
       "planificacionDesc": "Hileroko denbora-banaketa (aurreikusita/emanda) UDka.",
       "calificacionesDesc": "Buletinak, ebaluazio-aktak eta txostenak ikasleka.",

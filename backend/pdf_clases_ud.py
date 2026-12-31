@@ -1,3 +1,4 @@
+from helpers_pd_tablas import con_nombre_unidad
 import io
 import pandas as pd
 from reportlab.lib import colors
@@ -150,14 +151,14 @@ def generar_pdf_clases_ud(info_modulo, df_ud, df_sesiones):
             else:
                 elements.append(Paragraph(f"{ud_id} - {esc(ud_desc)}", ParagraphStyle('UD', fontName='Helvetica-Bold', fontSize=14)))
                 elements.append(Spacer(1, 0.5 * cm))
-                elements.append(Paragraph("No hay sesiones definidas para esta unidad didáctica.", style_normal_left))
+                elements.append(Paragraph(con_nombre_unidad("No hay sesiones definidas para esta unidad didáctica.", info_modulo.get("ccaa")), style_normal_left))
             
             # Nueva página por cada UD diferente
             if i < len(df_ud_sorted) - 1:
                 elements.append(PageBreak())
 
     else:
-        elements.append(Paragraph("No hay unidades didácticas definidas.", style_normal_left))
+        elements.append(Paragraph(con_nombre_unidad("No hay unidades didácticas definidas.", info_modulo.get("ccaa")), style_normal_left))
 
     doc.build(elements)
     buffer.seek(0)
@@ -173,7 +174,7 @@ def generar_docx_clases_ud(info_modulo, df_ud, df_sesiones):
     add_meta_line(doc, f"{info_modulo.get('centro', '')} ({info_modulo.get('profesorado', '')})")
 
     if df_ud is None or df_ud.empty:
-        doc.add_paragraph("No hay unidades didácticas definidas.")
+        doc.add_paragraph(con_nombre_unidad("No hay unidades didácticas definidas.", info_modulo.get("ccaa")))
         return doc_to_bytes(doc)
 
     df_ud_sorted = df_ud.sort_values("id_ud") if "id_ud" in df_ud.columns else df_ud
@@ -189,7 +190,7 @@ def generar_docx_clases_ud(info_modulo, df_ud, df_sesiones):
                 ud_sesiones = ud_sesiones.sort_values("Num_Orden")
 
         if ud_sesiones.empty:
-            doc.add_paragraph("No hay sesiones definidas para esta unidad didáctica.")
+            doc.add_paragraph(con_nombre_unidad("No hay sesiones definidas para esta unidad didáctica.", info_modulo.get("ccaa")))
             continue
 
         rows = []

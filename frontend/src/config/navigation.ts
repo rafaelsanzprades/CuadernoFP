@@ -27,7 +27,7 @@ export const navGroups = [
     items: [
       { href: "/catalogo?tab=familias", label: "Catálogo", icon: GraduationCap, description: "Familias, títulos, módulos y currículos (RA y CE)." },
       { href: "/contexto?tab=identificacion", label: "Contexto", icon: Compass, description: "Identificación, entorno y alumnado de la programación." },
-      { href: "/curriculo?tab=relacion-ra-ce", label: "Currículo", icon: Grid, description: "Contribución de los RA a los objetivos, ponderación RA-CE, unidades didácticas y tareas competenciales." },
+      { href: "/curriculo?tab=relacion-ra-ce", label: "Currículo", icon: Grid, description: "Contribución de los RA a los objetivos, ponderación RA-CE, unidades y tareas competenciales." },
       { href: "/metodologias?tab=estrategias", label: "Metodologías", icon: Lightbulb, description: "Metodología, recursos, plan de contingencia y elementos transversales." },
       { href: "/instrumentos?tab=resumen", label: "Instrumentos", icon: Wrench, description: "Instrumentos de evaluación, rúbricas, reglas de calificación y procedimientos de evaluación." }
     ]
@@ -73,7 +73,7 @@ export const PAGE_TABS: Record<string, { id: string; label: string }[]> = {
   "/curriculo": [
     { id: "relacion-ra-ce", label: "Relación RA <- CE" },
     { id: "contribucion-og-ra", label: "Contribución OG <- RA" },
-    { id: "unidades-didacticas", label: "Unidades didácticas" },
+    { id: "unidades-didacticas", label: "Unidades" },
     { id: "secuenciacion-ud", label: "Secuenciación de UD" },
     { id: "proyectos-retos", label: "Proyectos y retos" },
   ],

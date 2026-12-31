@@ -17,7 +17,7 @@ from helpers_catalogo import (
     resolve_feoe_dual, _norm_id,
 )
 from helpers_pd_tablas import (
-    insertar_anexo_rubricas, insertar_tabla_instrumentos, insertar_tabla_planificacion, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
+    adaptar_plantilla_unidades, con_nombre_unidad, insertar_anexo_rubricas, insertar_tabla_instrumentos, insertar_tabla_planificacion, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
     lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 
@@ -281,7 +281,7 @@ def _build_context(data: dict) -> dict:
 
     texto_uds = config.get("texto_uds_modulo", "")
     if not texto_uds:
-        texto_uds = f"El módulo de {modulo}, comprende las siguientes unidades didácticas:"
+        texto_uds = f"El módulo de {modulo}, comprende las siguientes {con_nombre_unidad('unidades didácticas', (data.get('info_modulo') or {}).get('ccaa'))}:"
     context["texto_uds_modulo"] = texto_uds
 
     # Lista de UDs en formato "UD{n}. descripción" — un único bucle
@@ -384,7 +384,7 @@ def _build_context(data: dict) -> dict:
         list_og_ud.append(f"UD {i}. Objetivos generales: " + (", ".join(f"{o})" for o in og_ud) if og_ud else "sin asignar") + ".")
     cpe_txt = (config.get("cpe") or "").strip()
     list_og_ud.append("Competencias profesionales y para la empleabilidad a las que contribuye el módulo: " + (
-        cpe_txt or "[[ Indica aquí las competencias profesionales y para la empleabilidad asociadas a las unidades didácticas. ]]"))
+        cpe_txt or con_nombre_unidad("[[ Indica aquí las competencias profesionales y para la empleabilidad asociadas a las unidades didácticas. ]]", (data.get("info_modulo") or {}).get("ccaa"))))
     context["list_og_ud"] = list_og_ud
 
     # ── SECCIÓN C1: CONTENIDOS — reutiliza el mismo bucle dinámico
@@ -741,6 +741,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
         )
 
     tpl = DocxTemplate(TEMPLATE_PATH)
+    adaptar_plantilla_unidades(tpl.get_docx(), (data.get("info_modulo") or {}).get("ccaa"))
     context = _build_context(data)
     # autoescape=True: ver nota en generador_pd_jeg.py -- sin esto, un '<' o
     # '&' suelto en texto libre del profesor se inserta tal cual en el XML
@@ -753,7 +754,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
         for p in list(doc.paragraphs):
             if p.text.startswith(("Actualizado al BOA nº", "Para facilitar la lectura, se han simplificado")):
                 p._element.getparent().remove(p._element)
-    _insertar_tabla_secuenciacion(doc, context["tabla_secuenciacion"])
+    _insertar_tabla_secuenciacion(doc, context["tabla_secuenciacion"], (data.get("info_modulo") or {}).get("ccaa"))
     for p in doc.paragraphs:
         if "[[TABLA_INSTRUMENTOS_C3]]" in p.text:
             p.text = p.text.replace("[[TABLA_INSTRUMENTOS_C3]]", "")
@@ -767,13 +768,14 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     insertar_tabla_planificacion(
         doc, data.get("df_ud", []),
         data.get("info_fechas", {}), data.get("horario", {}), data.get("calendar_notes", {}),
+        ccaa=(data.get("info_modulo") or {}).get("ccaa"),
     )
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
 
     tpl.save(out_docx)
 
 
-def _insertar_tabla_secuenciacion(doc, tabla_data: dict):
+def _insertar_tabla_secuenciacion(doc, tabla_data: dict, ccaa=""):
     """
     Construye con python-docx la tabla de la sección C (Secuenciación),
     en el marcador [[TABLA_SECUENCIACION]]: N | Ev. | Unidades didácticas |
@@ -827,7 +829,7 @@ def _insertar_tabla_secuenciacion(doc, tabla_data: dict):
 
         # Fila 1: cabeceras de columna
         hdr_cells = table.rows[1].cells
-        for i, label in enumerate(["N", "Ev.", "Unidades didácticas", "H."]):
+        for i, label in enumerate(["N", "Ev.", con_nombre_unidad("Unidades didácticas", ccaa), "H."]):
             _fmt_cell(hdr_cells[i], label, bold=True, center=(i != 2))
         for j, rid in enumerate(ra_ids):
             _fmt_cell(hdr_cells[4 + j], rid, bold=True)

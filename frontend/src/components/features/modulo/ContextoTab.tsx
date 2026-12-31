@@ -334,11 +334,11 @@ export function ContextoTab({ bloques }: { bloques?: string[] } = {}) {
             />
           </div>
           <div>
-            <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.udsModulo', {defaultValue: 'Unidades didácticas del módulo'})}</label>
+            <label className="text-body font-semibold text-foreground mb-1 block">{t('campos.contexto.udsModulo', {defaultValue: 'Unidades del módulo'})}</label>
             <textarea
               value={config_contexto.texto_uds_modulo || ""}
               onChange={e => handleContextoChange("texto_uds_modulo", e.target.value)}
-              placeholder={t('placeholders.contexto.textoUdsModulo', {defaultValue: 'Descripción de cómo se organizan las unidades didácticas. Si se deja vacío, se genera automáticamente a partir de df_ud.'})}
+              placeholder={t('placeholders.contexto.textoUdsModulo', {defaultValue: 'Descripción de cómo se organizan las unidades. Si se deja vacío, se genera automáticamente a partir de df_ud.'})}
               className="w-full h-32 bg-foreground/15 border border-[var(--glass-border)] rounded-lg p-3 text-foreground focus:border-info focus:outline-none"
             />
           </div>

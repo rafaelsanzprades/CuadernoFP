@@ -13,7 +13,7 @@ import os
 import re
 from docxtpl import DocxTemplate
 from helpers_pd_tablas import (
-    insertar_anexo_rubricas,
+    adaptar_plantilla_unidades, insertar_anexo_rubricas,
     nombre_ccaa, contenidos_por_ud, lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
 )
 from helpers_catalogo import (
@@ -745,6 +745,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
         )
 
     tpl = DocxTemplate(TEMPLATE_PATH)
+    adaptar_plantilla_unidades(tpl.get_docx(), (data.get("info_modulo") or {}).get("ccaa"))
     context = _build_context(data)
     # autoescape=True: docxtpl renderiza el propio XML del docx como plantilla
     # Jinja2 -- sin esto, un '<' o '&' suelto en texto libre del profesor

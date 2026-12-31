@@ -200,7 +200,7 @@ export function VerificacionTab() {
     {
       id: "ud",
       icon: <Layers className="w-5 h-5" />,
-      title: t('campos.verificacion.udTitulo', {defaultValue: 'Unidades didácticas (UD)'}),
+      title: t('campos.verificacion.udTitulo', {defaultValue: 'Unidades (UD)'}),
       href: "/curriculo?tab=unidades-didacticas",
       hrefLabel: t('nav.curriculo', {defaultValue: 'Currículo'}),
       status: udCount === 0 ? "empty" : horasDiff > 2 ? "warning" : "ok",

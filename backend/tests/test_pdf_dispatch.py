@@ -382,3 +382,18 @@ def test_anexo_de_rubricas_solo_si_las_hay(tipo):
 def test_pd_suficiente_habla_de_unidades_didacticas():
     texto = _texto_docx(generar_documento("programacion_suficiente_tpl", _modulo_como_la_web(), {}, file_format="docx")[0])
     assert "UD 1. Primera" in texto and "UF3013" not in texto and "unidades formativas" not in texto.lower()
+
+
+@pytest.mark.parametrize("ccaa,nombre", [("castilla-leon", "de trabajo"), ("valencia", "de programación")])
+def test_cada_comunidad_llama_a_las_unidades_por_su_nombre(ccaa, nombre):
+    m = _modulo_como_la_web()
+    m["info_modulo"]["ccaa"] = ccaa
+    m["df_ud"][0]["desc_ud"] = "Mi unidad didáctica"  # lo que escribe el docente no se toca
+    for tipo in ("programacion_suficiente_tpl", "programacion_jeg", "programacion_minima_tpl", "matrices", "clases_ud"):
+        texto = _texto_docx(generar_documento(tipo, m, {}, file_format="docx")[0])
+        resto = texto.replace("Mi unidad didáctica", "")
+        assert "Mi unidad didáctica" in texto, tipo
+        assert "unidad didáctica" not in resto.lower() and "unidades didácticas" not in resto.lower(), tipo
+        assert f"nidad {nombre}" in resto or f"nidades {nombre}" in resto, tipo
+    texto = _texto_docx(generar_documento("programacion_suficiente_tpl", m, {}, file_format="docx")[0])
+    assert f"UNIDADES {nombre.upper()}" in texto

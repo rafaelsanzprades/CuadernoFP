@@ -57,7 +57,7 @@ export default function MatricesPage() {
   const TABS = [
     { id: "relacion-ra-ce", label: t('tabs.curriculo.ponderacion-ra-ce.label', {defaultValue: 'Relación RA <- CE'}), cleanLabel: t('tabs.curriculo.ponderacion-ra-ce.label', {defaultValue: 'Relación RA <- CE'}), icon: <><span className="inline-flex"><GraduationCap className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
     { id: "contribucion-og-ra", label: t('tabs.curriculo.contribucionOgRa.label', {defaultValue: 'Contribución OG <- RA'}), cleanLabel: t('tabs.curriculo.contribucionOgRa.label', {defaultValue: 'Contribución OG <- RA'}), icon: <><span className="inline-flex"><Target className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
-    { id: "unidades-didacticas", label: t('tabs.curriculo.unidades.label', {defaultValue: 'Unidades didácticas'}), cleanLabel: t('tabs.curriculo.unidades.label', {defaultValue: 'Unidades didácticas'}), icon: <><span className="inline-flex"><BookOpen className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
+    { id: "unidades-didacticas", label: t('tabs.curriculo.unidades.label', {defaultValue: 'Unidades'}), cleanLabel: t('tabs.curriculo.unidades.label', {defaultValue: 'Unidades'}), icon: <><span className="inline-flex"><BookOpen className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
     { id: "secuenciacion-ud", label: t('tabs.curriculo.secuenciacionUd.label', {defaultValue: 'Secuenciación de UD'}), cleanLabel: t('tabs.curriculo.secuenciacionUd.label', {defaultValue: 'Secuenciación de UD'}), icon: <><span className="inline-flex"><ClipboardList className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
     { id: "proyectos-retos", label: t('tabs.curriculo.tareasContenidos.label', {defaultValue: 'Proyectos y retos'}), cleanLabel: t('tabs.curriculo.tareasContenidos.label', {defaultValue: 'Proyectos y retos'}), icon: <><span className="inline-flex"><Target className="w-[1.2em] h-[1.2em] mr-1" /></span></> },
   ];
@@ -65,8 +65,8 @@ export default function MatricesPage() {
   const TAB_DESCRIPTIONS: Record<string, string> = {
     'relacion-ra-ce': t('tabs.curriculo.ponderacion-ra-ce.desc', {defaultValue: 'Matriz de resultados de aprendizaje y criterios de evaluación con su ponderación.'}),
     'contribucion-og-ra': t('tabs.curriculo.contribucionOgRa.desc', {defaultValue: 'Contribución de los resultados de aprendizaje a los objetivos generales del título.'}),
-    'unidades-didacticas': t('tabs.curriculo.unidades.desc', {defaultValue: 'Definición de unidades didácticas o unidades de trabajo y su relación con los RA.'}),
-    'secuenciacion-ud': t('tabs.curriculo.secuenciacionUd.desc', {defaultValue: 'Secuenciación de las sesiones de cada unidad didáctica.'}),
+    'unidades-didacticas': t('tabs.curriculo.unidades.desc', {defaultValue: 'Unidades didácticas, de trabajo o de programación, según tu comunidad, y su relación con los RA.'}),
+    'secuenciacion-ud': t('tabs.curriculo.secuenciacionUd.desc', {defaultValue: 'Secuenciación de las sesiones de cada unidad.'}),
     'proyectos-retos': t('tabs.curriculo.tareasContenidos.desc', {defaultValue: 'Proyectos y retos del módulo (opcional; art. 109 del Decreto 91/2024).'}),
   };
 
@@ -781,7 +781,7 @@ export default function MatricesPage() {
                 <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                   <SectionHeading id="curriculo-ud" icon={BookOpen} scrollMt="260px" className="flex-1">
-                    UD/T. Unidades didácticas o de trabajo
+                    Unidades (UD)
                   </SectionHeading>
                   <div className="flex items-center gap-3 text-[11px] font-semibold shrink-0">
                     <Link href="/magia?tab=programacion" className="inline-flex items-center gap-1.5 text-body font-semibold text-info hover:text-info/80 transition-colors whitespace-nowrap">
@@ -803,9 +803,9 @@ export default function MatricesPage() {
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-[var(--glass-border)] text-body text-muted">
-                          <th className="py-2 pr-0 sticky left-0 bg-background z-10 min-w-[44px] max-w-[44px]">UD/T</th>
+                          <th className="py-2 pr-0 sticky left-0 bg-background z-10 min-w-[44px] max-w-[44px]">UD</th>
                           <th className="py-2 px-0 sticky left-[44px] bg-background z-10 min-w-[80px] max-w-[80px] text-center">{t('tablas.curriculo.horas', {defaultValue: 'Horas'})}</th>
-                          <th className="py-2 pl-1 sticky left-[124px] bg-background z-10 min-w-[800px] w-[800px]">{t('tablas.curriculo.unidadDidacticaTrabajo', {defaultValue: 'Unidad didáctica o de trabajo'})}</th>
+                          <th className="py-2 pl-1 sticky left-[124px] bg-background z-10 min-w-[800px] w-[800px]">{t('tablas.curriculo.unidadDidacticaTrabajo', {defaultValue: 'Unidad'})}</th>
                           {df_ra.map((ra: any, i: number) => (
                             <th key={ra.id_ra || i} className="p-3 text-center min-w-[80px]">
                               <div className="text-caption">{ra.id_ra}</div>
@@ -1054,8 +1054,8 @@ export default function MatricesPage() {
                   {df_ud.length === 0 ? (
                     <div className="text-center py-12">
                       <ClipboardList className="w-16 h-16 text-muted-foreground opacity-50 mx-auto mb-4" />
-                      <h3 className="text-subheading font-bold mb-2">{t('campos.curriculo.sinUnidadesDidacticasTitulo', {defaultValue: 'No hay unidades didácticas'})}</h3>
-                      <p className="text-muted">{t('campos.curriculo.sinUnidadesDidacticasDesc1', {defaultValue: 'Aún no has creado ninguna unidad didáctica (UD).'})}</p>
+                      <h3 className="text-subheading font-bold mb-2">{t('campos.curriculo.sinUnidadesDidacticasTitulo', {defaultValue: 'No hay unidades'})}</h3>
+                      <p className="text-muted">{t('campos.curriculo.sinUnidadesDidacticasDesc1', {defaultValue: 'Aún no has creado ninguna unidad (UD).'})}</p>
                       <p className="text-muted mt-1">{t('campos.curriculo.sinUnidadesDidacticasDesc2', {defaultValue: 'Para secuenciar sesiones, primero debes crear las UDs más arriba.'})}</p>
                     </div>
                   ) : (

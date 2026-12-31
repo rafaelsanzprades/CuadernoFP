@@ -63,7 +63,7 @@ export function SessionTable({
                 <button 
                   onClick={(e) => { e.preventDefault(); setEditingUd(ud); }}
                   className="p-1.5 hover:bg-foreground/10 rounded-md text-muted hover:text-accent transition-colors"
-                  title={t('tooltips.secuenciacion.configurarUd', {defaultValue: 'Configurar unidad didáctica'})}
+                  title={t('tooltips.secuenciacion.configurarUd', {defaultValue: 'Configurar unidad'})}
                 >
                   <Settings className="w-4 h-4" />
                 </button>

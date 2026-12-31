@@ -269,7 +269,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     insertar_tabla_planificacion(
         doc, data.get("df_ud", []),
         data.get("info_fechas", {}), data.get("horario", {}), data.get("calendar_notes", {}),
-        formato_alumnado=True,
+        formato_alumnado=True, ccaa=(data.get("info_modulo") or {}).get("ccaa"),
     )
 
     _quitar_vinetas_listas(doc)

@@ -3,6 +3,7 @@
 pdf_matrices.py
 PDF A4 apaisado - Matrices RA → UD (sin Criterios de Evaluación).
 """
+from helpers_pd_tablas import con_nombre_unidad
 import io
 import pandas as pd
 from reportlab.lib import colors
@@ -26,6 +27,14 @@ def _draw_page_decorations(canv, doc):
     canv.setFont("Helvetica", 9)
     canv.drawRightString(W - 1 * cm, 1 * cm, doc.cal_pie)
     canv.restoreState()
+
+
+def _ra_sin_huecos(df_ud):
+    """Una unidad sin peso en algún RA llega como NaN y rompía int(): cuenta como 0."""
+    if df_ud is None or df_ud.empty:
+        return df_ud
+    ras = [c for c in df_ud.columns if str(c).startswith("RA")] + [c for c in ("horas_ud",) if c in df_ud.columns]
+    return df_ud.assign(**{c: pd.to_numeric(df_ud[c], errors="coerce").fillna(0) for c in ras})
 
 
 def _build_ra_to_og(info_modulo: dict) -> dict:
@@ -63,6 +72,7 @@ def generar_pdf_matrices(
         topMargin=top_m, bottomMargin=bottom_m,
     )
 
+    df_ud = _ra_sin_huecos(df_ud)
     nombre_modulo = info_modulo.get("modulo", "Módulo")
     doc.cal_titulo = f"Matrices RA → UD  ·  {nombre_modulo}"
     doc.cal_pie    = f"{info_modulo.get('centro', '')} ({info_modulo.get('profesorado', '')})"
@@ -149,7 +159,7 @@ def generar_pdf_matrices(
     # ═══════════════════════════════════════════════════════════
     #  SECCIÓN 2: Unidades Didácticas × RA (tabla cruzada)
     # ═══════════════════════════════════════════════════════════
-    elements.append(Paragraph("Unidades didácticas (UD) × Resultados de aprendizaje (RA)", h2))
+    elements.append(Paragraph(con_nombre_unidad("Unidades didácticas (UD) × Resultados de aprendizaje (RA)", info_modulo.get("ccaa")), h2))
 
     if not df_ud.empty and not df_ra.empty:
         ra_ids = df_ra["id_ra"].tolist() if "id_ra" in df_ra.columns else []
@@ -158,7 +168,7 @@ def generar_pdf_matrices(
         ud_header = [
             Paragraph("<b>ID-UD</b>", smlB),
             Paragraph("<b>Horas</b>", smlB),
-            Paragraph("<b>Unidad Didáctica</b>", smlB),
+            Paragraph(con_nombre_unidad("<b>Unidad didáctica</b>", info_modulo.get("ccaa")), smlB),
         ]
         for ra_id in ra_ids:
             peso_ra_arr = df_ra.loc[df_ra["id_ra"] == ra_id, "peso_ra"].values
@@ -245,14 +255,14 @@ def generar_pdf_matrices(
         ud_table.setStyle(TableStyle(ts_cmds))
         elements.append(ud_table)
     else:
-        elements.append(Paragraph("<i>No hay datos de Unidades Didácticas o RA definidos.</i>", norm_left))
+        elements.append(Paragraph(con_nombre_unidad("<i>No hay datos de Unidades didácticas o RA definidos.</i>", info_modulo.get("ccaa")), norm_left))
 
     elements.append(Spacer(1, 20))
 
     # ═══════════════════════════════════════════════════════════
     #  SECCIÓN 3: Relación RA ↔ UD (resumen jerárquico)
     # ═══════════════════════════════════════════════════════════
-    elements.append(Paragraph("Relación entre Resultados de aprendizaje y Unidades didácticas", h2))
+    elements.append(Paragraph(con_nombre_unidad("Relación entre Resultados de aprendizaje y Unidades didácticas", info_modulo.get("ccaa")), h2))
 
     if not df_ra.empty and not df_ud.empty:
         ra_title = ParagraphStyle("RaTitle", parent=styles["Normal"], fontSize=11, leading=14, fontName="Helvetica-Bold", alignment=TA_LEFT, spaceBefore=10, spaceAfter=2)
@@ -341,7 +351,7 @@ def generar_pdf_matrices(
         ]))
         elements.append(cud_table)
     else:
-        elements.append(Paragraph("<i>No hay Unidades Didácticas definidas.</i>", norm_left))
+        elements.append(Paragraph(con_nombre_unidad("<i>No hay Unidades didácticas definidas.</i>", info_modulo.get("ccaa")), norm_left))
 
     doc.build(elements)
     buffer.seek(0)
@@ -353,6 +363,7 @@ def generar_docx_matrices(info_modulo, df_ra, df_ud, df_act=None):
     from docx_helpers import new_document, add_title, add_meta_line, add_section_heading, add_table, doc_to_bytes
 
     doc = new_document(landscape=True)
+    df_ud = _ra_sin_huecos(df_ud)
     add_title(doc, "Matrices RA → UD", info_modulo.get("modulo", "Módulo"))
     add_meta_line(doc, f"{info_modulo.get('centro', '')} ({info_modulo.get('profesorado', '')})")
 
@@ -374,7 +385,7 @@ def generar_docx_matrices(info_modulo, df_ra, df_ud, df_act=None):
     else:
         doc.add_paragraph("No hay Resultados de Aprendizaje definidos.")
 
-    add_section_heading(doc, "Unidades didácticas (UD) × Resultados de aprendizaje (RA)")
+    add_section_heading(doc, con_nombre_unidad("Unidades didácticas (UD) × Resultados de aprendizaje (RA)", info_modulo.get("ccaa")))
     if not df_ud.empty and not df_ra.empty:
         ra_ids = df_ra["id_ra"].tolist() if "id_ra" in df_ra.columns else []
         rows = []
@@ -393,10 +404,10 @@ def generar_docx_matrices(info_modulo, df_ra, df_ud, df_act=None):
             col_sum = sum(float(r.get(ra_id, 0) or 0) for _, r in df_ud.iterrows())
             total_row.append(f"{int(col_sum)}%")
         rows.append(total_row)
-        add_table(doc, ["ID-UD", "Horas", "Unidad didáctica"] + ra_ids, rows,
+        add_table(doc, ["ID-UD", "Horas", con_nombre_unidad("Unidad didáctica", info_modulo.get("ccaa"))] + ra_ids, rows,
                    col_widths_cm=[1.8, 1.5, 6] + [1.5] * len(ra_ids), total_row_bg="E8E8E8")
     else:
-        doc.add_paragraph("No hay datos de Unidades Didácticas o RA definidos.")
+        doc.add_paragraph(con_nombre_unidad("No hay datos de Unidades didácticas o RA definidos.", info_modulo.get("ccaa")))
 
     add_section_heading(doc, "Contenidos → UD")
     if not df_ud.empty:
@@ -422,7 +433,7 @@ def generar_docx_matrices(info_modulo, df_ra, df_ud, df_act=None):
         add_table(doc, ["Bloque de contenidos", "Contenidos por UD", "RA", "Obj", "Horas", "EVAL."], rows,
                    col_widths_cm=[3.5, 8, 2, 2, 1.5, 3.5])
     else:
-        doc.add_paragraph("No hay Unidades Didácticas definidas.")
+        doc.add_paragraph(con_nombre_unidad("No hay Unidades didácticas definidas.", info_modulo.get("ccaa")))
 
     return doc_to_bytes(doc)
 
