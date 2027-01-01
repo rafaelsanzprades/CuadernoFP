@@ -64,9 +64,8 @@ def insertar_tabla_instrumentos(doc, paragraph, list_instrumentos, pond_1t, pond
 
     hdr_cells = table.rows[0].cells
     hdr_cells[0].text = "Instrumento"
-    hdr_cells[1].text = f"1er Tri. ({pond_1t}%)"
-    hdr_cells[2].text = f"2º Tri. ({pond_2t}%)"
-    hdr_cells[3].text = f"3er Tri. ({pond_3t}%)"
+    for i, (tri, pond) in enumerate((("1er", pond_1t), ("2º", pond_2t), ("3er", pond_3t)), 1):
+        hdr_cells[i].text = f"{tri} Tri." + (f" ({pond}%)" if pond not in (None, "") else "")
 
     for i, cell in enumerate(hdr_cells):
         for hp in cell.paragraphs:
@@ -138,6 +137,7 @@ def insertar_tabla_planificacion(doc, df_ud, info_fechas, horario, calendar_note
     filas = generate_planning(df_ud, info_fechas, horario, calendar_notes)
 
     section = doc.add_section(WD_SECTION.NEW_PAGE)
+    _seguir_numeracion(section)
     section.orientation = WD_ORIENT.LANDSCAPE
     section.page_width, section.page_height = section.page_height, section.page_width
     section.left_margin = Cm(1.5)
@@ -290,23 +290,100 @@ def contenidos_por_ud(df_sesiones):
 _TIPO_ACT = {"teoria": "teoría", "practica": "práctica", "informes": "informes", "tareas": "tareas"}
 
 
-def lineas_actividades_evaluacion(df_act):
-    """Una línea por trimestre con las actividades de evaluación activas (Instrumentos › Trimestres) y su peso."""
-    por_tri = {}
+def letra_ce(id_ce) -> str:
+    """«CE1a.», «CE1.a» o «1a» -> «a)»; «CE1.3» -> «3». cfp los guarda con el punto al final y salían en blanco."""
+    m = re.search(r"\d\.?([a-zñ]\*?|(?<=\.)\d+)\.?$", str(id_ce or "").strip(), re.IGNORECASE)
+    return "" if not m else m[1] + (")" if not m[1].isdigit() else "")
+
+
+def filas_instrumentos_ce(df_act):
+    """[{evaluacion, instrumento, peso, ces}] de Instrumentos › Trimestres. Los criterios son las casillas marcadas («CE1a.»: true)."""
+    filas = []
     for a in df_act or []:
-        if a.get("is_active") is False:
-            continue
         desc = str(a.get("desc_act") or "").strip()
-        if not desc:
+        if a.get("is_active") is False or not desc:
             continue
         tipo = _TIPO_ACT.get(str(a.get("Tipo") or "").lower(), str(a.get("Tipo") or "").lower())
         if tipo and re.sub(r"\W+", " ", re.sub(r"\s*\([^)]*\)\s*$", "", tipo)).strip() in re.sub(r"\W+", " ", desc.lower()):
-            tipo = ""  # el tipo ya está en la descripción: «E3. Examen teórico escrito (examen teórico escrito (e3), 30 %)»
-        peso = a.get("peso_act")
-        detalle = ", ".join(x for x in (tipo, f"{peso} %" if peso not in (None, "") else "") if x)
-        por_tri.setdefault(str(a.get("tri_act") or ""), []).append(f"{desc} ({detalle})" if detalle else desc)
-    nombres = {"1T": "Primer trimestre", "2T": "Segundo trimestre", "3T": "Tercer trimestre"}
-    return [f"{nombres.get(t, t or 'Sin trimestre')}: " + "; ".join(v) + "." for t, v in sorted(por_tri.items())]
+            tipo = ""  # el tipo ya está en la descripción
+        tri = str(a.get("tri_act") or "")
+        filas.append({"evaluacion": f"{tri[0]}ª" if tri[:1].isdigit() else tri, "instrumento": f"{desc} ({tipo})" if tipo else desc,
+                      "peso": f"{_numero(a.get('peso_act'))} %" if _numero(a.get("peso_act")) else "",
+                      "ces": [k for k, v in a.items() if v is True and re.match(r"CE\s*\d", k)]})
+    return sorted(filas, key=lambda f: f["evaluacion"] or "z")
+
+
+def insertar_tabla_instrumentos_ce(parrafo, df_act, df_ce):
+    """Tabla «Evaluación | Instrumento | Peso | Criterios» en lugar de `parrafo` (letra f del art. 100.2). Las celdas iguales seguidas se unen."""
+    doc = parrafo.part.document
+    filas = filas_instrumentos_ce(df_act)
+    if filas:
+        sin_marcar = "[[ Indica aquí los criterios que evalúa. ]]"
+        datos = [(f["evaluacion"], f["instrumento"], f["peso"], criterios_compactos(", ".join(f["ces"])) or sin_marcar) for f in filas]
+        s = doc.sections[0]
+        ancho = (s.page_width - s.left_margin - s.right_margin) / 360000
+        anchos = [1.2, 5.6, 1.6]
+        anchos.append(ancho - sum(anchos))
+        tabla = doc.add_table(rows=1 + len(datos), cols=4)
+        aplicar_bordes_rejilla(tabla)
+        tabla.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tabla.autofit = False
+        for i, fila in enumerate([("Ev.", "Instrumento", "Peso", "Criterios que evalúa")] + datos):
+            for j, x in enumerate(fila):
+                _celda(tabla.rows[i].cells[j], x, negrita=i == 0, centro=j in (0, 2))
+                tabla.rows[i].cells[j].width = Cm(anchos[j])
+        for j in (0, 3):
+            i = 0
+            while i < len(datos):
+                k = i
+                while k + 1 < len(datos) and datos[k + 1][0] == datos[i][0] and datos[k + 1][j] == datos[i][j]:
+                    k += 1
+                if k > i:
+                    for n in range(i + 1, k + 1):
+                        tabla.rows[n + 1].cells[j].text = ""
+                    celda = tabla.rows[i + 1].cells[j].merge(tabla.rows[k + 1].cells[j])
+                    _celda(celda, datos[i][j], centro=j == 0)
+                i = k + 1
+        _repetir_cabecera(tabla)
+        no_partir_tabla(tabla)
+        parrafo._p.addprevious(tabla._tbl)
+        usados = {re.sub(r"[\s.]", "", x).lower() for f in filas for x in f["ces"]}
+        sueltos = [str(c.get("id_ce")) for c in df_ce or [] if c.get("id_ce") and re.sub(r"[\s.]", "", str(c["id_ce"])).lower() not in usados]
+        if usados and sueltos:
+            parrafo.text = f"[[ Ningún instrumento evalúa estos criterios: {criterios_compactos(', '.join(sueltos))}. ]]"
+            return
+    parrafo.text = ""
+
+
+def separar_lineas(doc):
+    """Un texto de varias líneas entra por la plantilla en un solo párrafo: justificado, Word separa las palabras de cada línea para
+    llenar el ancho. Cada línea pasa a ser un párrafo, y las de una tabla pegada (con tabuladores) vuelven a ser tabla."""
+    import copy
+    from docx.text.paragraph import Paragraph
+    for p in list(doc.paragraphs):
+        saltos = p._p.xpath("./w:r/w:br[not(@w:type)]")
+        if not saltos:
+            continue
+        if p._p.xpath(".//w:drawing|.//w:fldChar"):
+            continue
+        for bloque in lineas_y_tablas(lineas_de(p.text)):
+            if isinstance(bloque, str):
+                q = copy.deepcopy(p._p)
+                p._p.addprevious(q)
+                q = Paragraph(q, p._parent)
+                primero = q.runs[0]
+                for r in q.runs[1:]:
+                    r._r.getparent().remove(r._r)
+                primero.text = bloque
+                for n in q._p.findall(".//" + qn("w:numPr")):
+                    n.getparent().remove(n)
+            else:
+                p._p.addprevious(tabla_de_texto(doc, bloque)._tbl)
+                p._p.addprevious(OxmlElement("w:p"))
+        p._p.getparent().remove(p._p)
+    for p in doc.paragraphs:
+        if "http" in p.text:  # una dirección larga no se parte y estira la línea de antes
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
 
 
 def proyectos_retos(df_tareas):
@@ -409,6 +486,16 @@ def _repetir_cabecera(tabla):
     tabla.rows[0]._tr.get_or_add_trPr().append(rep)
     for fila in tabla.rows[1:]:
         fila._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+
+
+def no_partir_tabla(tabla):
+    """Una tabla que cabe en una página no se corta entre dos: cada fila va con la siguiente."""
+    if len(tabla.rows) <= 25:
+        for fila in tabla.rows[:-1]:
+            for p in fila._tr.iter(qn("w:p")):
+                pr = p.get_or_add_pPr()
+                if pr.find(qn("w:keepNext")) is None:
+                    pr._insert_keepNext(OxmlElement("w:keepNext"))
 
 
 def tabla_de_texto(doc, filas):

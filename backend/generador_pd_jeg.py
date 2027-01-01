@@ -16,7 +16,7 @@ from helpers_pd_tablas import (
     adaptar_plantilla_unidades, con_nombre_unidad, criterios_compactos, insertar_anexo_rubricas, insertar_anexos_libres,
     insertar_desarrollo_unidades, lineas_de, lineas_y_tablas,
     insertar_tabla_instrumentos, tabla_de_texto,
-    nombre_ccaa, contenidos_por_ud, lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
+    nombre_ccaa, contenidos_por_ud, filas_instrumentos_ce, insertar_tabla_instrumentos_ce, letra_ce, proyectos_retos, regimen_dual_texto,
 )
 from helpers_catalogo import (
     build_ra_desc_map, build_ud_desc_map, build_ce_desc_map,
@@ -54,12 +54,6 @@ def _ra_id_full(ra: dict) -> str:
     id_str = str(ra.get('id_ra', '')).strip().rstrip('.')
     prefix = "" if id_str.upper().startswith("RA") else "RA"
     return f"{prefix}{id_str}"
-
-
-def _letra_ce(id_ce) -> str:
-    """«CE1a.», «CE1.a» o «1a» -> «a)»; «CE1.3» -> «3». cfp los guarda con el punto al final y salían en blanco."""
-    m = re.search(r"\d\.?([a-zñ]\*?|(?<=\.)\d+)\.?$", str(id_ce or "").strip(), re.IGNORECASE)
-    return "" if not m else m[1] + (")" if not m[1].isdigit() else "")
 
 
 def _enlazar(nexo: str, texto: str) -> str:
@@ -281,7 +275,8 @@ def _build_context(data: dict) -> dict:
             list_contenidos.append("Contenidos: " + " ".join(contenidos_ud[str(ud.get("id_ud", ""))]))
     context["list_contenidos"] = list_contenidos
     # Actividades de evaluación (Instrumentos › Trimestres), una línea por trimestre, para el apartado «Actividades, técnicas e instrumentos»
-    context["list_actividades_eval"] = lineas_actividades_evaluacion(data.get("df_act"))
+    # (letra f del art. 100.2: su vinculación con los criterios). La tabla se pone en generate().
+    context["list_actividades_eval"] = ["[[TABLA_INSTRUMENTOS_CE]]"] if filas_instrumentos_ce(data.get("df_act")) else []
     context["proyectos_retos"] = proyectos_retos(data.get("df_tareas"))
 
     # --- Tabla "Organizacion y distribucion temporal" (N | Titulo | RA | CE |
@@ -351,7 +346,7 @@ def _build_context(data: dict) -> dict:
             "peso_ra": ra.get("peso_ra"),
             "ces": [
                 {
-                    "letra": _letra_ce(ce.get("id_ce")),
+                    "letra": letra_ce(ce.get("id_ce")),
                     "pct": f"{int(ce.get('peso_ce'))}%" if ce.get("peso_ce") else "",
                 }
                 for ce in ce_by_ra.get(str(ra.get("id_ra", "")), [])
@@ -1111,6 +1106,9 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     _reconstruir_tabla_ponderacion_ce(doc, context["tabla_ponderacion_ce"])
     _agrupar_recursos(doc, data)
     _quitar_frases_sin_acabar(doc)
+    for p in list(doc.paragraphs):
+        if p.text.strip() == "[[TABLA_INSTRUMENTOS_CE]]":
+            insertar_tabla_instrumentos_ce(p, data.get("df_act"), data.get("df_ce"))
     _escribir_textos_docente(doc, data)
     _escribir_convivencia(doc, data)
     _escribir_pesos(doc, data, context["tabla_organizacion_ud"]["filas"])

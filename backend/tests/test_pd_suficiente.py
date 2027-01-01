@@ -70,7 +70,7 @@ def test_introduccion_con_marco_normativo_y_entorno():
 def test_marco_normativo_propio_sustituye_al_de_aragon():
     t = _generar({"config_contexto.marco_normativo": "Solo estas normas de mi comunidad."})
     assert "Marco normativo. Solo estas normas de mi comunidad." in t
-    assert "Decreto 107/2025" not in t
+    assert "Decreto 107/2025" not in t.split("Marco normativo.")[1]  # la nota del índice sí lo cita: explica de dónde salen las letras
 
 
 # ---- motor de notas: calificación mínima por RA para compensar
@@ -175,7 +175,41 @@ def test_actividades_de_evaluacion_salen_en_pd_igual_y_pd_mas():
     act = {"id_act": "A9", "tri_act": "2T", "Tipo": "Practica", "desc_act": "ZZActividadZZ", "peso_act": 33, "is_active": True}
     for tipo in (TRES[1], TRES[2]):
         t = _generar({"df_act": [act]}, tipo)
-        assert "Segundo trimestre: ZZActividadZZ (práctica, 33 %)." in t
+        assert re.search(r"2ª\nZZActividadZZ \(práctica\)\n33 %\n\[\[ Indica aquí los criterios que evalúa", t)
+        t = _generar({"df_act": [dict(act, **{"CE1a.": True, "CE1c.": True, "CE2b.": True, "CE2a.": False})]}, tipo)
+        assert re.search(r"33 %\nCE1 \(a, c\); CE2 \(b\)", t)
+
+
+LETRAS = ["1 a) Introducción", "2 b) ", "3 c) ", "4 d) ", "5 e) ", "6 f) ", "7 g) ", "8 h) ", "9 i) ", "10 j) ", "11 k) ", "12 l) ", "13 m) ", "14 n) "]
+
+
+def test_pd_igual_lleva_las_letras_de_la_norma_en_orden_y_sin_unidades_en_el_indice():
+    from docx import Document
+    modulo, curso = _cargar("202526 P 0237-ICTVE.fpp"), _cargar("202526 C 1A-GM 0237-ICTVE.fpc")
+    doc = Document(io.BytesIO(generar_documento(TRES[1], modulo, curso, file_format="docx")[0]))
+    titulos = [p.text for p in doc.paragraphs if p.style.name == "Heading 1"][:14]
+    assert all(t.startswith(x) for t, x in zip(titulos, LETRAS)) and len(titulos) == 14
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    indice = ["".join(t.text or "" for t in p.iter(w + "t")) for p in doc.element.body.find(w + "sdt").iter(w + "p")]
+    assert [x for x in indice if x[0] != " " and ") " in x[:6]] == titulos
+    assert not any("UD" in x for x in indice)
+    assert doc.settings.element.find(w + "updateFields") is not None
+
+
+def test_pd_igual_no_inventa_la_calificacion():
+    t = _generar({"instrumentos_pct_trimestre": [], "df_act": [], "config_contexto.texto_criterios_calificacion": "",
+                  "textos_pd_eval_perdida_continua": ""})
+    assert "Actitudinales" not in t and "Exámenes teóricos" not in t and "único examen" not in t
+    for marca in ("los criterios de calificación del módulo", "el peso de cada instrumento", "con qué instrumentos se evalúa a quien pierde", "los instrumentos de evaluación, su peso"):
+        assert "[[ Indica aquí " + marca in t
+
+
+def test_pd_igual_objetivos_criterios_y_contingencia():
+    t = _generar({"info_modulo.ra_og_mapping": {}, "df_ce": [{"id_ce": "CE1.a", "id_ra": "RA1", "peso_ce": 13, "desc_ce": "ZZCriterioZZ"}], "df_contingencia": [
+        {"Escenario": "Ausencia de Profesorado", "Organizacion": "ZZCasoZZ", "Actividades": "ZZTareaZZ.", "Seguimiento": "ZZSigueZZ"}]})
+    assert "sin asignar" not in t and t.count("[[ Indica aquí qué objetivos generales y competencias trabaja cada unidad") == 1
+    assert "\na) (13 %) ZZCriterioZZ" in t
+    assert "ZZCasoZZ. ZZTareaZZ. Seguimiento: ZZSigueZZ." in t
 
 
 def test_caracteristicas_del_alumnado_salen_en_pd_igual_y_pd_mas():

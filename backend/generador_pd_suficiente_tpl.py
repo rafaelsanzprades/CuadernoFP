@@ -15,10 +15,12 @@ from helpers_catalogo import (
     build_ra_desc_map, build_ud_desc_map, build_ce_desc_map,
     resolve_ra_desc, resolve_ud_desc, resolve_ce_desc, resolve_recursos,
     resolve_feoe_dual, _norm_id, letra_objetivo, orden_objetivo,
+    enunciados_citados, lineas_estandares,
 )
 from helpers_pd_tablas import (
-    adaptar_plantilla_unidades, con_nombre_unidad, insertar_anexo_rubricas, insertar_anexos_libres, insertar_tabla_instrumentos, insertar_tabla_planificacion, lineas_de, tablas_en_parrafos, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
-    lineas_actividades_evaluacion, proyectos_retos, regimen_dual_texto,
+    adaptar_plantilla_unidades, con_nombre_unidad, insertar_anexo_rubricas, insertar_anexos_libres, insertar_tabla_instrumentos,
+    insertar_tabla_instrumentos_ce, insertar_tabla_planificacion, filas_instrumentos_ce, letra_ce, separar_lineas, lineas_de, tablas_en_parrafos, nombre_ccaa, ubicacion_centro, contenidos_por_ud,
+    proyectos_retos, regimen_dual_texto,
 )
 
 TEMPLATE_PATH = os.path.join(os.path.dirname(__file__), 'templates', 'modelo_pd_fp=.docx')
@@ -279,22 +281,6 @@ def _build_context(data: dict) -> dict:
     context["p_ev"] = p_ev
     context["p_asistencia"] = _fmt_nota(100 - float(p_ev))  # asistencia mínima: lo contrario del % de faltas
 
-    texto_uds = config.get("texto_uds_modulo", "")
-    if not texto_uds:
-        texto_uds = f"El módulo de {modulo}, comprende las siguientes {con_nombre_unidad('unidades didácticas', (data.get('info_modulo') or {}).get('ccaa'))}:"
-    context["texto_uds_modulo"] = texto_uds
-
-    # Lista de UDs en formato "UD{n}. descripción" — un único bucle
-    # dinámico (sustituye a los antiguos placeholders ud1_item..ud11_item,
-    # que la plantilla nunca llegó a usar: los dos sitios donde aparecía
-    # esta lista tenían el tag genérico sin numerar "{{ ud_item }}", que no
-    # existía en el contexto y por tanto salía siempre en blanco).
-    list_uf_items = [
-        f"UD {i}. {resolve_ud_desc(ud, ud_desc_map)}"
-        for i, ud in enumerate(df_ud, 1)
-    ]
-    context["list_uf_items"] = list_uf_items
-
     # ── SECCIÓN B: FEOE ────────────────────────────────────────────────
     # Ítem 47 (00 IDEAS.md, decisión Rafael 2026-09-22): la unidad real de
     # dualización es el CE (is_dual), no el RA -- un RA puede tener solo
@@ -381,24 +367,39 @@ def _build_context(data: dict) -> dict:
     for idx, ras in (info_mod.get("ra_og_mapping") or {}).items():
         for ra_id in ras or []:
             ra_to_og.setdefault(ra_id, []).append(letra_objetivo(idx, data))
-    list_og_ud = []
+    og_por_ud = []
     for i, ud in enumerate(df_ud, 1):
         og_ud = sorted({og for ra in df_ra if ud.get(_ra_id_full(ra), 0)
                         for og in ra_to_og.get(str(ra.get("id_ra", "")), [])}, key=orden_objetivo)
-        list_og_ud.append(f"UD {i}. Objetivos generales: " + (", ".join(f"{o})" for o in og_ud) if og_ud else "sin asignar") + ".")
-    cpe_txt = (config.get("cpe") or "").strip()
-    list_og_ud.append("Competencias profesionales y para la empleabilidad a las que contribuye el módulo: " + (
-        cpe_txt or con_nombre_unidad("[[ Indica aquí las competencias profesionales y para la empleabilidad asociadas a las unidades didácticas. ]]", (data.get("info_modulo") or {}).get("ccaa"))))
-    og_txt = (config.get("og") or "").strip()
-    if og_txt:
-        list_og_ud.append("Objetivos generales a los que contribuye el módulo: " + og_txt)
+        if og_ud:
+            og_por_ud.append(f"UD {i}. Objetivos generales: " + ", ".join(f"{o})" for o in og_ud) + ".")
+    ccaa = info_mod.get("ccaa")
+    list_og_ud = og_por_ud or [con_nombre_unidad("[[ Indica aquí qué objetivos generales y competencias trabaja cada unidad didáctica. ]]", ccaa)]
+    curriculo = data.get("curriculo_data") or {}
+    estandares = lineas_estandares(curriculo.get("competencias"))
+    if estandares:
+        list_og_ud += ["Estándares de competencias profesionales asociados al módulo:"] + estandares
+    # Manda lo que escribe el docente; si solo cita letras, se añade debajo el enunciado oficial de cada una
+    cpe_txt, og_txt = (config.get("cpe") or "").strip(), (config.get("og") or "").strip()
+    for rotulo, texto, oficiales, cuales in (
+        ("Competencias profesionales y para la empleabilidad", cpe_txt, curriculo.get("cpps"), "las competencias citadas"),
+        ("Objetivos generales", og_txt, curriculo.get("og"), "los objetivos citados"),
+    ):
+        if texto:
+            list_og_ud.append(f"{rotulo} a {'las' if rotulo.startswith('Comp') else 'los'} que contribuye el módulo: {texto}")
+            citados = enunciados_citados(texto, [o for o in oficiales or [] if o.get("id") and o.get("desc")])
+            if citados:
+                list_og_ud += [f"Enunciado de {cuales}, según el título:"] + [f"{o['id']}) {str(o['desc']).strip()}" for o in citados]
+        elif rotulo.startswith("Comp"):
+            list_og_ud.append(f"{rotulo} a las que contribuye el módulo: " + con_nombre_unidad(
+                "[[ Indica aquí las competencias profesionales y para la empleabilidad asociadas a las unidades didácticas. ]]", ccaa))
     context["list_og_ud"] = list_og_ud
 
     # ── SECCIÓN C1: CONTENIDOS — reutiliza el mismo bucle dinámico
     # {%p for ud in list_uds %} que ya trae la plantilla, con el formato
     # "UD n. descripción" que espera esta sección ────────────────────────
     contenidos_ud = contenidos_por_ud(data.get("df_sesiones"))
-    list_uds = []
+    list_uds = lineas_de(config.get("texto_uds_modulo"))  # «Unidades del módulo», si el docente lo ha escrito
     for i, ud in enumerate(df_ud, 1):
         list_uds.append(f"UD {i}. {resolve_ud_desc(ud, ud_desc_map)}")
         if contenidos_ud.get(str(ud.get("id_ud", ""))):
@@ -446,14 +447,14 @@ def _build_context(data: dict) -> dict:
                 desc = ces_catalogo[i].get("descripcion", "")
             if desc:
                 peso = ce.get("peso_ce")
-                prefijo = f"({int(peso)}%) " if peso else ""
-                list_c2.append(f"{prefijo}{desc}")
+                letra = letra_ce(ce.get("id_ce"))
+                list_c2.append(" ".join(x for x in (letra, f"({_fmt_nota(peso)} %)" if peso else "", desc) if x))
     context["list_c2"] = list_c2
 
     # ── SECCIÓN C3: CRITERIOS DE CALIFICACIÓN ──────────────────────────
     texto_calif = config.get("texto_criterios_calificacion", "")
     if not texto_calif:
-        texto_calif = "30%. Conceptuales. 30%. Procedimentales. 40%. Actitudinales."
+        texto_calif = "[[ Indica aquí los criterios de calificación del módulo. ]]"
     # Apunte del docente sobre cómo se evalúa y se defiende el proyecto intermodular (Metodologías > Estrategias): solo si lo ha escrito
     proyecto_defensa = (config.get("proyecto_defensa") or "").strip()
     if proyecto_defensa:
@@ -462,14 +463,6 @@ def _build_context(data: dict) -> dict:
 
     # Misma tabla "Instrumento | 1er/2º/3er Tri." que PD- (helpers_pd_tablas)
     instrumentos_pct = data.get("instrumentos_pct_trimestre") or []
-    if not instrumentos_pct:
-        instrumentos_pct = [
-            {"nombre": "Exámenes teóricos", "pct_1t": 30, "pct_2t": 20, "pct_3t": 10},
-            {"nombre": "Exámenes prácticos", "pct_1t": 20, "pct_2t": 20, "pct_3t": 10},
-            {"nombre": "Exposición y defensa proyecto", "pct_1t": 10, "pct_2t": 20, "pct_3t": 30},
-            {"nombre": "Informes de ejercicios", "pct_1t": 20, "pct_2t": 30, "pct_3t": 40},
-            {"nombre": "Cuaderno de tareas", "pct_1t": 20, "pct_2t": 10, "pct_3t": 10},
-        ]
     context["list_instrumentos"] = [
         {
             "nombre": row.get("nombre", ""),
@@ -478,10 +471,10 @@ def _build_context(data: dict) -> dict:
             "pct_3t": f"{row.get('pct_3t', 0)}%",
         }
         for row in instrumentos_pct
+        if any(row.get(k) for k in ("pct_1t", "pct_2t", "pct_3t"))  # los que no cuentan en ningún trimestre no se imprimen
     ]
-    context["pond_1t"] = info_mod.get("pond_1t", 30)
-    context["pond_2t"] = info_mod.get("pond_2t", 30)
-    context["pond_3t"] = info_mod.get("pond_3t", 40)
+    for k in ("pond_1t", "pond_2t", "pond_3t"):
+        context[k] = info_mod.get(k)
 
     # ── SECCIÓN D: PRINCIPIOS METODOLÓGICOS ────────────────────────────
     # Se aplana en list_d (mismo patrón que list_c2): metodologías activas
@@ -572,10 +565,9 @@ def _build_context(data: dict) -> dict:
     publicidad = (data.get("textos_pd_publicidad") or "").strip()
     if publicidad:
         texto_f += "\nPublicidad de la programación: " + publicidad
-    lineas_act = lineas_actividades_evaluacion(data.get("df_act"))
-    if lineas_act:
-        # un salto de línea por trimestre dentro del mismo párrafo (docxtpl convierte el salto de línea en <w:br/>)
-        texto_f = texto_f + "\nActividades de evaluación previstas:\n" + "\n".join(lineas_act)
+    texto_f += "\n" + ("Actividades de evaluación previstas, con su peso en cada evaluación y los criterios que evalúa cada una:"
+                       if filas_instrumentos_ce(data.get("df_act")) else
+                       "[[ Indica aquí los instrumentos de evaluación, su peso y los criterios que evalúa cada uno. ]]")
     context["texto_procedimientos_instrumentos"] = texto_f
 
     # ── SECCIÓN G: ACTIVIDADES DE RECUPERACIÓN Y REFUERZO — checklist de
@@ -602,6 +594,9 @@ def _build_context(data: dict) -> dict:
     texto_perdida_continua = data.get("textos_pd_eval_perdida_continua", "")
     if texto_perdida_continua:
         list_g.append(texto_perdida_continua)
+    # Letra f): cómo se evalúa a quien pierde la evaluación continua. La plantilla decía siempre «un único examen»
+    context["texto_perdida_c3"] = ("Cómo se evalúa a quien lo pierde está en el apartado 7.1." if texto_perdida_continua else
+                                   "[[ Indica aquí con qué instrumentos se evalúa a quien pierde la evaluación continua. ]]")
     context["list_g"] = list_g
 
     # ── SECCIÓN G1: PLAN DE RECUPERACIÓN — convocatoria extraordinaria y
@@ -746,8 +741,10 @@ def _build_context(data: dict) -> dict:
     for row in df_contingencia:
         escenario = ESCENARIO_CONTINGENCIA_LABELS.get(row.get("Escenario", ""), row.get("Escenario", ""))
         actividades = row.get("Actividades", "")
-        if escenario and actividades:
-            list_n.append(f"{escenario}: {actividades}")
+        frases = [str(x).strip().rstrip(".") for x in (row.get("Organizacion"), actividades) if str(x or "").strip()]
+        seguimiento = str(row.get("Seguimiento") or "").strip().rstrip(".")
+        if escenario and frases:
+            list_n.append(f"{escenario}. " + ". ".join(frases) + "." + (f" Seguimiento: {seguimiento}." if seguimiento else ""))
     context["list_n"] = list_n
     # Se mantiene por compatibilidad con la plantilla actual (tag suelto);
     # el nuevo bucle {%p for line in list_n %} lo sustituye por completo.
@@ -780,17 +777,21 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     # La plantilla trae una nota que cita el decreto de Aragón: solo vale si esa es la comunidad elegida.
     if (data.get("info_modulo") or {}).get("ccaa") != "aragon":
         for p in list(doc.paragraphs):
-            if p.text.startswith(("Actualizado al BOA nº", "Para facilitar la lectura, se han simplificado")):
+            if p.text.startswith("Los apartados siguen las letras a) a n) del artículo 100.2"):
                 p._element.getparent().remove(p._element)
     _insertar_tabla_secuenciacion(doc, context["tabla_secuenciacion"], (data.get("info_modulo") or {}).get("ccaa"))
     for p in doc.paragraphs:
         if "[[TABLA_INSTRUMENTOS_C3]]" in p.text:
-            p.text = p.text.replace("[[TABLA_INSTRUMENTOS_C3]]", "")
-            insertar_tabla_instrumentos(
-                doc, p, context["list_instrumentos"],
-                context["pond_1t"], context["pond_2t"], context["pond_3t"],
-            )
-            break
+            if context["list_instrumentos"]:
+                p.text = p.text.replace("[[TABLA_INSTRUMENTOS_C3]]", "")
+                insertar_tabla_instrumentos(
+                    doc, p, context["list_instrumentos"],
+                    context["pond_1t"], context["pond_2t"], context["pond_3t"],
+                )
+            else:
+                p.text = "[[ Indica aquí el peso de cada instrumento en cada evaluación. ]]"
+        elif "[[TABLA_INSTRUMENTOS_CE]]" in p.text:
+            insertar_tabla_instrumentos_ce(p, data.get("df_act"), data.get("df_ce"))
 
     # ── Página final: previsión de planificación mensual (item 9 backlog) ──
     insertar_tabla_planificacion(
@@ -801,6 +802,7 @@ def generate(data: dict, out_docx: str, out_pdf: str = None):
     insertar_anexo_rubricas(doc, data.get("df_rubricas"), data.get("df_act"))
     insertar_anexos_libres(doc, data.get("df_anexos"))
     tablas_en_parrafos(doc, lineas_de(data.get("textos_pd_seguimiento_programacion")) + lineas_de(data.get("textos_pd_convivencia")))
+    separar_lineas(doc)
 
     tpl.save(out_docx)
 
@@ -814,7 +816,7 @@ def _insertar_tabla_secuenciacion(doc, tabla_data: dict, ccaa=""):
     """
     from docx.shared import Cm, Pt, RGBColor
     from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from helpers_pd_tablas import aplicar_bordes_rejilla
+    from helpers_pd_tablas import aplicar_bordes_rejilla, no_partir_tabla
 
     ra_ids = tabla_data["ra_ids"]
     ra_pcts = tabla_data["ra_pcts"]
@@ -874,6 +876,7 @@ def _insertar_tabla_secuenciacion(doc, tabla_data: dict, ccaa=""):
             for j, val in enumerate(fila["ra_vals"]):
                 _fmt_cell(row_cells[4 + j], val)
 
+        no_partir_tabla(table)
         p._p.addnext(table._tbl)
         p._p.getparent().remove(p._p)
         break

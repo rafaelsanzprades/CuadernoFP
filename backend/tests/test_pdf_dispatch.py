@@ -342,7 +342,7 @@ def test_pd_suficiente_rellena_ra_y_evaluacion_sin_calendario():
     texto = _texto_docx(contenido)
     assert "superior al 85 %" in texto and "superior al 15" not in texto
     assert "La evaluación final consta de dos pruebas." in texto and "Texto general de recuperación." in texto
-    assert "E3. Examen teórico escrito (30 %)" in texto
+    assert _tabla(contenido, ["Ev.", "Instrumento", "Peso"])[1][:3] == ["1ª", "E3. Examen teórico escrito", "30 %"]
 
 
 def test_pd_suficiente_con_calendario_respeta_la_evaluacion_calculada():
@@ -396,7 +396,7 @@ def test_cada_comunidad_llama_a_las_unidades_por_su_nombre(ccaa, nombre):
         assert "unidad didáctica" not in resto.lower() and "unidades didácticas" not in resto.lower(), tipo
         assert f"nidad {nombre}" in resto or f"nidades {nombre}" in resto, tipo
     texto = _texto_docx(generar_documento("programacion_suficiente_tpl", m, {}, file_format="docx")[0])
-    assert f"UNIDADES {nombre.upper()}" in texto
+    assert f"Unidades {nombre}, horas y pesos" in texto
 
 
 def _con_textos_del_docente():
