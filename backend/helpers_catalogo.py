@@ -241,15 +241,27 @@ def resolve_escala_cualitativa(nota, escalas: list) -> str:
 
 
 # NivelFP (catálogo, LO 3/2022) -> rango de la plantilla PD+/JEG (campo
-# "Titulación", ver ítem 16 de RF Ideas/00 IDEAS.md). La subdistinción
-# Especialista/Máster de FP dentro de ESPECIALIZACION no está resuelta en el
-# enum del catálogo — se deja "Especialista" para ese nivel.
+# "Titulación", ver ítem 16 de RF Ideas/00 IDEAS.md). Especialista o Máster de
+# FP, dentro de ESPECIALIZACION: lo resuelve titulacion_de().
 NIVEL_FP_A_TITULACION = {
     "BASICA": "Técnico básico",
     "MEDIO": "Técnico",
     "SUPERIOR": "Técnico superior",
     "ESPECIALIZACION": "Especialista",
 }
+
+
+def titulacion_de(degree) -> str:
+    """Un curso de especialización de grado medio da el título de Especialista y uno de
+    grado superior, el de Máster de Formación Profesional: lo dice el artículo 2 de su
+    real decreto."""
+    if not degree.level:
+        return ""
+    if degree.level.name == "ESPECIALIZACION":
+        identificacion = str((degree.boa_articles or {}).get("article_2", ""))
+        if "grado superior" in identificacion.lower():
+            return "Máster de Formación Profesional"
+    return NIVEL_FP_A_TITULACION.get(degree.level.name, "")
 
 
 def resolve_grado_info(codigo_modulo: str, db, titulo: str = "") -> dict:
@@ -280,7 +292,7 @@ def resolve_grado_info(codigo_modulo: str, db, titulo: str = "") -> dict:
         "familia_profesional": degree.family.name if degree.family else "",
         "codigo_grado": degree.code or "",
         "denominacion_grado": denominacion,
-        "titulacion": NIVEL_FP_A_TITULACION.get(degree.level.name, "") if degree.level else "",
+        "titulacion": titulacion_de(degree),
     }
 
 

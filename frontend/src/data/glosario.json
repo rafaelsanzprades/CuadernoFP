@@ -721,6 +721,12 @@
    "categoria": "sistema"
   },
   {
+   "sigla": "",
+   "termino": "Acreditación parcial de competencia",
+   "descripcion": "Lo que se obtiene con un grado A, la oferta más corta de la FP: una parte de un módulo. Se suman hasta completar un grado B.",
+   "categoria": "sistema"
+  },
+  {
    "sigla": "ADG",
    "termino": "Administración y Gestión",
    "descripcion": "Familia profesional de Administración y Gestión",
@@ -758,6 +764,12 @@
   },
   {
    "sigla": "",
+   "termino": "Bloque formativo",
+   "descripcion": "Parte de un módulo en los certificados profesionales; antes se llamaba unidad formativa (RD 659/2023, disposición transitoria primera).",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
    "termino": "Catálogo Modular",
    "descripcion": "Catálogo que ordena los módulos profesionales de cada estándar. Catálogo que agrupa los módulos profesionales asociados a los estándares de competencia. La LO 3/2022 lo crea de forma independiente para dar agilidad a los cambios y adaptaciones de la formación.",
    "categoria": "sistema"
@@ -766,6 +778,24 @@
    "sigla": "CEFP",
    "termino": "Centro Específico de Formación Profesional",
    "descripcion": "Centro docente dedicado a la formación profesional.",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Certificado de competencia",
+   "descripcion": "Lo que se obtiene con un grado B: un módulo profesional completo. También se consigue sumando sus grados A o acreditando sus estándares de competencia (RD 659/2023, art. 65).",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Certificado de profesionalidad",
+   "descripcion": "Nombre anterior del certificado profesional (grado C). Los ya expedidos equivalen a todos los efectos al certificado profesional del mismo nivel y no hay que canjearlos (RD 659/2023, disposición adicional décima).",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Certificado profesional",
+   "descripcion": "Lo que se obtiene con un grado C: varios módulos que juntos sirven para un trabajo. Es el nombre actual del certificado de profesionalidad. También se consigue acreditando todos sus estándares de competencia (RD 659/2023, art. 80).",
    "categoria": "sistema"
   },
   {
@@ -796,6 +826,12 @@
    "sigla": "CNCP",
    "termino": "Catálogo Nacional de Cualificaciones Profesionales",
    "descripcion": "Catálogo Nacional de Cualificaciones Profesionales (LO 5/2002). La LO 3/2022 lo transforma en el Catálogo Nacional de Estándares de Competencias Profesionales; el estándar de competencia equivale a la antigua unidad de competencia.",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "CNECP",
+   "termino": "Catálogo Nacional de Estándares de Competencias Profesionales",
+   "descripcion": "Ordena los estándares de competencia por familias profesionales y niveles. Sustituye al Catálogo Nacional de Cualificaciones Profesionales (LO 3/2022).",
    "categoria": "sistema"
   },
   {
@@ -837,7 +873,7 @@
   {
    "sigla": "",
    "termino": "Cursos de especialización",
-   "descripcion": "Ofertas del Grado E de la LO 3/2022, pensadas para especializar la formación.",
+   "descripcion": "Ofertas del grado E: formación de entre 300 y 900 horas para quien ya tiene un título de FP. Los de grado medio dan el título de Especialista y los de grado superior, el de Máster de Formación Profesional.",
    "categoria": "sistema"
   },
   {
@@ -865,6 +901,12 @@
    "categoria": "sistema"
   },
   {
+   "sigla": "",
+   "termino": "Elemento de competencia",
+   "descripcion": "La parte menor de un estándar de competencia: cada realización profesional que describe lo que se espera de la persona en su trabajo (LO 3/2022, art. 2).",
+   "categoria": "sistema"
+  },
+  {
    "sigla": "ENA",
    "termino": "Energía y Agua",
    "descripcion": "Familia profesional de Energía y Agua",
@@ -884,8 +926,14 @@
   },
   {
    "sigla": "",
+   "termino": "Especialista",
+   "descripcion": "Título que da un curso de especialización de grado medio. Pide tener antes un título de Técnico (RD 659/2023).",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
    "termino": "Estándar de competencia",
-   "descripcion": "Describe una competencia profesional y su nivel de calidad. Los módulos profesionales son la unidad de formación asociada a cada estándar.",
+   "descripcion": "Conjunto de elementos de competencia que describe cómo se hace bien una actividad profesional. Es la unidad con la que se diseña la FP y lo mínimo que se puede acreditar por experiencia. Antes se llamaba unidad de competencia.",
    "categoria": "sistema"
   },
   {
@@ -1015,6 +1063,12 @@
    "categoria": "sistema"
   },
   {
+   "sigla": "",
+   "termino": "Informe Formativo-Profesional",
+   "descripcion": "Documento que recoge la formación y las competencias acreditadas de una persona. Se obtiene del Registro Estatal de Formación Profesional (LO 3/2022).",
+   "categoria": "sistema"
+  },
+  {
    "sigla": "IPE",
    "termino": "Itinerario personal para la empleabilidad",
    "descripcion": "Itinerario personal para la empleabilidad I y II (códigos 1709 y 1710): módulos comunes a todos los ciclos de grado medio y superior, de 50 horas cada uno en el currículo básico. El resultado de aprendizaje 2 de IPE I es la formación de nivel básico en prevención de riesgos laborales.",
@@ -1030,6 +1084,12 @@
    "sigla": "MAP",
    "termino": "Marítimo-Pesquera",
    "descripcion": "Familia profesional Marítimo-Pesquera",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Máster de Formación Profesional",
+   "descripcion": "Título que da un curso de especialización de grado superior. Pide tener antes un título de Técnico Superior. No es un máster universitario (RD 659/2023).",
    "categoria": "sistema"
   },
   {
@@ -1084,6 +1144,18 @@
    "sigla": "PEAC",
    "termino": "Procedimiento de Evaluación y Acreditación de Competencias",
    "descripcion": "Procedimiento de evaluación y acreditación de competencias profesionales adquiridas por la experiencia laboral o por vías no formales; la LO 3/2022 lo integra en la acreditación de competencias del Sistema de FP.",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Persona asesora",
+   "descripcion": "En la acreditación de competencias, quien ayuda a preparar el historial y las pruebas y hace un informe no vinculante. No puede ser la misma que evalúa (RD 659/2023, arts. 184 y 187).",
+   "categoria": "sistema"
+  },
+  {
+   "sigla": "",
+   "termino": "Persona evaluadora",
+   "descripcion": "En la acreditación de competencias, quien comprueba cada estándar de competencia y lo da por demostrado o no demostrado (RD 659/2023, art. 185).",
    "categoria": "sistema"
   },
   {
@@ -1154,8 +1226,8 @@
   },
   {
    "sigla": "UF",
-   "termino": "Unidades formativas",
-   "descripcion": "Partes en que Cataluña divide los módulos profesionales.",
+   "termino": "Unidad formativa",
+   "descripcion": "Parte oficial en que se divide un módulo; la fija la administración, no el profesorado. Era propia de los certificados de profesionalidad, donde hoy se llama bloque formativo (RD 659/2023, disposición transitoria primera), y de algunas comunidades. No es lo mismo que la unidad didáctica.",
    "categoria": "sistema"
   },
   {
@@ -1725,7 +1797,7 @@
   {
    "sigla": "UD",
    "termino": "Unidad didáctica",
-   "descripcion": "Bloque con el que se organiza un módulo: reúne sesiones, contenidos y actividades que llevan a unos resultados de aprendizaje.",
+   "descripcion": "Parte en que el profesorado organiza su módulo: reúne sesiones, contenidos y actividades que llevan a unos resultados de aprendizaje. Algunas comunidades la llaman unidad de trabajo o unidad de programación. No es lo mismo que la unidad formativa, que la fija la administración.",
    "categoria": "docencia"
   },
   {

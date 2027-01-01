@@ -34,10 +34,11 @@ import { ProcedenciaDatos, CotejoBadge } from "@/components/features/catalogo/Pr
 type Tab = "familias" | "ecp-incual" | "titulos" | "modulos" | "ra-ce" | "autonomias";
 
 
-/** Hay módulos sin horas en el catálogo: las fija cada comunidad y no tenemos su dato. */
-function HorasModulo({ horas }: { horas: number | null }) {
+/** Hay módulos sin horas en el catálogo: las fija cada comunidad y no tenemos su dato.
+ *  Los de los cursos de especialización (códigos 5xxx) llevan las horas mínimas del real decreto. */
+function HorasModulo({ horas, codigo }: { horas: number | null; codigo?: string | null }) {
   const { t } = useTranslation();
-  return <>{horas ? `${horas}h` : t('campos.catalogo.horasPorComunidad', {defaultValue: 'Horas: las fija cada comunidad'})}</>;
+  return <>{horas ? `${horas}h${/^5\d{3}$/.test(codigo || '') ? ' como mínimo' : ''}` : t('campos.catalogo.horasPorComunidad', {defaultValue: 'Horas: las fija cada comunidad'})}</>;
 }
 
 export default function CiclosPage() {
@@ -352,7 +353,7 @@ function TabFamilias({ onSelectTitulo }: { onSelectTitulo: (familiaName: string,
                 <div className="space-y-2">
                   {family.degrees.map((degree) => {
                     const badgeMap: Record<string, string> = { BASICA: "GB", MEDIO: "GM", SUPERIOR: "GS", ESPECIALIZACION: "CE" };
-                    const badge = badgeMap[degree.level] || degree.level;
+                    const badge = badgeMap[degree.level] || degree.level.replace("Curso de ", "");
 
                     let styleClass = "border-[var(--glass-border)] hover:bg-foreground/10";
                     let badgeClass = "bg-foreground/20 border-[var(--glass-border)] text-foreground";
@@ -440,7 +441,18 @@ function TabTitulo({ onSelectTitulo, globalSelection, updateGlobalSelection }: {
     );
   }
 
-  const articleTitles: Record<string, string> = {
+  // Cada real decreto de un curso de especialización numera sus artículos a su manera: se titulan sin número
+  const esCursoEspecializacion = getFuenteNormativa(selectedTituloObj?.boa_articles).generacion === "curso_especializacion";
+  const articleTitles: Record<string, string> = esCursoEspecializacion ? {
+    article_2: "Identificación del curso de especialización",
+    article_3: "Perfil profesional",
+    article_4: "Competencia general",
+    article_5: "Competencias profesionales",
+    article_6: "Cualificaciones o estándares de competencia del catálogo",
+    article_7: "Entorno profesional",
+    article_8: "Prospectiva del sector",
+    article_9: "Objetivos generales"
+  } : {
     article_2: "Artículo 2. Identificación del título.",
     article_3: "Artículo 3. Perfil profesional del título.",
     article_4: "Artículo 4. Competencia general.",
@@ -497,7 +509,7 @@ function TabTitulo({ onSelectTitulo, globalSelection, updateGlobalSelection }: {
                 {formatDegreeName(selectedTituloObj.code, selectedTituloObj.name)}
                 {selectedTituloObj.code && !selectedTituloObj.name.startsWith(selectedTituloObj.code) && <Badge variant="default" className="font-mono">{selectedTituloObj.code}</Badge>}
               </h2>
-              <p className="text-body text-muted mt-1">{t('campos.catalogo.detallesCurriculoBoa', {defaultValue: 'Detalles del currículo del BOA'})}</p>
+              <p className="text-body text-muted mt-1">{esCursoEspecializacion ? 'Detalles del currículo del BOE' : t('campos.catalogo.detallesCurriculoBoa', {defaultValue: 'Detalles del currículo del BOA'})}</p>
             </div>
             <Button variant="primary" onClick={() => onSelectTitulo(selectedFamilia, selectedTituloObj.code ?? selectedTituloObj.name)}>
               <BookOpen className="w-4 h-4 mr-2" />
@@ -747,7 +759,7 @@ function TabCursos({ globalSelection, updateGlobalSelection, onSelectModulo }: {
                     <div className="min-w-0">
                       <h3 className="text-body font-semibold text-foreground">{mod.nombre}</h3>
                       <span className="flex items-center gap-2 flex-wrap text-caption text-muted mt-1">
-                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /><HorasModulo horas={mod.horas} /></span>
+                        <span className="flex items-center gap-1"><Clock className="w-3 h-3" /><HorasModulo horas={mod.horas} codigo={mod.codigo} /></span>
                         <CotejoBadge cotejo={(mod as any).cotejo} ambito={(mod as any).ambito} />
                       </span>
                     </div>
@@ -1046,7 +1058,7 @@ function TabModulos({ globalSelection, updateGlobalSelection }: { globalSelectio
                 {modulo.codigo}
               </span>
               <h2 className="text-subheading font-bold text-foreground">{formatModuleName(modulo.codigo, modulo.nombre, true)}</h2>
-              <Badge variant="info"><HorasModulo horas={modulo.horas} /></Badge>
+              <Badge variant="info"><HorasModulo horas={modulo.horas} codigo={modulo.codigo} /></Badge>
               <Badge>{t('campos.catalogo.cursoLabelSufijo', {curso: modulo.curso, defaultValue: '{{curso}} curso'})}</Badge>
               <Button
                 variant="primary"

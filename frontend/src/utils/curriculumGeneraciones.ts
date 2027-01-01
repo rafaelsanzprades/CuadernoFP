@@ -6,7 +6,7 @@
 // los que se salen de "lo normal"), con año, enlace a la fuente y una leyenda
 // -- para no dar la impresión de que unos son el modelo y otros la excepción.
 
-export type GeneracionCurriculo = "rd659_2023" | "reforma_2024" | "loe_clasica" | "desconocida";
+export type GeneracionCurriculo = "rd659_2023" | "reforma_2024" | "loe_clasica" | "curso_especializacion" | "desconocida";
 
 export interface InfoGeneracion {
   label: string;
@@ -29,6 +29,11 @@ export const GENERACIONES_CURRICULO: Record<GeneracionCurriculo, InfoGeneracion>
     label: "LOE, anterior a 2023",
     leyenda: "Currículo previo a la LO 3/2022: Real Decreto de enseñanzas mínimas estatal y Orden de currículo completo (autonómica o del Ministerio) publicados como documentos separados.",
     tieneObjetivosGenerales: true,
+  },
+  curso_especializacion: {
+    label: "Curso de especialización (grado E)",
+    leyenda: "Currículo básico del real decreto de cada curso. Las horas de los módulos son los mínimos que fija el Estado: cada comunidad puede ampliarlas, así que no suman la duración total. Los reales decretos de cada curso no tienen todos los mismos apartados; aquí solo salen los que tiene el suyo.",
+    tieneObjetivosGenerales: false,
   },
   desconocida: {
     label: "Generación sin clasificar",
